@@ -5,8 +5,6 @@ import ctn.stoneadventure.init.SaCreativeModeTabs;
 import ctn.stoneadventure.init.SaEnchantments;
 import ctn.stoneadventure.init.SaEntityTypes;
 import ctn.stoneadventure.init.SaItems;
-import java.util.List;
-import java.util.function.Supplier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.data.PackOutput;
@@ -22,259 +20,285 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
+import java.util.List;
+import java.util.function.Supplier;
+
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
+/** 俄语语言文件数据生成器。 */
 public class SaI18RuRu extends LanguageProvider {
-   public static final String[] GRADE = new String[]{", уровень 1", ", уровень 2", ", уровень 3", ", уровень 4", ", уровень 5"};
+	public static final String[] GRADE = new String[]{", уровень 1", ", уровень 2", ", уровень 3", ", уровень 4", ", уровень 5"};
 
-   public SaI18RuRu(PackOutput output) {
-      super(output, "stoneadventure", "ru_ru");
-   }
+	public SaI18RuRu(PackOutput output) {
+		super(output, SA_ID, "ru_ru");
+	}
 
-   protected void addTranslations() {
-      this.getModName("stoneadventure", "Stone Adventure");
-      this.addSubtitle("sacrificial_blood_infusion", "Наполнение кровавого сосуда");
-      this.addSubtitle("poured_into_the_bottle", "Кровь налита в бутыль");
-      this.add("stoneadventure.ersatz_blood_vial.chaos", "Вы чувствуете «Хаос»");
-      this.add("stoneadventure.blood_bottle.bad_taste", "Невкусно");
-      this.add("effect.stoneadventure.petrification", "Окаменение");
-      this.add("container.stoneadventure.stone_crafting_table", "Крафт");
-      this.add((Block)SaBlocks.OIL_BLOCK.get(), "Нефть");
-      this.add((Item)SaItems.OIL_BUCKET.get(), "Бочка нефти");
-      this.add("fluid_type.stoneadventure.oil", "Нефть");
-      this.add((Block)SaBlocks.MIMIC_STONE_FLOWER.get(), "Каменный цветок-обманка");
-      this.add((Block)SaBlocks.STONE_SMITHING_TABLE.get(), "Каменная кузница");
-      this.add((Block)SaBlocks.STONE_ESSENCE_ORE.get(), "Руда каменной эссенции");
-      this.add((Block)SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(), "Нижнеруд каменной эссенции");
-      this.add((Item)SaItems.STONE_SUMMONER.get(), "Кровавый жертвенный столб");
-      this.add((Item)SaItems.STONE_SUMMONER_ACTIVATED.get(), "Активированный жертвенный столб");
-      this.add((Block)SaBlocks.STONE_CRAFTING_TABLE.get(), "Каменный верстак");
-      this.add((Block)SaBlocks.PETRIFIED_OAK_LOG.get(), "Окаменевший дубовый брус");
-      this.add((Block)SaBlocks.PETRIFIED_OAK_LEAVES.get(), "Окаменевшая дубовая листва");
-      this.add((Block)SaBlocks.PETRIFIED_SPRUCE_LOG.get(), "Окаменевший еловый брус");
-      this.add((Block)SaBlocks.PETRIFIED_BIRCH_LOG.get(), "Окаменевший берёзовый брус");
-      this.add((Block)SaBlocks.PETRIFIED_JUNGLE_LOG.get(), "Окаменевший тропический брус");
-      this.add((Block)SaBlocks.PETRIFIED_ACACIA_LOG.get(), "Окаменевший акациевый брус");
-      this.add((Block)SaBlocks.PETRIFIED_DARK_OAK_LOG.get(), "Окаменевший тёмно-дубовый брус");
-      this.add((Block)SaBlocks.PETRIFIED_MANGROVE_LOG.get(), "Окаменевший мангровый брус");
-      this.add((Block)SaBlocks.PETRIFIED_CHERRY_LOG.get(), "Окаменевший вишнёвый брус");
-      this.add((Block)SaBlocks.PETRIFIED_SPRUCE_LEAVES.get(), "Окаменевшая еловая листва");
-      this.add((Block)SaBlocks.PETRIFIED_BIRCH_LEAVES.get(), "Окаменевшая берёзовая листва");
-      this.add((Block)SaBlocks.PETRIFIED_JUNGLE_LEAVES.get(), "Окаменевшая тропическая листва");
-      this.add((Block)SaBlocks.PETRIFIED_ACACIA_LEAVES.get(), "Окаменевшая акациевая листва");
-      this.add((Block)SaBlocks.PETRIFIED_DARK_OAK_LEAVES.get(), "Окаменевшая тёмно-дубовая листва");
-      this.add((Block)SaBlocks.PETRIFIED_MANGROVE_LEAVES.get(), "Окаменевшая мангровая листва");
-      this.add((Block)SaBlocks.PETRIFIED_CHERRY_LEAVES.get(), "Окаменевшая вишнёвая листва");
-      this.add(SaCreativeModeTabs.STONE_ADVENTURE, "Stone Adventure");
-      this.add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-Окаменевшие блоки");
-      this.add((Item)SaItems.STONE_HEART.get(), "Каменное сердце");
-      this.add((Item)SaItems.ABYSS_STONE_STAR.get(), "Звезда бездны");
-      this.add((Item)SaItems.NETHER_STONE_STAR.get(), "Звезда нижнего мира");
-      this.add((Item)SaItems.END_STONE_STAR.get(), "Звезда Энда");
-      this.add((Item)SaItems.BUDDING_STONE.get(), "Пробуждающийся камень");
-      this.add((Item)SaItems.SACRIFICIAL_BLADE.get(), "Жертвенный клинок");
-      this.add((Item)SaItems.VEILED_STONE.get(), "Сокрытый камень");
-      this.add((Item)SaItems.WITHERED_STONE.get(), "Мёртвый камень");
-      this.add((Item)SaItems.BURSTING_CORE.get(), "Расколотое ядро");
-      this.add((Item)SaItems.HEAD_DEBRIS.get(), "Обломок головы");
-      this.add((Item)SaItems.LAVATIC_REMAINS.get(), "Лавовый остаток");
-      this.add((Item)SaItems.OILY_WITHERED_REMAINS.get(), "Маслянистый окаменелый труп");
-      this.add((Item)SaItems.WITHERED_REMAINS.get(), "Окаменелый труп");
-      this.add((Item)SaItems.HEAD_SHARD.get(), "Черепный осколок");
-      this.add((Item)SaItems.STONE_TEAR.get(), "Слеза окаменения");
-      this.add((Item)SaItems.RAW_STONE_ESSENCE.get(), "Сырая каменная эссенция");
-      this.add((Item)SaItems.BLOOD_OFFERING_VIAL.get(), "Сосуд жертвенной крови");
-      this.add((Item)SaItems.STONE_ESSENCE.get(), "Каменная эссенция");
-      this.add((Item)SaItems.BLOOD_BOTTLE.get(), "Бутыль крови");
-      this.add((Item)SaItems.ERSATZ_BLOOD_VIAL.get(), "Поддельный кровавый сосуд");
-      this.add((Item)SaItems.STONE_ESSENCE_CRYSTAL.get(), "Кристаллическая эссенция");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD.get(), "Бусина каменной эссенции");
-      this.add((Item)SaItems.EXPANSION_SLAB.get(), "Расширяющая плита");
-      this.add((Item)SaItems.SOLIDIFIED_SLAB.get(), "Затвердевшая плита");
-      this.add((Item)SaItems.ADVANCED_EXPANSION_SLAB.get(), "Улучшенная расширяющая плита");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_REGENERATION.get(), "Бусина эссенции·§aРегенерация§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_BATTLE_FURY.get(), "Бусина эссенции·§cБоевой дух§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_NIGHT_VISION.get(), "Бусина эссенции·§9Ночное зрение§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_HEALTH_BOOST.get(), "Бусина эссенции·§aЗдоровье§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_STUN.get(), "Бусина эссенции·§8Оглушение§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_RESISTANCE.get(), "Бусина эссенции·§7Сопротивление§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_CLEANSING.get(), "Бусина эссенции·§bОчищение§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_BLINDNESS.get(), "Бусина эссенции·§5Слепота§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_WITHER.get(), "Бусина эссенции·§0Иссушение§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_COMBO.get(), "Бусина эссенции·§6Комбо§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_BLEEDING.get(), "Бусина эссенции·§cКровотечение§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_ACCUMULATE.get(), "Бусина эссенции·§eНакопление§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_BULWARK.get(), "Бусина эссенции·§7Стена§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_FIRE_RESISTANCE.get(), "Бусина эссенции·§cОгнестойкость§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_SPEED.get(), "Бусина эссенции·§bСкорость§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_KEEN.get(), "Бусина эссенции·§dОстрота§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_EXECUTE.get(), "Бусина эссенции·§4Исполнение§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_SUNDER.get(), "Бусина эссенции·§4Бронебой§r");
-      this.add((Item)SaItems.INLAID_ESSENCE_BEAD_DAZE.get(), "Бусина эссенции·§8Дурман§r");
-      this.add((Block)SaBlocks.STONE_TOTEM_DOLL.get(), "Каменная фигурка тотема");
-      this.add("item.minecraft.potion.effect.blindness", "Зелье слепоты");
-      this.add("item.minecraft.potion.effect.longer_blindness", "Зелье слепоты");
-      this.add("item.minecraft.splash_potion.effect.blindness", "Взрывное зелье слепоты");
-      this.add("item.minecraft.splash_potion.effect.longer_blindness", "Взрывное зелье слепоты");
-      this.add("item.minecraft.lingering_potion.effect.blindness", "Оседающее зелье слепоты");
-      this.add("item.minecraft.lingering_potion.effect.longer_blindness", "Оседающее зелье слепоты");
-      this.add("item.minecraft.tipped_arrow.effect.blindness", "Стрела слепоты");
-      this.add("item.minecraft.tipped_arrow.effect.longer_blindness", "Стрела слепоты");
-      this.add("item.minecraft.potion.effect.growth", "Зелье роста");
-      this.add("item.minecraft.splash_potion.effect.growth", "Взрывное зелье роста");
-      this.add("item.minecraft.lingering_potion.effect.growth", "Оседающее зелье роста");
-      this.add("item.minecraft.tipped_arrow.effect.growth", "Стрела роста");
-      this.add("item.minecraft.potion.effect.corruption", "Зелье порчи");
-      this.add("item.minecraft.splash_potion.effect.corruption", "Взрывное зелье порчи");
-      this.add("item.minecraft.lingering_potion.effect.corruption", "Оседающее зелье порчи");
-      this.add("item.minecraft.tipped_arrow.effect.corruption", "Стрела порчи");
-      this.add(SaEntityTypes.STONE_GUARD.get(), "Каменный страж");
-      this.add(SaEntityTypes.MOSSY_STONE_GUARD.get(), "Замшелый каменный страж");
-      this.add(SaEntityTypes.MOLTEN_STONE_GUARD.get(), "Расплавленный каменный страж");
-      this.add(SaEntityTypes.SANDSTONE_GUARD.get(), "Песчаный страж");
-      this.add(SaEntityTypes.DEEPSLATE_STONE_GUARD.get(), "Сланцевый страж");
-      this.add(SaEntityTypes.ELDER_STONE_GUARD.get(), "Древний каменный страж");
-      this.add(SaEntityTypes.MOLTEN_ELDER_STONE_GUARD.get(), "Расплавленный древний страж");
-      this.add(SaEntityTypes.STONE_SHOOTER.get(), "Каменный стрелок");
-      this.add(SaEntityTypes.MOSSY_STONE_SHOOTER.get(), "Замшелый каменный стрелок");
-      this.add(SaEntityTypes.SANDSTONE_SHOOTER.get(), "Песчаный стрелок");
-      this.add(SaEntityTypes.DEEPSLATE_STONE_SHOOTER.get(), "Сланцевый стрелок");
-      this.add(SaEntityTypes.MOLTEN_STONE_SHOOTER.get(), "Расплавленный каменный стрелок");
-      this.add(SaEntityTypes.STONE_PUPPET.get(), "Каменная кукла");
-      this.add(SaEntityTypes.MOLTEN_STONE_PUPPET.get(), "Расплавленная каменная кукла");
-      this.add(SaEntityTypes.ANCIENT_STONE_TOTEM.get(), "Каменный тотем");
-      this.add(SaEntityTypes.STONE_BLOCK.get(), "Каменный блок");
-      this.add(SaEntityTypes.SCULK_STATUE.get(), "Скулковая статуя");
-      this.add(SaEntityTypes.STONE_VAGABOND.get(), "Каменный бродяга");
-      this.add(SaEntityTypes.WANDERING_COLLECTOR.get(), "Странствующий коллекционер");
-      this.add(SaEntityTypes.STONE_VENDOR.get(), "Каменный торговец");
-      this.add(SaEntityTypes.SNATCHER.get(), "Хищник");
-      this.add(SaEntityTypes.SPIRE_REMNANT.get(), "Остаток шпиля");
-      this.add(SaEntityTypes.STONE_FISSURING_HUSK.get(), "Расколотая каменная оболочка");
-      this.add(SaEntityTypes.ABYSSAL_SENTINEL.get(), "Страж бездны");
-      this.add(SaEntityTypes.ABYSS_WORM.get(), "Червь бездны");
-      this.add(SaEntityTypes.ABYSS_EYE.get(), "Око бездны");
-      this.add((Item)SaItems.ABYSS_WORM_SPAWN_EGG.get(), "Яйцо призыва: Червь бездны");
-      this.add((Item)SaItems.ABYSS_EYE_SPAWN_EGG.get(), "Яйцо призыва: Око бездны");
-      this.add((Item)SaItems.SPIRE_REMNANT_SPAWN_EGG.get(), "Яйцо призыва: Остаток шпиля");
-      this.add((Item)SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(), "Яйцо призыва: Страж бездны");
-      this.add((Item)SaItems.STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Каменный страж");
-      this.add((Item)SaItems.SCULK_STATUE_SPAWN_EGG.get(), "Яйцо призыва: Скулковая статуя");
-      this.add((Item)SaItems.MOSSY_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Замшелый страж");
-      this.add((Item)SaItems.STONE_VENDOR_SPAWN_EGG.get(), "Яйцо призыва: Каменный торговец");
-      this.add((Item)SaItems.WANDERING_COLLECTOR_SPAWN_EGG.get(), "Яйцо призыва: Странствующий коллекционер");
-      this.add((Item)SaItems.STONE_BLOCK_SPAWN_EGG.get(), "Яйцо призыва: Каменный блок");
-      this.add((Item)SaItems.SNATCHER_SPAWN_EGG.get(), "Яйцо призыва: Хищник");
-      this.add((Item)SaItems.MOLTEN_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Расплавленный страж");
-      this.add((Item)SaItems.SANDSTONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Песчаный страж");
-      this.add((Item)SaItems.DEEPSLATE_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Сланцевый страж");
-      this.add((Item)SaItems.ELDER_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Древний страж");
-      this.add((Item)SaItems.MOLTEN_ELDER_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Расплавленный древний страж");
-      this.add((Item)SaItems.STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Каменный стрелок");
-      this.add((Item)SaItems.MOSSY_STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Замшелый стрелок");
-      this.add((Item)SaItems.SANDSTONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Песчаный стрелок");
-      this.add((Item)SaItems.DEEPSLATE_STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Сланцевый стрелок");
-      this.add((Item)SaItems.MOLTEN_STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Расплавленный стрелок");
-      this.add((Item)SaItems.STONE_PUPPET_SPAWN_EGG.get(), "Яйцо призыва: Каменная кукла");
-      this.add((Item)SaItems.MOLTEN_STONE_PUPPET_SPAWN_EGG.get(), "Яйцо призыва: Расплавленная кукла");
-      this.add((Item)SaItems.STONE_VAGABOND_SPAWN_EGG.get(), "Яйцо призыва: Каменный бродяга");
-      this.add((Item)SaItems.ANCIENT_STONE_TOTEM_SPAWN_EGG.get(), "Яйцо призыва: Каменный тотем");
-      this.add((Item)SaItems.STONE_FISSURING_HUSK_SPAWN_EGG.get(), "Яйцо призыва: Расколотая оболочка");
-      this.add((Item)SaItems.PALE_MARTYR_SPAWN_EGG.get(), "Яйцо призыва: Белый мученик");
-      this.addEntitySubtitles("stone_guard", "Каменный страж");
-      this.addEntitySubtitles("mossy_stone_guard", "Замшелый каменный страж");
-      this.addSubtitle("stone_transform", "Превращение каменного стража");
-      this.addSubtitle("stone_transform2", "Превращение каменного стрелка");
-      this.addEntitySubtitles("molten_stone_guard", "Расплавленный каменный страж");
-      this.addEntitySubtitles("deepslate_stone_guard", "Сланцевый страж");
-      this.addEntitySubtitles("molten_elder_stone_guard", "Расплавленный древний страж");
-      this.addEntitySubtitles("stone_shooter", "Каменный стрелок");
-      this.addEntitySubtitles("mossy_stone_shooter", "Замшелый каменный стрелок");
-      this.addEntitySubtitles("deepslate_stone_shooter", "Сланцевый стрелок");
-      this.addEntitySubtitles("sandstone_shooter", "Песчаный стрелок");
-      this.addEntitySubtitles("molten_stone_shooter", "Расплавленный каменный стрелок");
-      this.add("container.stoneadventure.stone_smithing_table", "Кузница");
-   }
+	@Override
+	protected void addTranslations() {
+		//region 提示文本
+		getModName(SA_ID, "Stone Adventure");
+		addSubtitle("sacrificial_blood_infusion", "Наполнение кровавого сосуда");
+		addSubtitle("poured_into_the_bottle", "Кровь налита в бутыль");
+		add("stoneadventure.ersatz_blood_vial.chaos", "Вы чувствуете «Хаос»");
+		add("stoneadventure.blood_bottle.bad_taste", "Невкусно");
+		add("effect.stoneadventure.petrification", "Окаменение");
+		add("container.stoneadventure.stone_crafting_table", "Крафт");
+		//endregion
 
-   public void addBlocks(List<DeferredBlock<Block>> blocks, String name) {
-      int i = 0;
+		//region 方块与物品
+		add(SaBlocks.OIL_BLOCK.get(), "Нефть");
+		add(SaItems.OIL_BUCKET.get(), "Бочка нефти");
+		add("fluid_type.stoneadventure.oil", "Нефть");
+		add(SaBlocks.MIMIC_STONE_FLOWER.get(), "Каменный цветок-обманка");
+		add(SaBlocks.STONE_SMITHING_TABLE.get(), "Каменная кузница");
+		add(SaBlocks.STONE_ESSENCE_ORE.get(), "Руда каменной эссенции");
+		add(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(), "Нижнеруд каменной эссенции");
+		add(SaItems.STONE_SUMMONER.get(), "Кровавый жертвенный столб");
+		add(SaItems.STONE_SUMMONER_ACTIVATED.get(), "Активированный жертвенный столб");
+		add(SaBlocks.STONE_CRAFTING_TABLE.get(), "Каменный верстак");
+		add(SaBlocks.PETRIFIED_OAK_LOG.get(), "Окаменевший дубовый брус");
+		add(SaBlocks.PETRIFIED_OAK_LEAVES.get(), "Окаменевшая дубовая листва");
+		add(SaBlocks.PETRIFIED_SPRUCE_LOG.get(), "Окаменевший еловый брус");
+		add(SaBlocks.PETRIFIED_BIRCH_LOG.get(), "Окаменевший берёзовый брус");
+		add(SaBlocks.PETRIFIED_JUNGLE_LOG.get(), "Окаменевший тропический брус");
+		add(SaBlocks.PETRIFIED_ACACIA_LOG.get(), "Окаменевший акациевый брус");
+		add(SaBlocks.PETRIFIED_DARK_OAK_LOG.get(), "Окаменевший тёмно-дубовый брус");
+		add(SaBlocks.PETRIFIED_MANGROVE_LOG.get(), "Окаменевший мангровый брус");
+		add(SaBlocks.PETRIFIED_CHERRY_LOG.get(), "Окаменевший вишнёвый брус");
+		add(SaBlocks.PETRIFIED_SPRUCE_LEAVES.get(), "Окаменевшая еловая листва");
+		add(SaBlocks.PETRIFIED_BIRCH_LEAVES.get(), "Окаменевшая берёзовая листва");
+		add(SaBlocks.PETRIFIED_JUNGLE_LEAVES.get(), "Окаменевшая тропическая листва");
+		add(SaBlocks.PETRIFIED_ACACIA_LEAVES.get(), "Окаменевшая акациевая листва");
+		add(SaBlocks.PETRIFIED_DARK_OAK_LEAVES.get(), "Окаменевшая тёмно-дубовая листва");
+		add(SaBlocks.PETRIFIED_MANGROVE_LEAVES.get(), "Окаменевшая мангровая листва");
+		add(SaBlocks.PETRIFIED_CHERRY_LEAVES.get(), "Окаменевшая вишнёвая листва");
+		add(SaCreativeModeTabs.STONE_ADVENTURE, "Stone Adventure");
+		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-Окаменевшие блоки");
+		add(SaItems.STONE_HEART.get(), "Каменное сердце");
+		add(SaItems.ABYSS_STONE_STAR.get(), "Звезда бездны");
+		add(SaItems.NETHER_STONE_STAR.get(), "Звезда нижнего мира");
+		add(SaItems.END_STONE_STAR.get(), "Звезда Энда");
+		add(SaItems.BUDDING_STONE.get(), "Пробуждающийся камень");
+		add(SaItems.SACRIFICIAL_BLADE.get(), "Жертвенный клинок");
+		add(SaItems.VEILED_STONE.get(), "Сокрытый камень");
+		add(SaItems.WITHERED_STONE.get(), "Мёртвый камень");
+		add(SaItems.BURSTING_CORE.get(), "Расколотое ядро");
+		add(SaItems.HEAD_DEBRIS.get(), "Обломок головы");
+		add(SaItems.LAVATIC_REMAINS.get(), "Лавовый остаток");
+		add(SaItems.OILY_WITHERED_REMAINS.get(), "Маслянистый окаменелый труп");
+		add(SaItems.WITHERED_REMAINS.get(), "Окаменелый труп");
+		add(SaItems.HEAD_SHARD.get(), "Черепный осколок");
+		add(SaItems.STONE_TEAR.get(), "Слеза окаменения");
+		add(SaItems.RAW_STONE_ESSENCE.get(), "Сырая каменная эссенция");
+		add(SaItems.BLOOD_OFFERING_VIAL.get(), "Сосуд жертвенной крови");
+		add(SaItems.STONE_ESSENCE.get(), "Каменная эссенция");
+		add(SaItems.BLOOD_BOTTLE.get(), "Бутыль крови");
+		add(SaItems.ERSATZ_BLOOD_VIAL.get(), "Поддельный кровавый сосуд");
+		add(SaItems.STONE_ESSENCE_CRYSTAL.get(), "Кристаллическая эссенция");
+		add(SaItems.INLAID_ESSENCE_BEAD.get(), "Бусина каменной эссенции");
+		add(SaItems.EXPANSION_SLAB.get(), "Расширяющая плита");
+		add(SaItems.SOLIDIFIED_SLAB.get(), "Затвердевшая плита");
+		add(SaItems.ADVANCED_EXPANSION_SLAB.get(), "Улучшенная расширяющая плита");
+		add(SaItems.INLAID_ESSENCE_BEAD_REGENERATION.get(), "Бусина эссенции·§aРегенерация§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_BATTLE_FURY.get(), "Бусина эссенции·§cБоевой дух§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_NIGHT_VISION.get(), "Бусина эссенции·§9Ночное зрение§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_HEALTH_BOOST.get(), "Бусина эссенции·§aЗдоровье§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_STUN.get(), "Бусина эссенции·§8Оглушение§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_RESISTANCE.get(), "Бусина эссенции·§7Сопротивление§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_CLEANSING.get(), "Бусина эссенции·§bОчищение§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_BLINDNESS.get(), "Бусина эссенции·§5Слепота§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_WITHER.get(), "Бусина эссенции·§0Иссушение§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_COMBO.get(), "Бусина эссенции·§6Комбо§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_BLEEDING.get(), "Бусина эссенции·§cКровотечение§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_ACCUMULATE.get(), "Бусина эссенции·§eНакопление§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_BULWARK.get(), "Бусина эссенции·§7Стена§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_FIRE_RESISTANCE.get(), "Бусина эссенции·§cОгнестойкость§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_SPEED.get(), "Бусина эссенции·§bСкорость§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_KEEN.get(), "Бусина эссенции·§dОстрота§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_EXECUTE.get(), "Бусина эссенции·§4Исполнение§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_SUNDER.get(), "Бусина эссенции·§4Бронебой§r");
+		add(SaItems.INLAID_ESSENCE_BEAD_DAZE.get(), "Бусина эссенции·§8Дурман§r");
+		add(SaBlocks.STONE_TOTEM_DOLL.get(), "Каменная фигурка тотема");
+		//endregion
 
-      for (int blocksSize = blocks.size(); i < blocksSize; i++) {
-         this.add((Block)blocks.get(i).get(), name + GRADE[i]);
-      }
-   }
+		//region 药水
+		add("item.minecraft.potion.effect.blindness", "Зелье слепоты");
+		add("item.minecraft.potion.effect.longer_blindness", "Зелье слепоты");
+		add("item.minecraft.splash_potion.effect.blindness", "Взрывное зелье слепоты");
+		add("item.minecraft.splash_potion.effect.longer_blindness", "Взрывное зелье слепоты");
+		add("item.minecraft.lingering_potion.effect.blindness", "Оседающее зелье слепоты");
+		add("item.minecraft.lingering_potion.effect.longer_blindness", "Оседающее зелье слепоты");
+		add("item.minecraft.tipped_arrow.effect.blindness", "Стрела слепоты");
+		add("item.minecraft.tipped_arrow.effect.longer_blindness", "Стрела слепоты");
+		add("item.minecraft.potion.effect.growth", "Зелье роста");
+		add("item.minecraft.splash_potion.effect.growth", "Взрывное зелье роста");
+		add("item.minecraft.lingering_potion.effect.growth", "Оседающее зелье роста");
+		add("item.minecraft.tipped_arrow.effect.growth", "Стрела роста");
+		add("item.minecraft.potion.effect.corruption", "Зелье порчи");
+		add("item.minecraft.splash_potion.effect.corruption", "Взрывное зелье порчи");
+		add("item.minecraft.lingering_potion.effect.corruption", "Оседающее зелье порчи");
+		add("item.minecraft.tipped_arrow.effect.corruption", "Стрела порчи");
+		//endregion
 
-   public <R, T extends R> void add(DeferredHolder<R, T> itemGroup, String name) {
-      this.add("itemGroup." + itemGroup.getId().toString().replace(":", "."), name);
-   }
+		//region 实体
+		add(SaEntityTypes.STONE_GUARD.get(), "Каменный страж");
+		add(SaEntityTypes.MOSSY_STONE_GUARD.get(), "Замшелый каменный страж");
+		add(SaEntityTypes.MOLTEN_STONE_GUARD.get(), "Расплавленный каменный страж");
+		add(SaEntityTypes.SANDSTONE_GUARD.get(), "Песчаный страж");
+		add(SaEntityTypes.DEEPSLATE_STONE_GUARD.get(), "Сланцевый страж");
+		add(SaEntityTypes.ELDER_STONE_GUARD.get(), "Древний каменный страж");
+		add(SaEntityTypes.MOLTEN_ELDER_STONE_GUARD.get(), "Расплавленный древний страж");
+		add(SaEntityTypes.STONE_SHOOTER.get(), "Каменный стрелок");
+		add(SaEntityTypes.MOSSY_STONE_SHOOTER.get(), "Замшелый каменный стрелок");
+		add(SaEntityTypes.SANDSTONE_SHOOTER.get(), "Песчаный стрелок");
+		add(SaEntityTypes.DEEPSLATE_STONE_SHOOTER.get(), "Сланцевый стрелок");
+		add(SaEntityTypes.MOLTEN_STONE_SHOOTER.get(), "Расплавленный каменный стрелок");
+		add(SaEntityTypes.STONE_PUPPET.get(), "Каменная кукла");
+		add(SaEntityTypes.MOLTEN_STONE_PUPPET.get(), "Расплавленная каменная кукла");
+		add(SaEntityTypes.ANCIENT_STONE_TOTEM.get(), "Каменный тотем");
+		add(SaEntityTypes.STONE_BLOCK.get(), "Каменный блок");
+		add(SaEntityTypes.SCULK_STATUE.get(), "Скулковая статуя");
+		add(SaEntityTypes.STONE_VAGABOND.get(), "Каменный бродяга");
+		add(SaEntityTypes.WANDERING_COLLECTOR.get(), "Странствующий коллекционер");
+		add(SaEntityTypes.STONE_VENDOR.get(), "Каменный торговец");
+		add(SaEntityTypes.SNATCHER.get(), "Хищник");
+		add(SaEntityTypes.SPIRE_REMNANT.get(), "Остаток шпиля");
+		add(SaEntityTypes.STONE_FISSURING_HUSK.get(), "Расколотая каменная оболочка");
+		add(SaEntityTypes.ABYSSAL_SENTINEL.get(), "Страж бездны");
+		add(SaEntityTypes.ABYSS_WORM.get(), "Червь бездны");
+		add(SaEntityTypes.ABYSS_EYE.get(), "Око бездны");
+		//endregion
 
-   private void getModName(String modid, String name) {
-      this.add("pack." + modid + ".description", name);
-   }
+		//region 刷怪蛋
+		add(SaItems.ABYSS_WORM_SPAWN_EGG.get(), "Яйцо призыва: Червь бездны");
+		add(SaItems.ABYSS_EYE_SPAWN_EGG.get(), "Яйцо призыва: Око бездны");
+		add(SaItems.SPIRE_REMNANT_SPAWN_EGG.get(), "Яйцо призыва: Остаток шпиля");
+		add(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(), "Яйцо призыва: Страж бездны");
+		add(SaItems.STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Каменный страж");
+		add(SaItems.SCULK_STATUE_SPAWN_EGG.get(), "Яйцо призыва: Скулковая статуя");
+		add(SaItems.MOSSY_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Замшелый страж");
+		add(SaItems.STONE_VENDOR_SPAWN_EGG.get(), "Яйцо призыва: Каменный торговец");
+		add(SaItems.WANDERING_COLLECTOR_SPAWN_EGG.get(), "Яйцо призыва: Странствующий коллекционер");
+		add(SaItems.STONE_BLOCK_SPAWN_EGG.get(), "Яйцо призыва: Каменный блок");
+		add(SaItems.SNATCHER_SPAWN_EGG.get(), "Яйцо призыва: Хищник");
+		add(SaItems.MOLTEN_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Расплавленный страж");
+		add(SaItems.SANDSTONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Песчаный страж");
+		add(SaItems.DEEPSLATE_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Сланцевый страж");
+		add(SaItems.ELDER_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Древний страж");
+		add(SaItems.MOLTEN_ELDER_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Расплавленный древний страж");
+		add(SaItems.STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Каменный стрелок");
+		add(SaItems.MOSSY_STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Замшелый стрелок");
+		add(SaItems.SANDSTONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Песчаный стрелок");
+		add(SaItems.DEEPSLATE_STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Сланцевый стрелок");
+		add(SaItems.MOLTEN_STONE_SHOOTER_SPAWN_EGG.get(), "Яйцо призыва: Расплавленный стрелок");
+		add(SaItems.STONE_PUPPET_SPAWN_EGG.get(), "Яйцо призыва: Каменная кукла");
+		add(SaItems.MOLTEN_STONE_PUPPET_SPAWN_EGG.get(), "Яйцо призыва: Расплавленная кукла");
+		add(SaItems.STONE_VAGABOND_SPAWN_EGG.get(), "Яйцо призыва: Каменный бродяга");
+		add(SaItems.ANCIENT_STONE_TOTEM_SPAWN_EGG.get(), "Яйцо призыва: Каменный тотем");
+		add(SaItems.STONE_FISSURING_HUSK_SPAWN_EGG.get(), "Яйцо призыва: Расколотая оболочка");
+		add(SaItems.PALE_MARTYR_SPAWN_EGG.get(), "Яйцо призыва: Белый мученик");
+		//endregion
 
-   public void addEnchantment(ResourceKey<Enchantment> enchantment, String name) {
-      this.add(SaEnchantments.getEnchantmentTranslatable(enchantment), name);
-   }
+		//region 音效字幕
+		addEntitySubtitles("stone_guard", "Каменный страж");
+		addEntitySubtitles("mossy_stone_guard", "Замшелый каменный страж");
+		addSubtitle("stone_transform", "Превращение каменного стража");
+		addSubtitle("stone_transform2", "Превращение каменного стрелка");
+		addEntitySubtitles("molten_stone_guard", "Расплавленный каменный страж");
+		addEntitySubtitles("deepslate_stone_guard", "Сланцевый страж");
+		addEntitySubtitles("molten_elder_stone_guard", "Расплавленный древний страж");
+		addEntitySubtitles("stone_shooter", "Каменный стрелок");
+		addEntitySubtitles("mossy_stone_shooter", "Замшелый каменный стрелок");
+		addEntitySubtitles("deepslate_stone_shooter", "Сланцевый стрелок");
+		addEntitySubtitles("sandstone_shooter", "Песчаный стрелок");
+		addEntitySubtitles("molten_stone_shooter", "Расплавленный каменный стрелок");
+		add("container.stoneadventure.stone_smithing_table", "Кузница");
+		//endregion
+	}
 
-   private void addAdvancement(String key, String titleName, String descriptionName) {
-      this.addAdvancementTitle(key, titleName);
-      this.addAdvancementDescription(key, descriptionName);
-   }
+	//region 工具方法
+	public void addBlocks(List<DeferredBlock<Block>> blocks, String name) {
+		int index = 0;
 
-   private void addAdvancementTitle(String title, String name) {
-      this.add("advancements.%s.%s.title".formatted("stoneadventure", title), name);
-   }
+		for (int size = blocks.size(); index < size; index++) {
+			add((Block)blocks.get(index).get(), name + GRADE[index]);
+		}
+	}
 
-   private void addAdvancementDescription(String description, String name) {
-      this.add("advancements.%s.%s.description".formatted("stoneadventure", description), name);
-   }
+	public <R, T extends R> void add(DeferredHolder<R, T> itemGroup, String name) {
+		add("itemGroup." + itemGroup.getId().toString().replace(":", "."), name);
+	}
 
-   private void add(Component key, String name) {
-      this.add(key.getString(), name);
-   }
+	private void getModName(String modid, String name) {
+		add("pack." + modid + ".description", name);
+	}
 
-   public void addItems(List<DeferredItem<Item>> item, String name) {
-      int i = 0;
+	public void addEnchantment(ResourceKey<Enchantment> enchantment, String name) {
+		add(SaEnchantments.getEnchantmentTranslatable(enchantment), name);
+	}
 
-      for (int blocksSize = item.size(); i < blocksSize; i++) {
-         this.add(item.get(i).asItem(), name + GRADE[i]);
-      }
-   }
+	private void addAdvancement(String key, String titleName, String descriptionName) {
+		addAdvancementTitle(key, titleName);
+		addAdvancementDescription(key, descriptionName);
+	}
 
-   public void addConfig(String configKey, String translationDescribe, String commentDescribe) {
-      this.add(translationKey(configKey), translationDescribe);
-      this.add(commentKey(configKey), commentDescribe);
-   }
+	private void addAdvancementTitle(String title, String name) {
+		add("advancements.%s.%s.title".formatted(SA_ID, title), name);
+	}
 
-   public static String translationKey(String string) {
-      return "stoneadventure.configgui." + string;
-   }
+	private void addAdvancementDescription(String description, String name) {
+		add("advancements.%s.%s.description".formatted(SA_ID, description), name);
+	}
 
-   public static String commentKey(String string) {
-      return "stoneadventure.configgui." + string + ".tooltip";
-   }
+	private void add(Component key, String name) {
+		add(key.getString(), name);
+	}
 
-   public void addConfig(String configKey, String translationDescribe) {
-      this.add(translationKey(configKey), translationDescribe);
-   }
+	public void addItems(List<DeferredItem<Item>> item, String name) {
+		int index = 0;
 
-   public <T> void addAttribute(Supplier<DataComponentType<T>> dataComponentType, String name) {
-      this.add(dataComponentType.get().toString(), name);
-   }
+		for (int size = item.size(); index < size; index++) {
+			add(item.get(index).asItem(), name + GRADE[index]);
+		}
+	}
 
-   public void addAttribute(Holder<Attribute> attributeHolder, String name) {
-      this.add(((Attribute)attributeHolder.value()).getDescriptionId(), name);
-   }
+	public void addConfig(String configKey, String translationDescribe, String commentDescribe) {
+		add(translationKey(configKey), translationDescribe);
+		add(commentKey(configKey), commentDescribe);
+	}
 
-   public void addDeathMessage(ResourceKey<DamageType> damageType, String name) {
-      this.add("death.attack." + damageType.location().getPath(), name);
-   }
+	public static String translationKey(String string) {
+		return "stoneadventure.configgui." + string;
+	}
 
-   public void addSubtitle(String path, String name) {
-      this.add("subtitles.stoneadventure." + path, name);
-   }
+	public static String commentKey(String string) {
+		return "stoneadventure.configgui." + string + ".tooltip";
+	}
 
-   public void addEntitySubtitles(String entityId, String entityName) {
-      this.addSubtitle(entityId + ".hurt", entityName + ": Ранен");
-      this.addSubtitle(entityId + ".death", entityName + ": Смерть");
-      this.addSubtitle(entityId + ".step", entityName + ": Бродит");
-   }
+	public void addConfig(String configKey, String translationDescribe) {
+		add(translationKey(configKey), translationDescribe);
+	}
+
+	public <T> void addAttribute(Supplier<DataComponentType<T>> dataComponentType, String name) {
+		add(dataComponentType.get().toString(), name);
+	}
+
+	public void addAttribute(Holder<Attribute> attributeHolder, String name) {
+		add(((Attribute)attributeHolder.value()).getDescriptionId(), name);
+	}
+
+	public void addDeathMessage(ResourceKey<DamageType> damageType, String name) {
+		add("death.attack." + damageType.location().getPath(), name);
+	}
+
+	public void addSubtitle(String path, String name) {
+		add("subtitles.stoneadventure." + path, name);
+	}
+
+	public void addEntitySubtitles(String entityId, String entityName) {
+		addSubtitle(entityId + ".hurt", entityName + ": Ранен");
+		addSubtitle(entityId + ".death", entityName + ": Смерть");
+		addSubtitle(entityId + ".step", entityName + ": Бродит");
+	}
+	//endregion
 }

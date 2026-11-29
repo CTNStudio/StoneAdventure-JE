@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public class DeepslateStoneShooterSpawnEggItem extends DeferredSpawnEggItem {
-   public DeepslateStoneShooterSpawnEggItem() {
-      super(SaEntityTypes.DEEPSLATE_STONE_SHOOTER, 16777215, 16777215, new Properties());
-   }
+	public DeepslateStoneShooterSpawnEggItem() {
+		super(SaEntityTypes.DEEPSLATE_STONE_SHOOTER, 16777215, 16777215, new Properties());
+	}
 }

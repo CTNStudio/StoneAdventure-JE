@@ -10,20 +10,26 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
 @EventBusSubscriber(
-   modid = "stoneadventure"
+	modid = SA_ID
 )
 public class SandstoneShooterEvents {
-   @SubscribeEvent
-   public static void onProjectileImpact(ProjectileImpactEvent event) {
-      if (event.getProjectile() instanceof AbstractArrow arrow) {
-         if (event.getRayTraceResult() instanceof EntityHitResult hit) {
-            if (hit.getEntity() instanceof LivingEntity target) {
-               if (arrow.getOwner() instanceof SandstoneShooterEntity) {
-                  target.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 0), arrow);
-               }
-            }
-         }
-      }
-   }
+	/** 砂岩射手射出的箭命中生物时附加 10 秒饥饿。 */
+	@SubscribeEvent
+	public static void onProjectileImpact(ProjectileImpactEvent event) {
+		if (!(event.getProjectile() instanceof AbstractArrow arrow)) {
+			return;
+		}
+		if (!(event.getRayTraceResult() instanceof EntityHitResult hit)) {
+			return;
+		}
+		if (!(hit.getEntity() instanceof LivingEntity target)) {
+			return;
+		}
+		if (arrow.getOwner() instanceof SandstoneShooterEntity) {
+			target.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 0), arrow);
+		}
+	}
 }

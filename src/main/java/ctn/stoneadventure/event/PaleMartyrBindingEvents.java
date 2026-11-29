@@ -10,45 +10,48 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEven
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent.Post;
 
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
 @EventBusSubscriber(
-   modid = "stoneadventure"
+	modid = SA_ID
 )
 public final class PaleMartyrBindingEvents {
-   private PaleMartyrBindingEvents() {
-   }
+	private PaleMartyrBindingEvents() {
+	}
 
-   @SubscribeEvent
-   public static void onLoggedIn(PlayerLoggedInEvent event) {
-      if (event.getEntity() instanceof ServerPlayer player) {
-         PaleMartyrBindingData.sync(player);
-      }
-   }
+	@SubscribeEvent
+	public static void onLoggedIn(PlayerLoggedInEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PaleMartyrBindingData.sync(player);
+		}
+	}
 
-   @SubscribeEvent
-   public static void onRespawn(PlayerRespawnEvent event) {
-      if (event.getEntity() instanceof ServerPlayer player) {
-         PaleMartyrBindingData.sync(player);
-      }
-   }
+	@SubscribeEvent
+	public static void onRespawn(PlayerRespawnEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PaleMartyrBindingData.sync(player);
+		}
+	}
 
-   @SubscribeEvent
-   public static void onClone(Clone event) {
-      if (event.getOriginal().getPersistentData().getBoolean("PaleMartyrBinding")) {
-         event.getEntity().getPersistentData().putBoolean("PaleMartyrBinding", true);
-      }
-   }
+	@SubscribeEvent
+	public static void onClone(Clone event) {
+		if (event.getOriginal().getPersistentData().getBoolean("PaleMartyrBinding")) {
+			event.getEntity().getPersistentData().putBoolean("PaleMartyrBinding", true);
+		}
+	}
 
-   @SubscribeEvent
-   public static void onChangedDimension(PlayerChangedDimensionEvent event) {
-      if (event.getEntity() instanceof ServerPlayer player) {
-         PaleMartyrBindingData.sync(player);
-      }
-   }
+	@SubscribeEvent
+	public static void onChangedDimension(PlayerChangedDimensionEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PaleMartyrBindingData.sync(player);
+		}
+	}
 
-   @SubscribeEvent
-   public static void onPlayerTick(Post event) {
-      if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0 && PaleMartyrBindingData.isBound(player)) {
-         PaleMartyrBindingData.sync(player);
-      }
-   }
+	/** 每 2 秒给已绑定的玩家补一次绑定数据。 */
+	@SubscribeEvent
+	public static void onPlayerTick(Post event) {
+		if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0 && PaleMartyrBindingData.isBound(player)) {
+			PaleMartyrBindingData.sync(player);
+		}
+	}
 }

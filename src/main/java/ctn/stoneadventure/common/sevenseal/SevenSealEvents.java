@@ -1,8 +1,5 @@
 package ctn.stoneadventure.common.sevenseal;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,154 +36,169 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent.Post;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
 @EventBusSubscriber(
-   modid = "stoneadventure"
+	modid = SA_ID
 )
 public final class SevenSealEvents {
-   private static final Map<UUID, Integer> DEATH_LEVELS = new HashMap<>();
+	//region 字段与单例
+	private static final Map<UUID, Integer> DEATH_LEVELS = new HashMap<>();
 
-   private SevenSealEvents() {
-   }
+	private SevenSealEvents() {
+	}
 
-   @SubscribeEvent
-   public static void onSleep(CanPlayerSleepEvent event) {
-      ServerPlayer player = event.getEntity();
-      if (SevenSealData.hasCurse(player, 1)) {
-         event.setProblem(BedSleepingProblem.OTHER_PROBLEM);
-         player.displayClientMessage(Component.translatable("stoneadventure.septem.curse1_blocked"), true);
-      }
-   }
+	//endregion
 
-   @SubscribeEvent
-   public static void onTrade(EntityInteract event) {
-      Player player = event.getEntity();
-      if (SevenSealData.hasCurse(player, 2)) {
-         Entity target = event.getTarget();
-         if (target instanceof Villager || target instanceof WanderingTrader) {
-            event.setCanceled(true);
-            player.displayClientMessage(Component.translatable("stoneadventure.septem.curse2_blocked"), true);
-         }
-      }
-   }
+	//region 事件：睡眠、交易与受击
+	@SubscribeEvent
+	public static void onSleep(CanPlayerSleepEvent event) {
+		ServerPlayer player = event.getEntity();
+		if (SevenSealData.hasCurse(player, 1)) {
+			event.setProblem(BedSleepingProblem.OTHER_PROBLEM);
+			player.displayClientMessage(Component.translatable("stoneadventure.septem.curse1_blocked"), true);
+		}
+	}
 
-   @SubscribeEvent
-   public static void onIncomingDamage(LivingIncomingDamageEvent event) {
-      if (event.getEntity() instanceof Player player) {
-         if (!event.getSource().is(DamageTypes.GENERIC_KILL)) {
-            if (SevenSealData.hasCurse(player, 4)) {
-               event.setAmount(event.getAmount() * 1.25F);
-            }
+	@SubscribeEvent
+	public static void onTrade(EntityInteract event) {
+		Player player = event.getEntity();
+		if (SevenSealData.hasCurse(player, 2)) {
+			Entity target = event.getTarget();
+			if (target instanceof Villager || target instanceof WanderingTrader) {
+				event.setCanceled(true);
+				player.displayClientMessage(Component.translatable("stoneadventure.septem.curse2_blocked"), true);
+			}
+		}
+	}
 
-            if (SevenSealData.hasBless(player, 6) && event.getSource().is(DamageTypes.SONIC_BOOM)) {
-               event.setCanceled(true);
-            }
-         }
-      }
-   }
+	@SubscribeEvent
+	public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+		if (event.getEntity() instanceof Player player) {
+			if (!event.getSource().is(DamageTypes.GENERIC_KILL)) {
+				if (SevenSealData.hasCurse(player, 4)) {
+					event.setAmount(event.getAmount() * 1.25F);
+				}
 
-   @SubscribeEvent
-   public static void onPlayerTick(Post event) {
-      if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-         if (!serverPlayer.isDeadOrDying() && !(serverPlayer.getHealth() <= 0.0F)) {
-            if (SevenSealData.hasSeal(serverPlayer)) {
-               long time = serverPlayer.level().getGameTime();
-               if (time % 20L == 0L) {
-                  if (SevenSealData.hasCurse(serverPlayer, 5) && serverPlayer.level().getMaxLocalRawBrightness(serverPlayer.blockPosition()) <= 3) {
-                     serverPlayer.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
-                  }
+				if (SevenSealData.hasBless(player, 6) && event.getSource().is(DamageTypes.SONIC_BOOM)) {
+					event.setCanceled(true);
+				}
+			}
+		}
+	}
+	//endregion
 
-                  if (SevenSealData.hasCurse(serverPlayer, 7)) {
-                     serverPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, false, false));
-                     serverPlayer.addEffect(new MobEffectInstance(MobEffects.HUNGER, 60, 0, false, false));
-                     serverPlayer.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 0, false, false));
-                     serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, false));
-                  }
-               }
+	//region 事件：每刻诅咒结算与相关工具方法
+	@SubscribeEvent
+	public static void onPlayerTick(Post event) {
+		if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+			if (!serverPlayer.isDeadOrDying() && !(serverPlayer.getHealth() <= 0.0F)) {
+				if (SevenSealData.hasSeal(serverPlayer)) {
+					long time = serverPlayer.level().getGameTime();
+					if (time % 20L == 0L) {
+						if (SevenSealData.hasCurse(serverPlayer, 5) && serverPlayer.level().getMaxLocalRawBrightness(serverPlayer.blockPosition()) <= 3) {
+							serverPlayer.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
+						}
 
-               if (SevenSealData.hasCurse(serverPlayer, 3) && time % 20L == 0L) {
-                  wearing(serverPlayer);
-               }
+						if (SevenSealData.hasCurse(serverPlayer, 7)) {
+							serverPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, false, false));
+							serverPlayer.addEffect(new MobEffectInstance(MobEffects.HUNGER, 60, 0, false, false));
+							serverPlayer.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 0, false, false));
+							serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, false));
+						}
+					}
 
-               if (SevenSealData.hasCurse(serverPlayer, 6) && time % 100L == 0L) {
-                  angerNeutrals(serverPlayer);
-               }
-            }
-         }
-      }
-   }
+					if (SevenSealData.hasCurse(serverPlayer, 3) && time % 20L == 0L) {
+						wearing(serverPlayer);
+					}
 
-   private static void wearing(ServerPlayer player) {
-      damageWear(player.getMainHandItem());
-      damageWear(player.getOffhandItem());
+					if (SevenSealData.hasCurse(serverPlayer, 6) && time % 100L == 0L) {
+						angerNeutrals(serverPlayer);
+					}
+				}
+			}
+		}
+	}
 
-      for (ItemStack stack : player.getInventory().armor) {
-         damageWear(stack);
-      }
-   }
+	private static void wearing(ServerPlayer player) {
+		damageWear(player.getMainHandItem());
+		damageWear(player.getOffhandItem());
 
-   private static void damageWear(ItemStack stack) {
-      if (!stack.isEmpty() && stack.isDamageableItem()) {
-         if (stack.getDamageValue() < stack.getMaxDamage() - 1) {
-            stack.setDamageValue(stack.getDamageValue() + 1);
-         }
-      }
-   }
+		for (ItemStack stack : player.getInventory().armor) {
+			damageWear(stack);
+		}
+	}
 
-   private static void angerNeutrals(ServerPlayer player) {
-      ServerLevel level = player.serverLevel();
+	private static void damageWear(ItemStack stack) {
+		if (!stack.isEmpty() && stack.isDamageableItem()) {
+			if (stack.getDamageValue() < stack.getMaxDamage() - 1) {
+				stack.setDamageValue(stack.getDamageValue() + 1);
+			}
+		}
+	}
 
-      for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16.0))) {
-         if (mob instanceof NeutralMob neutral
-            && (
-               mob instanceof Wolf
-                  || mob instanceof EnderMan
-                  || mob instanceof PolarBear
-                  || mob instanceof IronGolem
-                  || mob instanceof Panda
-                  || mob instanceof Llama
-                  || mob instanceof Dolphin
-                  || mob instanceof ZombifiedPiglin
-                  || mob instanceof Hoglin
-                  || mob instanceof PiglinBrute
-                  || mob instanceof Bee
-            )) {
-            neutral.setPersistentAngerTarget(player.getUUID());
-            neutral.startPersistentAngerTimer();
-            neutral.setTarget(player);
-         }
-      }
-   }
+	private static void angerNeutrals(ServerPlayer player) {
+		ServerLevel level = player.serverLevel();
 
-   @SubscribeEvent
-   public static void onDeath(LivingDeathEvent event) {
-      LivingEntity dead = event.getEntity();
-      if (dead instanceof Player player) {
-         DEATH_LEVELS.put(player.getUUID(), player.experienceLevel);
-      }
+		for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16.0))) {
+			if (mob instanceof NeutralMob neutral
+				&& (
+					mob instanceof Wolf
+						|| mob instanceof EnderMan
+						|| mob instanceof PolarBear
+						|| mob instanceof IronGolem
+						|| mob instanceof Panda
+						|| mob instanceof Llama
+						|| mob instanceof Dolphin
+						|| mob instanceof ZombifiedPiglin
+						|| mob instanceof Hoglin
+						|| mob instanceof PiglinBrute
+						|| mob instanceof Bee
+				)) {
+				neutral.setPersistentAngerTarget(player.getUUID());
+				neutral.startPersistentAngerTimer();
+				neutral.setTarget(player);
+			}
+		}
+	}
+	//endregion
 
-      if (event.getSource().getEntity() instanceof ServerPlayer serverPlayer) {
-         if (SevenSealData.hasBless(serverPlayer, 2)) {
-            serverPlayer.giveExperiencePoints(5);
-         }
+	//region 事件：死亡与重生
+	@SubscribeEvent
+	public static void onDeath(LivingDeathEvent event) {
+		LivingEntity dead = event.getEntity();
+		if (dead instanceof Player player) {
+			DEATH_LEVELS.put(player.getUUID(), player.experienceLevel);
+		}
 
-         if (dead instanceof Warden && SevenSealData.hasSeal(serverPlayer) && SevenSealData.hasCurse(serverPlayer, 5)) {
-            SevenSealData.removeCurse(serverPlayer, 5);
-            serverPlayer.displayClientMessage(Component.translatable("stoneadventure.septem.unc_5_done"), false);
-         }
-      }
-   }
+		if (event.getSource().getEntity() instanceof ServerPlayer serverPlayer) {
+			if (SevenSealData.hasBless(serverPlayer, 2)) {
+				serverPlayer.giveExperiencePoints(5);
+			}
 
-   @SubscribeEvent
-   public static void onRespawn(PlayerRespawnEvent event) {
-      Player player = event.getEntity();
-      Integer saved = DEATH_LEVELS.remove(player.getUUID());
-      if (saved != null && player instanceof ServerPlayer serverPlayer) {
-         if (SevenSealData.hasBless(serverPlayer, 4)) {
-            int levels = (int)(saved.intValue() * 0.5F);
-            if (levels > 0) {
-               serverPlayer.giveExperienceLevels(levels);
-            }
-         }
-      }
-   }
+			if (dead instanceof Warden && SevenSealData.hasSeal(serverPlayer) && SevenSealData.hasCurse(serverPlayer, 5)) {
+				SevenSealData.removeCurse(serverPlayer, 5);
+				serverPlayer.displayClientMessage(Component.translatable("stoneadventure.septem.unc_5_done"), false);
+			}
+		}
+	}
+
+	@SubscribeEvent
+	public static void onRespawn(PlayerRespawnEvent event) {
+		Player player = event.getEntity();
+		Integer saved = DEATH_LEVELS.remove(player.getUUID());
+		if (saved != null && player instanceof ServerPlayer serverPlayer) {
+			if (SevenSealData.hasBless(serverPlayer, 4)) {
+				int levels = (int)(saved.intValue() * 0.5F);
+				if (levels > 0) {
+					serverPlayer.giveExperienceLevels(levels);
+				}
+			}
+		}
+	}
+	//endregion
 }

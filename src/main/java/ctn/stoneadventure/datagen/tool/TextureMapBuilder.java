@@ -3,231 +3,255 @@ package ctn.stoneadventure.datagen.tool;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/** 生成物品模型属性条件到纹理后缀映射表的工具。 */
 public class TextureMapBuilder {
-   private static final String EMPTY_STRING = "";
-   private static final float ROUNDING_FACTOR = 100.0F;
-   private final Map<Float, String> textureMap;
-   private final int maxCount;
-   private final float correct;
+	private static final String EMPTY_STRING = "";
+	private static final float ROUNDING_FACTOR = 100.0F;
+	private final Map<Float, String> textureMap;
+	private final int maxCount;
+	private final float correct;
 
-   public TextureMapBuilder() {
-      this(64);
-   }
+	public TextureMapBuilder() {
+		this(64);
+	}
 
-   public TextureMapBuilder(int maxCount) {
-      if (maxCount <= 0) {
-         throw new IllegalArgumentException("maxCount must be greater than 0");
-      } else {
-         this.textureMap = new LinkedHashMap<>();
-         float correctValue = 1.0F;
-         int i = 0;
+	public TextureMapBuilder(int maxCount) {
+		if (maxCount <= 0) {
+			throw new IllegalArgumentException("maxCount must be greater than 0");
+		}
 
-         for (int j = String.valueOf(maxCount).length(); i < j; i++) {
-            correctValue *= 0.1F;
-         }
+		this.textureMap = new LinkedHashMap<>();
+		float correctValue = 1.0F;
+		int digitCount = String.valueOf(maxCount).length();
 
-         this.correct = correctValue;
+		for (int digitIndex = 0; digitIndex < digitCount; digitIndex++) {
+			correctValue *= 0.1F;
+		}
 
-         for (int ix = 0; ix < maxCount; ix++) {
-            this.textureMap.put(round(ix * correctValue), "");
-         }
+		this.correct = correctValue;
 
-         this.maxCount = maxCount;
-      }
-   }
+		for (int index = 0; index < maxCount; index++) {
+			this.textureMap.put(round(index * correctValue), "");
+		}
 
-   public static float round(float value) {
-      return Math.round(value * 100.0F) / 100.0F;
-   }
+		this.maxCount = maxCount;
+	}
 
-   public TextureMapBuilder sharing(String[] names) {
-      this.validateNamesArray(names);
-      int count = (int)round((float)this.maxCount / names.length);
-      if (count == 0) {
-         count = 1;
-      }
+	/**
+	 * 保留两位小数的取整。
+	 *
+	 * @param value 原值
+	 * @return 取整后的值
+	 */
+	public static float round(float value) {
+		return Math.round(value * 100.0F) / 100.0F;
+	}
 
-      int i = 0;
-      int j = 0;
+	//region 分组共享
+	/**
+	 * 按名称数组平铺整条映射表。
+	 *
+	 * @param names 纹理名数组
+	 * @return 当前构建器
+	 */
+	public TextureMapBuilder sharing(String[] names) {
+		validateNamesArray(names);
+		int count = (int)round((float)this.maxCount / names.length);
+		if (count == 0) {
+			count = 1;
+		}
 
-      for (int k = 0; i < this.maxCount; k++) {
-         String name = names[j];
-         if (k == count && i > 0) {
-            j = Math.min(j + 1, names.length - 1);
-            k = 0;
-         }
+		int index = 0;
+		int nameIndex = 0;
 
-         this.textureMap.put(round(i * this.correct), name);
-         i++;
-      }
+		for (int groupCounter = 0; index < this.maxCount; groupCounter++) {
+			String name = names[nameIndex];
+			if (groupCounter == count && index > 0) {
+				nameIndex = Math.min(nameIndex + 1, names.length - 1);
+				groupCounter = 0;
+			}
 
-      return this;
-   }
+			this.textureMap.put(round(index * this.correct), name);
+			index++;
+		}
 
-   private void validateNamesArray(String[] names) {
-      if (names == null || names.length == 0) {
-         throw new IllegalArgumentException("names array cannot be null or empty");
-      }
-   }
+		return this;
+	}
 
-   public TextureMapBuilder sharing(int sharingCount) {
-      return this.sharingInternal("", sharingCount);
-   }
+	private void validateNamesArray(String[] names) {
+		if (names == null || names.length == 0) {
+			throw new IllegalArgumentException("names array cannot be null or empty");
+		}
+	}
 
-   private TextureMapBuilder sharingInternal(String prefix, int sharingCount) {
-      this.validateSharingCount(sharingCount);
-      int count = Math.max(1, Math.round((float)this.maxCount / sharingCount));
-      int i = 0;
-      int j = 0;
+	public TextureMapBuilder sharing(int sharingCount) {
+		return sharingInternal("", sharingCount);
+	}
 
-      for (int k = 0; i < this.maxCount; k++) {
-         if (k == count && i > 0) {
-            j = Math.min(j + 1, sharingCount - 1);
-            k = 0;
-         }
+	private TextureMapBuilder sharingInternal(String prefix, int sharingCount) {
+		validateSharingCount(sharingCount);
+		int count = Math.max(1, Math.round((float)this.maxCount / sharingCount));
+		int index = 0;
+		int groupIndex = 0;
 
-         String name = j != 0 ? prefix + j : "";
-         this.textureMap.put(round(i * this.correct), name);
-         i++;
-      }
+		for (int groupCounter = 0; index < this.maxCount; groupCounter++) {
+			if (groupCounter == count && index > 0) {
+				groupIndex = Math.min(groupIndex + 1, sharingCount - 1);
+				groupCounter = 0;
+			}
 
-      return this;
-   }
+			String name = groupIndex != 0 ? prefix + groupIndex : "";
+			this.textureMap.put(round(index * this.correct), name);
+			index++;
+		}
 
-   private void validateSharingCount(int sharingCount) {
-      if (sharingCount <= 0) {
-         throw new IllegalArgumentException("sharingCount must be greater than 0");
-      }
-   }
+		return this;
+	}
 
-   public TextureMapBuilder sharing(String additional, int sharingCount) {
-      if (additional == null) {
-         additional = "";
-      }
+	private void validateSharingCount(int sharingCount) {
+		if (sharingCount <= 0) {
+			throw new IllegalArgumentException("sharingCount must be greater than 0");
+		}
+	}
 
-      return this.sharingInternal(additional, sharingCount);
-   }
+	public TextureMapBuilder sharing(String additional, int sharingCount) {
+		if (additional == null) {
+			additional = "";
+		}
 
-   public TextureMapBuilder sharingWithoutHeadAndTail(String[] names) {
-      this.validateNamesArray(names);
-      return this.maxCount <= 2 ? this : this.sharing(1, this.maxCount - 2, names);
-   }
+		return sharingInternal(additional, sharingCount);
+	}
+	//endregion
 
-   public TextureMapBuilder sharing(int startIndex, int endIndex, String[] names) {
-      this.validateNamesArray(names);
-      this.validateIndexRange(startIndex, endIndex);
-      int range = endIndex - startIndex + 1;
-      int count = Math.max(1, Math.round((float)range / names.length));
-      int i = startIndex;
-      int j = 1;
+	//region 头尾与区间
+	public TextureMapBuilder sharingWithoutHeadAndTail(String[] names) {
+		validateNamesArray(names);
+		return this.maxCount <= 2 ? this : sharing(1, this.maxCount - 2, names);
+	}
 
-      for (int k = 0; i <= endIndex; k++) {
-         String name = names[j];
-         if (k == count) {
-            j++;
-            k = 0;
-         }
+	public TextureMapBuilder sharing(int startIndex, int endIndex, String[] names) {
+		validateNamesArray(names);
+		validateIndexRange(startIndex, endIndex);
+		int range = endIndex - startIndex + 1;
+		int count = Math.max(1, Math.round((float)range / names.length));
+		int index = startIndex;
+		int nameIndex = 1;
 
-         this.textureMap.put(round(i * this.correct), name);
-         i++;
-      }
+		for (int groupCounter = 0; index <= endIndex; groupCounter++) {
+			String name = names[nameIndex];
+			if (groupCounter == count) {
+				nameIndex++;
+				groupCounter = 0;
+			}
 
-      return this;
-   }
+			this.textureMap.put(round(index * this.correct), name);
+			index++;
+		}
 
-   private void validateIndexRange(int startIndex, int endIndex) {
-      if (startIndex < 0 || endIndex >= this.maxCount || startIndex > endIndex) {
-         throw new IllegalArgumentException("startIndex and endIndex must be valid range");
-      }
-   }
+		return this;
+	}
 
-   public TextureMapBuilder sharingWithoutHeadAndTail(int sharingCount) {
-      return this.sharingWithoutHeadAndTail("", sharingCount);
-   }
+	private void validateIndexRange(int startIndex, int endIndex) {
+		if (startIndex < 0 || endIndex >= this.maxCount || startIndex > endIndex) {
+			throw new IllegalArgumentException("startIndex and endIndex must be valid range");
+		}
+	}
 
-   public TextureMapBuilder sharingWithoutHeadAndTail(String additional, int sharingCount) {
-      if (additional == null) {
-         additional = "";
-      }
+	public TextureMapBuilder sharingWithoutHeadAndTail(int sharingCount) {
+		return sharingWithoutHeadAndTail("", sharingCount);
+	}
 
-      return this.maxCount <= 2 ? this : this.sharing(1, this.maxCount - 2, additional, sharingCount);
-   }
+	public TextureMapBuilder sharingWithoutHeadAndTail(String additional, int sharingCount) {
+		if (additional == null) {
+			additional = "";
+		}
 
-   public TextureMapBuilder sharing(int startIndex, int endIndex, String additional, int sharingCount) {
-      if (additional == null) {
-         additional = "";
-      }
+		return this.maxCount <= 2 ? this : sharing(1, this.maxCount - 2, additional, sharingCount);
+	}
 
-      return this.sharingInternal(startIndex, endIndex, additional, sharingCount);
-   }
+	public TextureMapBuilder sharing(int startIndex, int endIndex, String additional, int sharingCount) {
+		if (additional == null) {
+			additional = "";
+		}
 
-   private TextureMapBuilder sharingInternal(int startIndex, int endIndex, String prefix, int groupCount) {
-      this.validateSharingCount(groupCount);
-      this.validateIndexRange(startIndex, endIndex);
-      int range = endIndex - startIndex + 1;
-      int count = Math.max(1, Math.round((float)range / groupCount));
-      int i = startIndex;
-      int j = 1;
+		return sharingInternal(startIndex, endIndex, additional, sharingCount);
+	}
 
-      for (int k = 0; i <= endIndex; k++) {
-         if (k == count) {
-            j++;
-            k = 0;
-         }
+	private TextureMapBuilder sharingInternal(int startIndex, int endIndex, String prefix, int groupCount) {
+		validateSharingCount(groupCount);
+		validateIndexRange(startIndex, endIndex);
+		int range = endIndex - startIndex + 1;
+		int count = Math.max(1, Math.round((float)range / groupCount));
+		int index = startIndex;
+		int groupIndex = 1;
 
-         String name = prefix + j;
-         this.textureMap.put(round(i * this.correct), name);
-         i++;
-      }
+		for (int groupCounter = 0; index <= endIndex; groupCounter++) {
+			if (groupCounter == count) {
+				groupIndex++;
+				groupCounter = 0;
+			}
 
-      return this;
-   }
+			String name = prefix + groupIndex;
+			this.textureMap.put(round(index * this.correct), name);
+			index++;
+		}
 
-   public TextureMapBuilder sharing(int startIndex, int endIndex, int sharingCount) {
-      return this.sharingInternal(startIndex, endIndex, "", sharingCount);
-   }
+		return this;
+	}
 
-   public TextureMapBuilder head(String name) {
-      this.textureMap.put(0.0F, name);
-      return this;
-   }
+	public TextureMapBuilder sharing(int startIndex, int endIndex, int sharingCount) {
+		return sharingInternal(startIndex, endIndex, "", sharingCount);
+	}
 
-   public TextureMapBuilder tail(String name) {
-      this.textureMap.put(round((this.maxCount - 1) * this.correct), name);
-      return this;
-   }
+	public TextureMapBuilder head(String name) {
+		this.textureMap.put(0.0F, name);
+		return this;
+	}
 
-   public TextureMapBuilder set(float index1, float index2, String name) {
-      if (index1 > index2) {
-         float temp = index1;
-         index1 = index2;
-         index2 = temp;
-      }
+	public TextureMapBuilder tail(String name) {
+		this.textureMap.put(round((this.maxCount - 1) * this.correct), name);
+		return this;
+	}
+	//endregion
 
-      int start = Math.round(index1 / this.correct);
-      int end = Math.round(index2 / this.correct);
+	//region 区间赋值
+	public TextureMapBuilder set(float index1, float index2, String name) {
+		if (index1 > index2) {
+			float temp = index1;
+			index1 = index2;
+			index2 = temp;
+		}
 
-      for (int i = start; i < end; i++) {
-         this.textureMap.put(round(i * this.correct), name);
-      }
+		int start = Math.round(index1 / this.correct);
+		int end = Math.round(index2 / this.correct);
 
-      return this;
-   }
+		for (int i = start; i < end; i++) {
+			this.textureMap.put(round(i * this.correct), name);
+		}
 
-   public TextureMapBuilder set(int index, String name) {
-      if (index < 0) {
-         throw new IllegalArgumentException("index must be greater than or equal to 0");
-      } else {
-         return this.set(round(index * this.correct), name);
-      }
-   }
+		return this;
+	}
 
-   public TextureMapBuilder set(float index, String name) {
-      this.textureMap.put(index, name);
-      return this;
-   }
+	public TextureMapBuilder set(int index, String name) {
+		if (index < 0) {
+			throw new IllegalArgumentException("index must be greater than or equal to 0");
+		}
 
-   public Map<Float, String> builder() {
-      return this.textureMap;
-   }
+		return set(round(index * this.correct), name);
+	}
+
+	public TextureMapBuilder set(float index, String name) {
+		this.textureMap.put(index, name);
+		return this;
+	}
+
+	/**
+	 * 输出构建好的映射表。
+	 *
+	 * @return 属性条件到纹理后缀的映射
+	 */
+	public Map<Float, String> builder() {
+		return this.textureMap;
+	}
+	//endregion
 }

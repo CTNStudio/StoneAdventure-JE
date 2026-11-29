@@ -9,16 +9,19 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
 @EventBusSubscriber(
-   modid = "stoneadventure"
+	modid = SA_ID
 )
 public class StoneHeartLoginHandler {
-   @SubscribeEvent
-   public static void onPlayerLogin(PlayerLoggedInEvent event) {
-      if (event.getEntity() instanceof ServerPlayer player) {
-         PacketDistributor.sendToPlayer(
-            player, new StoneHeartSyncPayload(StoneHeartData.get(player), StoneHeartData.getMax(player)), new CustomPacketPayload[0]
-         );
-      }
-   }
+	/** 登录时把石之心的当前值与上限同步给客户端。 */
+	@SubscribeEvent
+	public static void onPlayerLogin(PlayerLoggedInEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			PacketDistributor.sendToPlayer(
+				player, new StoneHeartSyncPayload(StoneHeartData.get(player), StoneHeartData.getMax(player)), new CustomPacketPayload[0]
+			);
+		}
+	}
 }

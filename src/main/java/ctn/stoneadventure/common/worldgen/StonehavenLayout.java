@@ -7,6 +7,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /** 世界布局：抖动 Voronoi 网格，一个格子一个群系，格子边界就是石油河。 */
 public final class StonehavenLayout {
+	//region 常量与字段
 	/** 一个群系格子的平均边长（格）。 */
 	public static final int CELL = 256;
 	/** 格子中心的最大偏移，按格子边长的比例。 */
@@ -24,7 +25,9 @@ public final class StonehavenLayout {
 
 	private StonehavenLayout() {
 	}
+	//endregion
 
+	//region 种子与网格采样
 	/** 当前世界的种子，保证客户端与服务端布局一致。 */
 	public static long seed() {
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
@@ -42,8 +45,7 @@ public final class StonehavenLayout {
 		return cachedSeed;
 	}
 
-	/**
-	 /** 采样布局：这一列属于哪个格子，以及离格子边界的距离（格）。 */
+	/** 采样布局：这一列属于哪个格子，以及离格子边界的距离（格）。 */
 	public static CellSample sample(int x, int z) {
 		return sample(x, z, new CellSample());
 	}
@@ -116,7 +118,9 @@ public final class StonehavenLayout {
 		long hash = mix(sample.cellX, sample.cellZ, seed() ^ 0x5DEECE66DL);
 		return (int) Math.floorMod(hash, count);
 	}
+	//endregion
 
+	//region 采样结果与噪声工具
 	/** sample 的返回值。 */
 	public static final class CellSample {
 		public long cellX;
@@ -154,4 +158,5 @@ public final class StonehavenLayout {
 		double n11 = hash01(xi + 1, zi + 1, seed, salt) * 2.0 - 1.0;
 		return Mth.lerp(v, Mth.lerp(u, n00, n10), Mth.lerp(u, n01, n11));
 	}
+	//endregion
 }

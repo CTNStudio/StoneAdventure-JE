@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public class AbyssWormSpawnEggItem extends DeferredSpawnEggItem {
-   public AbyssWormSpawnEggItem() {
-      super(SaEntityTypes.ABYSS_WORM, 16777215, 16777215, new Properties());
-   }
+	public AbyssWormSpawnEggItem() {
+		super(SaEntityTypes.ABYSS_WORM, 16777215, 16777215, new Properties());
+	}
 }

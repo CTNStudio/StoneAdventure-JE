@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public class PaleMartyrSpawnEggItem extends DeferredSpawnEggItem {
-   public PaleMartyrSpawnEggItem() {
-      super(SaEntityTypes.PALE_MARTYR, 16777215, 16777215, new Properties());
-   }
+	public PaleMartyrSpawnEggItem() {
+		super(SaEntityTypes.PALE_MARTYR, 16777215, 16777215, new Properties());
+	}
 }

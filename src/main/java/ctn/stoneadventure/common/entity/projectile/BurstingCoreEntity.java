@@ -12,28 +12,31 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 
 public class BurstingCoreEntity extends ThrowableItemProjectile {
-   public BurstingCoreEntity(EntityType<? extends BurstingCoreEntity> type, Level level) {
-      super(type, level);
-   }
+	public BurstingCoreEntity(EntityType<? extends BurstingCoreEntity> type, Level level) {
+		super(type, level);
+	}
 
-   public BurstingCoreEntity(Level level, LivingEntity shooter) {
-      super(SaEntityTypes.BURSTING_CORE.get(), shooter, level);
-   }
+	public BurstingCoreEntity(Level level, LivingEntity shooter) {
+		super(SaEntityTypes.BURSTING_CORE.get(), shooter, level);
+	}
 
-   protected Item getDefaultItem() {
-      return (Item)SaItems.BURSTING_CORE.get();
-   }
+	@Override
+	protected Item getDefaultItem() {
+		return SaItems.BURSTING_CORE.get();
+	}
 
-   protected void onHitBlock(BlockHitResult result) {
-      super.onHitBlock(result);
-      if (!this.level().isClientSide) {
-         this.level().explode(this, this.getX(), this.getY(), this.getZ(), 2.0F, false, ExplosionInteraction.BLOCK);
-         this.discard();
-      }
-   }
+	@Override
+	protected void onHitBlock(BlockHitResult result) {
+		super.onHitBlock(result);
+		if (!level().isClientSide) {
+			level().explode(this, getX(), getY(), getZ(), 2.0F, false, ExplosionInteraction.BLOCK);
+			discard();
+		}
+	}
 
-   protected void onHitEntity(EntityHitResult result) {
-      super.onHitEntity(result);
-      result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 1.0F);
-   }
+	@Override
+	protected void onHitEntity(EntityHitResult result) {
+		super.onHitEntity(result);
+		result.getEntity().hurt(damageSources().thrown(this, getOwner()), 1.0F);
+	}
 }

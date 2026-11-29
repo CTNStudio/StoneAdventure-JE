@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public class SandstoneGuardSpawnEggItem extends DeferredSpawnEggItem {
-   public SandstoneGuardSpawnEggItem() {
-      super(SaEntityTypes.SANDSTONE_GUARD, 16777215, 16777215, new Properties());
-   }
+	public SandstoneGuardSpawnEggItem() {
+		super(SaEntityTypes.SANDSTONE_GUARD, 16777215, 16777215, new Properties());
+	}
 }

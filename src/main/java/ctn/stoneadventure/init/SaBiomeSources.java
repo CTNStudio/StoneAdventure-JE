@@ -3,10 +3,11 @@ package ctn.stoneadventure.init;
 import com.mojang.serialization.MapCodec;
 import ctn.stoneadventure.StoneAdventure;
 import ctn.stoneadventure.common.worldgen.StonehavenBiomeSource;
-import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
 
 public final class SaBiomeSources {
 	public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =

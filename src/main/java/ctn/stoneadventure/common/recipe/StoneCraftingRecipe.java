@@ -13,51 +13,59 @@ import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.Level;
 
 public class StoneCraftingRecipe implements CraftingRecipe {
-   private final String group;
-   private final CraftingBookCategory category;
-   private final ShapedRecipePattern pattern;
-   private final ItemStack result;
+	private final String group;
+	private final CraftingBookCategory category;
+	private final ShapedRecipePattern pattern;
+	private final ItemStack result;
 
-   public StoneCraftingRecipe(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result) {
-      this.group = group;
-      this.category = category;
-      this.pattern = pattern;
-      this.result = result;
-   }
+	public StoneCraftingRecipe(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result) {
+		this.group = group;
+		this.category = category;
+		this.pattern = pattern;
+		this.result = result;
+	}
 
-   public boolean matches(CraftingInput input, Level level) {
-      return this.pattern.matches(input);
-   }
+	@Override
+	public boolean matches(CraftingInput input, Level level) {
+		return this.pattern.matches(input);
+	}
 
-   public ItemStack assemble(CraftingInput input, Provider registries) {
-      return this.result.copy();
-   }
+	@Override
+	public ItemStack assemble(CraftingInput input, Provider registries) {
+		return this.result.copy();
+	}
 
-   public boolean canCraftInDimensions(int width, int height) {
-      return width >= this.pattern.width() && height >= this.pattern.height();
-   }
+	@Override
+	public boolean canCraftInDimensions(int width, int height) {
+		return width >= this.pattern.width() && height >= this.pattern.height();
+	}
 
-   public ItemStack getResultItem(Provider registries) {
-      return this.result;
-   }
+	@Override
+	public ItemStack getResultItem(Provider registries) {
+		return this.result;
+	}
 
-   public RecipeSerializer<?> getSerializer() {
-      return (RecipeSerializer<?>)SaRecipeSerializers.STONE_CRAFTING.get();
-   }
+	@Override
+	public RecipeSerializer<?> getSerializer() {
+		return (RecipeSerializer<?>)SaRecipeSerializers.STONE_CRAFTING.get();
+	}
 
-   public RecipeType<?> getType() {
-      return (RecipeType<?>)SaRecipeTypes.STONE_CRAFTING.get();
-   }
+	@Override
+	public RecipeType<?> getType() {
+		return (RecipeType<?>)SaRecipeTypes.STONE_CRAFTING.get();
+	}
 
-   public String getGroup() {
-      return this.group;
-   }
+	@Override
+	public String getGroup() {
+		return this.group;
+	}
 
-   public CraftingBookCategory category() {
-      return this.category;
-   }
+	@Override
+	public CraftingBookCategory category() {
+		return this.category;
+	}
 
-   public ShapedRecipePattern getPattern() {
-      return this.pattern;
-   }
+	public ShapedRecipePattern getPattern() {
+		return this.pattern;
+	}
 }

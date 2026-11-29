@@ -6,15 +6,17 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 public class MimicStoneFlowerBlock extends CropBlock {
-   public MimicStoneFlowerBlock(Properties properties) {
-      super(properties);
-   }
+	public MimicStoneFlowerBlock(Properties properties) {
+		super(properties);
+	}
 
-   protected ItemLike getBaseSeedId() {
-      return (ItemLike)SaItems.BUDDING_STONE.get();
-   }
+	@Override
+	protected ItemLike getBaseSeedId() {
+		return SaItems.BUDDING_STONE.get();
+	}
 
-   public int getMaxAge() {
-      return 4;
-   }
+	@Override
+	public int getMaxAge() {
+		return 4;
+	}
 }

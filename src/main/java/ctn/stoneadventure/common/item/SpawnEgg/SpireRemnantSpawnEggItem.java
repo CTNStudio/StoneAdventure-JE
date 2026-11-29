@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public class SpireRemnantSpawnEggItem extends DeferredSpawnEggItem {
-   public SpireRemnantSpawnEggItem() {
-      super(SaEntityTypes.SPIRE_REMNANT, 16777215, 16777215, new Properties());
-   }
+	public SpireRemnantSpawnEggItem() {
+		super(SaEntityTypes.SPIRE_REMNANT, 16777215, 16777215, new Properties());
+	}
 }

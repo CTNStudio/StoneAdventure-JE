@@ -1,9 +1,6 @@
 package ctn.stoneadventure.datagen.tag;
 
 import ctn.stoneadventure.init.SaBlocks;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import javax.annotation.CheckForNull;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -14,40 +11,66 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import javax.annotation.CheckForNull;
+
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
+/** 方块标签数据生成器。 */
 public class SaBlockTags extends BlockTagsProvider {
-   public SaBlockTags(PackOutput output, CompletableFuture<Provider> lookupProvider, @CheckForNull ExistingFileHelper existingFileHelper) {
-      super(output, lookupProvider, "stoneadventure", existingFileHelper);
-   }
+	public SaBlockTags(PackOutput output, CompletableFuture<Provider> lookupProvider, @CheckForNull ExistingFileHelper existingFileHelper) {
+		super(output, lookupProvider, SA_ID, existingFileHelper);
+	}
 
-   protected void addTags(@NotNull Provider capability) {
-      this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add((Block)SaBlocks.STONE_TOTEM_DOLL.get());
-      this.tag(BlockTags.NEEDS_STONE_TOOL).add((Block)SaBlocks.STONE_TOTEM_DOLL.get());
-      this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add((Block)SaBlocks.STONE_ESSENCE_ORE.get()).add((Block)SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get());
-      this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add((Block)SaBlocks.STONE_ESSENCE_ORE.get()).add((Block)SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get());
-      this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add((Block)SaBlocks.STONE_SUMMONER_ACTIVATED.get());
-      this.tag(BlockTags.NEEDS_STONE_TOOL).add((Block)SaBlocks.STONE_SUMMONER_ACTIVATED.get());
-      this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add((Block)SaBlocks.PETRIFIED_OAK_LOG.get()).add((Block)SaBlocks.PETRIFIED_OAK_LEAVES.get());
-      this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add((Block)SaBlocks.PETRIFIED_HUSK.get());
-      this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add((Block)SaBlocks.PETRIFIED_HUSK.get());
-   }
+	@Override
+	protected void addTags(@NotNull Provider capability) {
+		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SaBlocks.STONE_TOTEM_DOLL.get());
+		tag(BlockTags.NEEDS_STONE_TOOL).add(SaBlocks.STONE_TOTEM_DOLL.get());
+		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SaBlocks.STONE_ESSENCE_ORE.get()).add(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get());
+		tag(BlockTags.NEEDS_DIAMOND_TOOL).add(SaBlocks.STONE_ESSENCE_ORE.get()).add(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get());
+		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SaBlocks.STONE_SUMMONER_ACTIVATED.get());
+		tag(BlockTags.NEEDS_STONE_TOOL).add(SaBlocks.STONE_SUMMONER_ACTIVATED.get());
+		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SaBlocks.PETRIFIED_OAK_LOG.get()).add(SaBlocks.PETRIFIED_OAK_LEAVES.get());
+		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SaBlocks.PETRIFIED_HUSK.get());
+		tag(BlockTags.NEEDS_DIAMOND_TOOL).add(SaBlocks.PETRIFIED_HUSK.get());
+	}
 
-   protected final void addTags(TagKey<Block> tagKey, List<DeferredBlock<Block>> blocks) {
-      for (DeferredBlock<Block> block : blocks) {
-         this.tag(tagKey).add(block.getKey());
-      }
-   }
+	/**
+	 * 把一组方块加入指定标签。
+	 *
+	 * @param tagKey 标签
+	 * @param blocks 方块注册项列表
+	 */
+	protected final void addTags(TagKey<Block> tagKey, List<DeferredBlock<Block>> blocks) {
+		for (DeferredBlock<Block> block : blocks) {
+			tag(tagKey).add(block.getKey());
+		}
+	}
 
-   @SafeVarargs
-   protected final void addTags(TagKey<Block> tagKey, List<DeferredBlock<Block>>... blocks) {
-      for (List<DeferredBlock<Block>> block : blocks) {
-         this.addTags(tagKey, block);
-      }
-   }
+	/**
+	 * 把多组方块加入同一个标签。
+	 *
+	 * @param tagKey 标签
+	 * @param blocks 多组方块注册项
+	 */
+	@SafeVarargs
+	protected final void addTags(TagKey<Block> tagKey, List<DeferredBlock<Block>>... blocks) {
+		for (List<DeferredBlock<Block>> block : blocks) {
+			addTags(tagKey, block);
+		}
+	}
 
-   @SafeVarargs
-   protected final void addTags(TagKey<Block> tagKey, DeferredBlock<Block>... blocks) {
-      for (DeferredBlock<Block> block : blocks) {
-         this.tag(tagKey).add(block.getKey());
-      }
-   }
+	/**
+	 * 把若干方块加入指定标签。
+	 *
+	 * @param tagKey 标签
+	 * @param blocks 方块注册项
+	 */
+	@SafeVarargs
+	protected final void addTags(TagKey<Block> tagKey, DeferredBlock<Block>... blocks) {
+		for (DeferredBlock<Block> block : blocks) {
+			tag(tagKey).add(block.getKey());
+		}
+	}
 }

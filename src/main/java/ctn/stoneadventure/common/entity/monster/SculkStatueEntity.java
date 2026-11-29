@@ -2,7 +2,6 @@ package ctn.stoneadventure.common.entity.monster;
 
 import ctn.stoneadventure.init.SaEntityTypes;
 import ctn.stoneadventure.init.SaSoundEvents;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -14,8 +13,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -26,218 +25,228 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public class SculkStatueEntity extends Monster {
-   private int summonTimer = 0;
-   private boolean isActive = false;
-   private int difficultyLevel = 1;
+	private int summonTimer = 0;
+	private boolean isActive = false;
+	private int difficultyLevel = 1;
 
-   public SculkStatueEntity(EntityType<? extends Monster> type, Level level) {
-      super(type, level);
-      this.setPersistenceRequired();
-   }
+	public SculkStatueEntity(EntityType<? extends Monster> type, Level level) {
+		super(type, level);
+		setPersistenceRequired();
+	}
 
-   public static Builder createAttributes() {
-      return Monster.createMonsterAttributes()
-         .add(Attributes.MAX_HEALTH, 20.0)
-         .add(Attributes.MOVEMENT_SPEED, 0.0)
-         .add(Attributes.ATTACK_DAMAGE, 0.0)
-         .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
-   }
+	public static Builder createAttributes() {
+		return Monster.createMonsterAttributes()
+			.add(Attributes.MAX_HEALTH, 20.0)
+			.add(Attributes.MOVEMENT_SPEED, 0.0)
+			.add(Attributes.ATTACK_DAMAGE, 0.0)
+			.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+	}
 
-   private int getDifficultyLevel() {
-      if (this.level() instanceof ServerLevel serverLevel) {
-         Difficulty var5 = serverLevel.getDifficulty();
-         int level;
-         switch (var5) {
-            case PEACEFUL:
-               return 0;
-            case EASY:
-               level = 0;
-               break;
-            case NORMAL:
-               level = 1;
-               break;
-            case HARD:
-               level = 2;
-               break;
-            default:
-               level = 1;
-         }
+	/**
+	 * 按世界难度折算 0-2 的难度档位；附近有 3 名以上可参战的玩家时再提升一档。
+	 */
+	private int getDifficultyLevel() {
+		if (level() instanceof ServerLevel serverLevel) {
+			Difficulty difficulty = serverLevel.getDifficulty();
+			if (difficulty == Difficulty.PEACEFUL) {
+				return 0;
+			}
 
-         List<Player> players = serverLevel.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(24.0), p -> !p.isSpectator() && !p.isCreative());
-         if (players.size() >= 3 && level < 2) {
-            level++;
-         }
+			int level = switch (difficulty) {
+				case EASY -> 0;
+				case NORMAL -> 1;
+				case HARD -> 2;
+				default -> 1;
+			};
 
-         return Math.max(0, Math.min(2, level));
-      } else {
-         return 1;
-      }
-   }
+			List<Player> players = serverLevel.getEntitiesOfClass(Player.class, getBoundingBox().inflate(24.0), p -> !p.isSpectator() && !p.isCreative());
+			if (players.size() >= 3 && level < 2) {
+				level++;
+			}
 
-   public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
-      SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
-      this.difficultyLevel = this.getDifficultyLevel();
+			return Math.max(0, Math.min(2, level));
+		}
 
-      double healthMul = switch (this.difficultyLevel) {
-         case 0 -> 0.6;
-         case 2 -> 1.5;
-         default -> 1.0;
-      };
-      this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0 * healthMul);
-      this.setHealth((float)(20.0 * healthMul));
-      return data;
-   }
+		return 1;
+	}
 
-   private double getActivationRange() {
-      return switch (this.difficultyLevel) {
-         case 0 -> 12.0;
-         case 2 -> 20.0;
-         default -> 16.0;
-      };
-   }
+	@Override
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
+		SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
+		this.difficultyLevel = getDifficultyLevel();
 
-   private double getDeactivationRange() {
-      return switch (this.difficultyLevel) {
-         case 0 -> 14.0;
-         case 2 -> 22.0;
-         default -> 18.0;
-      };
-   }
+		double healthMul = switch (this.difficultyLevel) {
+			case 0 -> 0.6;
+			case 2 -> 1.5;
+			default -> 1.0;
+		};
+		getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0 * healthMul);
+		setHealth((float)(20.0 * healthMul));
+		return data;
+	}
 
-   private int getSummonInterval() {
-      return switch (this.difficultyLevel) {
-         case 0 -> 300;
-         case 2 -> 160;
-         default -> 200;
-      };
-   }
+	private double getActivationRange() {
+		return switch (this.difficultyLevel) {
+			case 0 -> 12.0;
+			case 2 -> 20.0;
+			default -> 16.0;
+		};
+	}
 
-   private int getSummonCount() {
-      return switch (this.difficultyLevel) {
-         case 0 -> 1;
-         case 2 -> 2;
-         default -> 2;
-      };
-   }
+	private double getDeactivationRange() {
+		return switch (this.difficultyLevel) {
+			case 0 -> 14.0;
+			case 2 -> 22.0;
+			default -> 18.0;
+		};
+	}
 
-   protected void registerGoals() {
-      this.goalSelector.addGoal(1, new FloatGoal(this));
-      this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Player.class, true));
-   }
+	private int getSummonInterval() {
+		return switch (this.difficultyLevel) {
+			case 0 -> 300;
+			case 2 -> 160;
+			default -> 200;
+		};
+	}
 
-   public boolean isPushable() {
-      return false;
-   }
+	private int getSummonCount() {
+		return switch (this.difficultyLevel) {
+			case 0 -> 1;
+			case 2 -> 2;
+			default -> 2;
+		};
+	}
 
-   public void push(double x, double y, double z) {
-   }
+	@Override
+	protected void registerGoals() {
+		this.goalSelector.addGoal(1, new FloatGoal(this));
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Player.class, true));
+	}
 
-   public int getBaseExperienceReward() {
-      return switch (this.difficultyLevel) {
-         case 0 -> 20;
-         case 2 -> 45;
-         default -> 30;
-      };
-   }
+	@Override
+	public boolean isPushable() {
+		return false;
+	}
 
-   public void tick() {
-      super.tick();
-      if (!this.level().isClientSide) {
-         if (this.level() instanceof ServerLevel serverLevel) {
-            double var14 = this.getActivationRange();
-            double deactivationRange = this.getDeactivationRange();
-            boolean hasTarget = false;
+	@Override
+	public void push(double x, double y, double z) {
+	}
 
-            for (Player player : serverLevel.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(var14))) {
-               if (!player.isCreative() && !player.isSpectator() && player.hasLineOfSight(this)) {
-                  hasTarget = true;
-                  break;
-               }
-            }
+	@Override
+	public int getBaseExperienceReward() {
+		return switch (this.difficultyLevel) {
+			case 0 -> 20;
+			case 2 -> 45;
+			default -> 30;
+		};
+	}
 
-            if (this.isActive && !hasTarget) {
-               AABB outOfRange = this.getBoundingBox().inflate(deactivationRange);
-               boolean stillNear = !serverLevel.getEntitiesOfClass(Player.class, outOfRange).isEmpty();
-               if (!stillNear) {
-                  this.isActive = false;
-                  this.summonTimer = 0;
-               }
-            } else if (!this.isActive && hasTarget) {
-               this.isActive = true;
-               this.summonTimer = 0;
-            }
+	@Override
+	public void tick() {
+		super.tick();
+		if (!level().isClientSide) {
+			if (level() instanceof ServerLevel serverLevel) {
+				double activationRange = getActivationRange();
+				double deactivationRange = getDeactivationRange();
+				boolean hasTarget = false;
 
-            if (this.isActive) {
-               this.summonTimer++;
-               if (this.summonTimer >= this.getSummonInterval()) {
-                  this.summonTimer = 0;
+				for (Player player : serverLevel.getEntitiesOfClass(Player.class, getBoundingBox().inflate(activationRange))) {
+					if (!player.isCreative() && !player.isSpectator() && player.hasLineOfSight(this)) {
+						hasTarget = true;
+						break;
+					}
+				}
 
-                  for (int i = 0; i < 4; i++) {
-                     serverLevel.sendParticles(
-                        ParticleTypes.FLAME,
-                        this.getX() + (this.random.nextDouble() - 0.5),
-                        this.getY() + this.random.nextDouble() * 1.9,
-                        this.getZ() + (this.random.nextDouble() - 0.5),
-                        2,
-                        0.1,
-                        0.1,
-                        0.1,
-                        0.05
-                     );
-                  }
+				if (this.isActive && !hasTarget) {
+					AABB outOfRange = getBoundingBox().inflate(deactivationRange);
+					boolean stillNear = !serverLevel.getEntitiesOfClass(Player.class, outOfRange).isEmpty();
+					if (!stillNear) {
+						this.isActive = false;
+						this.summonTimer = 0;
+					}
+				} else if (!this.isActive && hasTarget) {
+					this.isActive = true;
+					this.summonTimer = 0;
+				}
 
-                  int count = this.getSummonCount();
+				if (this.isActive) {
+					this.summonTimer++;
+					if (this.summonTimer >= getSummonInterval()) {
+						this.summonTimer = 0;
 
-                  for (int i = 0; i < count; i++) {
-                     StonePuppetEntity puppet = (StonePuppetEntity)SaEntityTypes.STONE_PUPPET.get().create(serverLevel);
-                     if (puppet != null) {
-                        double dx = (this.random.nextDouble() - 0.5) * 1.5;
-                        double dz = (this.random.nextDouble() - 0.5) * 1.5;
-                        puppet.moveTo(this.getX() + dx, this.getY(), this.getZ() + dz, this.getYRot(), 0.0F);
-                        serverLevel.addFreshEntity(puppet);
-                     }
-                  }
-               }
-            }
-         }
-      }
-   }
+						for (int i = 0; i < 4; i++) {
+							serverLevel.sendParticles(
+								ParticleTypes.FLAME,
+								getX() + (this.random.nextDouble() - 0.5),
+								getY() + this.random.nextDouble() * 1.9,
+								getZ() + (this.random.nextDouble() - 0.5),
+								2,
+								0.1,
+								0.1,
+								0.1,
+								0.05
+							);
+						}
 
-   public void setYHeadRot(float rotation) {
-   }
+						int count = getSummonCount();
 
-   public void setYBodyRot(float rotation) {
-   }
+						for (int i = 0; i < count; i++) {
+							StonePuppetEntity puppet = (StonePuppetEntity)SaEntityTypes.STONE_PUPPET.get().create(serverLevel);
+							if (puppet != null) {
+								double dx = (this.random.nextDouble() - 0.5) * 1.5;
+								double dz = (this.random.nextDouble() - 0.5) * 1.5;
+								puppet.moveTo(getX() + dx, getY(), getZ() + dz, getYRot(), 0.0F);
+								serverLevel.addFreshEntity(puppet);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 
-   public static boolean checkSculkStatueSpawnRules(
-      EntityType<SculkStatueEntity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random
-   ) {
-      if (pos.getY() >= 0) {
-         return false;
-      } else {
-         Difficulty diff = level.getDifficulty();
+	@Override
+	public void setYHeadRot(float rotation) {
+	}
 
-         int maxLight = switch (diff) {
-            case EASY -> 5;
-            case NORMAL -> 7;
-            case HARD -> 9;
-            default -> 7;
-         };
-         return level.getRawBrightness(pos, 0) > maxLight ? false : checkMobSpawnRules(type, level, spawnType, pos, random);
-      }
-   }
+	@Override
+	public void setYBodyRot(float rotation) {
+	}
 
-   protected SoundEvent getAmbientSound() {
-      return null;
-   }
+	public static boolean checkSculkStatueSpawnRules(
+		EntityType<SculkStatueEntity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random
+	) {
+		if (pos.getY() >= 0) {
+			return false;
+		}
 
-   protected SoundEvent getHurtSound(DamageSource source) {
-      return SaSoundEvents.STONE_HURT.get();
-   }
+		Difficulty diff = level.getDifficulty();
 
-   protected SoundEvent getDeathSound() {
-      return SaSoundEvents.STONE_DEATH.get();
-   }
+		int maxLight = switch (diff) {
+			case EASY -> 5;
+			case NORMAL -> 7;
+			case HARD -> 9;
+			default -> 7;
+		};
+		return level.getRawBrightness(pos, 0) <= maxLight && checkMobSpawnRules(type, level, spawnType, pos, random);
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return null;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return SaSoundEvents.STONE_HURT.get();
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return SaSoundEvents.STONE_DEATH.get();
+	}
 }

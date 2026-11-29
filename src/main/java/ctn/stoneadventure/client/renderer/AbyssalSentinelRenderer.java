@@ -3,19 +3,22 @@ package ctn.stoneadventure.client.renderer;
 import ctn.stoneadventure.client.model.AbyssalSentinelModel;
 import ctn.stoneadventure.common.entity.monster.AbyssalSentinelEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
+import static ctn.stoneadventure.StoneAdventure.path;
+
 public class AbyssalSentinelRenderer extends MobRenderer<AbyssalSentinelEntity, AbyssalSentinelModel> {
-   public static final ModelLayerLocation LAYER = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("stoneadventure", "abyssal_sentinel"), "main");
-   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("stoneadventure", "textures/entity/abyssal_sentinel.png");
+	public static final ModelLayerLocation LAYER = new ModelLayerLocation(path("abyssal_sentinel"), "main");
+	private static final ResourceLocation TEXTURE = path("textures/entity/abyssal_sentinel.png");
 
-   public AbyssalSentinelRenderer(Context context) {
-      super(context, new AbyssalSentinelModel(context.bakeLayer(LAYER)), 1.1F);
-   }
+	public AbyssalSentinelRenderer(Context context) {
+		super(context, new AbyssalSentinelModel(context.bakeLayer(LAYER)), 1.1F);
+	}
 
-   public ResourceLocation getTextureLocation(AbyssalSentinelEntity entity) {
-      return TEXTURE;
-   }
+	@Override
+	public ResourceLocation getTextureLocation(AbyssalSentinelEntity entity) {
+		return TEXTURE;
+	}
 }

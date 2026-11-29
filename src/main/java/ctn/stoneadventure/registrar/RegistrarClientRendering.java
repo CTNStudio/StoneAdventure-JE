@@ -24,33 +24,35 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
 @EventBusSubscriber(
-   modid = "stoneadventure",
-   value = {Dist.CLIENT}
+	modid = SA_ID,
+	value = {Dist.CLIENT}
 )
 public class RegistrarClientRendering {
-   @SubscribeEvent
-   public static void registerEntityRenderers(RegisterRenderers event) {
-      System.out.println(">>> RegistrarClientRendering.registerEntityRenderers called!");
-      System.out.println(">>> Registering STONE_GUARD for type: " + SaEntityTypes.STONE_GUARD.get());
-      event.registerEntityRenderer(SaEntityTypes.BURSTING_CORE.get(), ThrownItemRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.STONE_GUARD.get(), StoneGuardRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.MOSSY_STONE_GUARD.get(), MossyStoneGuardRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.MOLTEN_STONE_GUARD.get(), MoltenStoneGuardRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.SANDSTONE_GUARD.get(), SandstoneGuardRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.DEEPSLATE_STONE_GUARD.get(), DeepslateStoneGuardRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.ELDER_STONE_GUARD.get(), ElderStoneGuardRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.MOLTEN_ELDER_STONE_GUARD.get(), MoltenElderStoneGuardRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.STONE_SHOOTER.get(), StoneShooterRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.MOSSY_STONE_SHOOTER.get(), MossyStoneShooterRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.SANDSTONE_SHOOTER.get(), SandstoneShooterRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.DEEPSLATE_STONE_SHOOTER.get(), DeepslateStoneShooterRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.MOLTEN_STONE_SHOOTER.get(), MoltenStoneShooterRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.STONE_PUPPET.get(), StonePuppetRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.MOLTEN_STONE_PUPPET.get(), MoltenStonePuppetRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.STONE_VAGABOND.get(), StoneVagabondRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.STONE_FISSURING_HUSK.get(), StoneFissuringHuskRenderer::new);
-      event.registerEntityRenderer(SaEntityTypes.STONE_BLOCK.get(), StoneBlockRenderer::new);
-      System.out.println(">>> Renderer registered for STONE_GUARD.");
-   }
+	@SubscribeEvent
+	public static void registerEntityRenderers(RegisterRenderers event) {
+		System.out.println(">>> RegistrarClientRendering.registerEntityRenderers called!");
+		System.out.println(">>> Registering STONE_GUARD for type: " + SaEntityTypes.STONE_GUARD.get());
+		event.registerEntityRenderer(SaEntityTypes.BURSTING_CORE.get(), ThrownItemRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.STONE_GUARD.get(), StoneGuardRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.MOSSY_STONE_GUARD.get(), MossyStoneGuardRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.MOLTEN_STONE_GUARD.get(), MoltenStoneGuardRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.SANDSTONE_GUARD.get(), SandstoneGuardRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.DEEPSLATE_STONE_GUARD.get(), DeepslateStoneGuardRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.ELDER_STONE_GUARD.get(), ElderStoneGuardRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.MOLTEN_ELDER_STONE_GUARD.get(), MoltenElderStoneGuardRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.STONE_SHOOTER.get(), StoneShooterRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.MOSSY_STONE_SHOOTER.get(), MossyStoneShooterRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.SANDSTONE_SHOOTER.get(), SandstoneShooterRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.DEEPSLATE_STONE_SHOOTER.get(), DeepslateStoneShooterRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.MOLTEN_STONE_SHOOTER.get(), MoltenStoneShooterRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.STONE_PUPPET.get(), StonePuppetRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.MOLTEN_STONE_PUPPET.get(), MoltenStonePuppetRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.STONE_VAGABOND.get(), StoneVagabondRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.STONE_FISSURING_HUSK.get(), StoneFissuringHuskRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.STONE_BLOCK.get(), StoneBlockRenderer::new);
+		System.out.println(">>> Renderer registered for STONE_GUARD.");
+	}
 }

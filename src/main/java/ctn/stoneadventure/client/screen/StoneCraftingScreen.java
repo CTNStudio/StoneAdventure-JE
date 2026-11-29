@@ -7,21 +7,25 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+import static ctn.stoneadventure.StoneAdventure.path;
+
 public class StoneCraftingScreen extends AbstractContainerScreen<StoneCraftingMenu> {
-   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("stoneadventure", "textures/gui/stone_crafting_table.png");
+	private static final ResourceLocation TEXTURE = path("textures/gui/stone_crafting_table.png");
 
-   public StoneCraftingScreen(StoneCraftingMenu menu, Inventory playerInventory, Component title) {
-      super(menu, playerInventory, title);
-      this.imageWidth = 176;
-      this.imageHeight = 166;
-   }
+	public StoneCraftingScreen(StoneCraftingMenu menu, Inventory playerInventory, Component title) {
+		super(menu, playerInventory, title);
+		this.imageWidth = 176;
+		this.imageHeight = 166;
+	}
 
-   protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
-      guiGraphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
-   }
+	@Override
+	protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+		guiGraphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+	}
 
-   public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-      super.render(guiGraphics, mouseX, mouseY, partialTick);
-      this.renderTooltip(guiGraphics, mouseX, mouseY);
-   }
+	@Override
+	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+		super.render(guiGraphics, mouseX, mouseY, partialTick);
+		renderTooltip(guiGraphics, mouseX, mouseY);
+	}
 }

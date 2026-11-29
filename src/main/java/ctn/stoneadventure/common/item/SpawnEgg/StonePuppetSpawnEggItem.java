@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public class StonePuppetSpawnEggItem extends DeferredSpawnEggItem {
-   public StonePuppetSpawnEggItem() {
-      super(SaEntityTypes.STONE_PUPPET, 16777215, 16777215, new Properties());
-   }
+	public StonePuppetSpawnEggItem() {
+		super(SaEntityTypes.STONE_PUPPET, 16777215, 16777215, new Properties());
+	}
 }

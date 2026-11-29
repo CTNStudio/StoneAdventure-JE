@@ -7,26 +7,26 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class PaleMartyrBindingData {
-   public static final String BOUND_KEY = "PaleMartyrBinding";
+	public static final String BOUND_KEY = "PaleMartyrBinding";
 
-   private PaleMartyrBindingData() {
-   }
+	private PaleMartyrBindingData() {
+	}
 
-   public static boolean isBound(Player player) {
-      return player.getPersistentData().getBoolean("PaleMartyrBinding");
-   }
+	public static boolean isBound(Player player) {
+		return player.getPersistentData().getBoolean("PaleMartyrBinding");
+	}
 
-   public static void bind(ServerPlayer player) {
-      player.getPersistentData().putBoolean("PaleMartyrBinding", true);
-      sync(player);
-   }
+	public static void bind(ServerPlayer player) {
+		player.getPersistentData().putBoolean("PaleMartyrBinding", true);
+		sync(player);
+	}
 
-   public static void clear(ServerPlayer player) {
-      player.getPersistentData().remove("PaleMartyrBinding");
-      sync(player);
-   }
+	public static void clear(ServerPlayer player) {
+		player.getPersistentData().remove("PaleMartyrBinding");
+		sync(player);
+	}
 
-   public static void sync(ServerPlayer player) {
-      PacketDistributor.sendToPlayer(player, new PaleMartyrBindingPayload(isBound(player)), new CustomPacketPayload[0]);
-   }
+	public static void sync(ServerPlayer player) {
+		PacketDistributor.sendToPlayer(player, new PaleMartyrBindingPayload(isBound(player)), new CustomPacketPayload[0]);
+	}
 }

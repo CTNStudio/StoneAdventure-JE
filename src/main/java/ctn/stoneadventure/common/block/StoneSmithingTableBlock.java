@@ -20,8 +20,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -32,75 +32,82 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 public class StoneSmithingTableBlock extends HorizontalDirectionalBlock implements EntityBlock {
-   public static final MapCodec<StoneSmithingTableBlock> CODEC = simpleCodec(StoneSmithingTableBlock::new);
-   public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-   private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 10.0, 13.0);
+	public static final MapCodec<StoneSmithingTableBlock> CODEC = simpleCodec(StoneSmithingTableBlock::new);
+	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+	private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 10.0, 13.0);
 
-   public StoneSmithingTableBlock(Properties properties) {
-      super(properties);
-      this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
-   }
+	public StoneSmithingTableBlock(Properties properties) {
+		super(properties);
+		registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
+	}
 
-   public MapCodec<? extends HorizontalDirectionalBlock> codec() {
-      return CODEC;
-   }
+	public MapCodec<? extends HorizontalDirectionalBlock> codec() {
+		return CODEC;
+	}
 
-   protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
-      builder.add(new Property[]{FACING});
-   }
+	@Override
+	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+		builder.add(new Property[]{FACING});
+	}
 
-   @Nullable
-   public BlockState getStateForPlacement(BlockPlaceContext context) {
-      return (BlockState)this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-   }
+	@Nullable
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return (BlockState)defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+	}
 
-   protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-      return SHAPE;
-   }
+	@Override
+	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return SHAPE;
+	}
 
-   @Nullable
-   public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-      return new StoneSmithingTableBlockEntity(pos, state);
-   }
+	@Nullable
+	@Override
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return new StoneSmithingTableBlockEntity(pos, state);
+	}
 
-   protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-      if (level.isClientSide) {
-         return InteractionResult.SUCCESS;
-      } else {
-         MenuProvider provider = state.getMenuProvider(level, pos);
-         if (provider != null) {
-            player.openMenu(provider);
-         }
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+		if (level.isClientSide) {
+			return InteractionResult.SUCCESS;
+		}
 
-         return InteractionResult.CONSUME;
-      }
-   }
+		MenuProvider provider = state.getMenuProvider(level, pos);
+		if (provider != null) {
+			player.openMenu(provider);
+		}
 
-   @Nullable
-   protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
-      return level.getBlockEntity(pos) instanceof StoneSmithingTableBlockEntity be
-         ? new SimpleMenuProvider(
-            (containerId, playerInventory, player) -> new StoneSmithingTableMenu(
-               containerId, playerInventory, be.getInventory(), ContainerLevelAccess.create(level, pos)
-            ),
-            Component.translatable("container.stoneadventure.stone_smithing_table")
-         )
-         : null;
-   }
+		return InteractionResult.CONSUME;
+	}
 
-   public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-      if (!level.isClientSide && level.getBlockEntity(pos) instanceof StoneSmithingTableBlockEntity be) {
-         ItemStackHandler inv = be.getInventory();
+	@Nullable
+	@Override
+	protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
+		return level.getBlockEntity(pos) instanceof StoneSmithingTableBlockEntity be
+			? new SimpleMenuProvider(
+				(containerId, playerInventory, player) -> new StoneSmithingTableMenu(
+					containerId, playerInventory, be.getInventory(), ContainerLevelAccess.create(level, pos)
+				),
+				Component.translatable("container.stoneadventure.stone_smithing_table")
+			)
+			: null;
+	}
 
-         for (int i = 0; i < inv.getSlots(); i++) {
-            ItemStack stack = inv.getStackInSlot(i);
-            if (!stack.isEmpty()) {
-               Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
-               inv.setStackInSlot(i, ItemStack.EMPTY);
-            }
-         }
-      }
+	@Override
+	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+		if (!level.isClientSide && level.getBlockEntity(pos) instanceof StoneSmithingTableBlockEntity be) {
+			ItemStackHandler inv = be.getInventory();
 
-      return super.playerWillDestroy(level, pos, state, player);
-   }
+			for (int i = 0; i < inv.getSlots(); i++) {
+				ItemStack stack = inv.getStackInSlot(i);
+				if (!stack.isEmpty()) {
+					Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+					inv.setStackInSlot(i, ItemStack.EMPTY);
+				}
+			}
+		}
+
+		return super.playerWillDestroy(level, pos, state, player);
+	}
 }

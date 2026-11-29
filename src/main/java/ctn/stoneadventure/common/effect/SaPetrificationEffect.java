@@ -6,19 +6,22 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 
 public class SaPetrificationEffect extends MobEffect {
-   public SaPetrificationEffect() {
-      super(MobEffectCategory.HARMFUL, 8947848);
-   }
+	public SaPetrificationEffect() {
+		super(MobEffectCategory.HARMFUL, 8947848);
+	}
 
-   public Component getDisplayName() {
-      return Component.translatable(this.getDescriptionId());
-   }
+	@Override
+	public Component getDisplayName() {
+		return Component.translatable(getDescriptionId());
+	}
 
-   public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-      return false;
-   }
+	@Override
+	public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+		return false;
+	}
 
-   public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-      return true;
-   }
+	@Override
+	public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+		return true;
+	}
 }

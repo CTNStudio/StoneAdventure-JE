@@ -33,39 +33,41 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 
+import static ctn.stoneadventure.StoneAdventure.SA_ID;
+
 @EventBusSubscriber(
-   modid = "stoneadventure"
+	modid = SA_ID
 )
 public class EntityAttributeEvents {
-   @SubscribeEvent
-   public static void onAttributeCreation(EntityAttributeCreationEvent event) {
-      event.put(SaEntityTypes.ABYSS_EYE.get(), AbyssEyeEntity.createAttributes().build());
-      event.put(SaEntityTypes.ABYSS_WORM.get(), AbyssWormEntity.createAttributes().build());
-      event.put(SaEntityTypes.STONE_GUARD.get(), StoneGuardEntity.createAttributes().build());
-      event.put(SaEntityTypes.MOSSY_STONE_GUARD.get(), MossyStoneGuardEntity.createAttributes().build());
-      event.put(SaEntityTypes.MOLTEN_STONE_GUARD.get(), MoltenStoneGuardEntity.createAttributes().build());
-      event.put(SaEntityTypes.SANDSTONE_GUARD.get(), SandstoneGuardEntity.createAttributes().build());
-      event.put(SaEntityTypes.DEEPSLATE_STONE_GUARD.get(), DeepslateStoneGuardEntity.createAttributes().build());
-      event.put(SaEntityTypes.STONE_VENDOR.get(), StoneVendorEntity.createAttributes().build());
-      event.put(SaEntityTypes.ELDER_STONE_GUARD.get(), ElderStoneGuardEntity.createAttributes().build());
-      event.put(SaEntityTypes.WANDERING_COLLECTOR.get(), WanderingCollectorEntity.createAttributes().build());
-      event.put(SaEntityTypes.MOLTEN_ELDER_STONE_GUARD.get(), MoltenElderStoneGuardEntity.createAttributes().build());
-      event.put(SaEntityTypes.STONE_SHOOTER.get(), StoneShooterEntity.createAttributes().build());
-      event.put(SaEntityTypes.MOSSY_STONE_SHOOTER.get(), MossyStoneShooterEntity.createAttributes().build());
-      event.put(SaEntityTypes.SANDSTONE_SHOOTER.get(), SandstoneShooterEntity.createAttributes().build());
-      event.put(SaEntityTypes.DEEPSLATE_STONE_SHOOTER.get(), DeepslateStoneShooterEntity.createAttributes().build());
-      event.put(SaEntityTypes.MOLTEN_STONE_SHOOTER.get(), MoltenStoneShooterEntity.createAttributes().build());
-      event.put(SaEntityTypes.SPIRE_REMNANT.get(), SpireRemnantEntity.createAttributes().build());
-      event.put(SaEntityTypes.STONE_PUPPET.get(), StonePuppetEntity.createAttributes().build());
-      event.put(SaEntityTypes.MOLTEN_STONE_PUPPET.get(), MoltenStonePuppetEntity.createAttributes().build());
-      event.put(SaEntityTypes.ANCIENT_STONE_TOTEM.get(), AncientStoneTotemEntity.createAttributes().build());
-      event.put(SaEntityTypes.STONE_BLOCK.get(), StoneBlockEntity.createAttributes().build());
-      event.put(SaEntityTypes.STONE_VAGABOND.get(), StoneVagabondEntity.createAttributes().build());
-      event.put(SaEntityTypes.SNATCHER.get(), Vindicator.createAttributes().build());
-      event.put(SaEntityTypes.SCULK_STATUE.get(), SculkStatueEntity.createAttributes().build());
-      event.put(SaEntityTypes.STONE_FISSURING_HUSK.get(), StoneFissuringHuskEntity.createAttributes().build());
-      event.put(SaEntityTypes.ABYSSAL_SENTINEL.get(), AbyssalSentinelEntity.createAttributes().build());
-      event.put(SaEntityTypes.PALE_MARTYR.get(), PaleMartyrEntity.createAttributes().build());
-      event.put(SaEntityTypes.PALE_MARTYR_SHARD.get(), PaleMartyrShardEntity.createAttributes().build());
-   }
+	@SubscribeEvent
+	public static void onAttributeCreation(EntityAttributeCreationEvent event) {
+		event.put(SaEntityTypes.ABYSS_EYE.get(), AbyssEyeEntity.createAttributes().build());
+		event.put(SaEntityTypes.ABYSS_WORM.get(), AbyssWormEntity.createAttributes().build());
+		event.put(SaEntityTypes.STONE_GUARD.get(), StoneGuardEntity.createAttributes().build());
+		event.put(SaEntityTypes.MOSSY_STONE_GUARD.get(), MossyStoneGuardEntity.createAttributes().build());
+		event.put(SaEntityTypes.MOLTEN_STONE_GUARD.get(), MoltenStoneGuardEntity.createAttributes().build());
+		event.put(SaEntityTypes.SANDSTONE_GUARD.get(), SandstoneGuardEntity.createAttributes().build());
+		event.put(SaEntityTypes.DEEPSLATE_STONE_GUARD.get(), DeepslateStoneGuardEntity.createAttributes().build());
+		event.put(SaEntityTypes.STONE_VENDOR.get(), StoneVendorEntity.createAttributes().build());
+		event.put(SaEntityTypes.ELDER_STONE_GUARD.get(), ElderStoneGuardEntity.createAttributes().build());
+		event.put(SaEntityTypes.WANDERING_COLLECTOR.get(), WanderingCollectorEntity.createAttributes().build());
+		event.put(SaEntityTypes.MOLTEN_ELDER_STONE_GUARD.get(), MoltenElderStoneGuardEntity.createAttributes().build());
+		event.put(SaEntityTypes.STONE_SHOOTER.get(), StoneShooterEntity.createAttributes().build());
+		event.put(SaEntityTypes.MOSSY_STONE_SHOOTER.get(), MossyStoneShooterEntity.createAttributes().build());
+		event.put(SaEntityTypes.SANDSTONE_SHOOTER.get(), SandstoneShooterEntity.createAttributes().build());
+		event.put(SaEntityTypes.DEEPSLATE_STONE_SHOOTER.get(), DeepslateStoneShooterEntity.createAttributes().build());
+		event.put(SaEntityTypes.MOLTEN_STONE_SHOOTER.get(), MoltenStoneShooterEntity.createAttributes().build());
+		event.put(SaEntityTypes.SPIRE_REMNANT.get(), SpireRemnantEntity.createAttributes().build());
+		event.put(SaEntityTypes.STONE_PUPPET.get(), StonePuppetEntity.createAttributes().build());
+		event.put(SaEntityTypes.MOLTEN_STONE_PUPPET.get(), MoltenStonePuppetEntity.createAttributes().build());
+		event.put(SaEntityTypes.ANCIENT_STONE_TOTEM.get(), AncientStoneTotemEntity.createAttributes().build());
+		event.put(SaEntityTypes.STONE_BLOCK.get(), StoneBlockEntity.createAttributes().build());
+		event.put(SaEntityTypes.STONE_VAGABOND.get(), StoneVagabondEntity.createAttributes().build());
+		event.put(SaEntityTypes.SNATCHER.get(), Vindicator.createAttributes().build());
+		event.put(SaEntityTypes.SCULK_STATUE.get(), SculkStatueEntity.createAttributes().build());
+		event.put(SaEntityTypes.STONE_FISSURING_HUSK.get(), StoneFissuringHuskEntity.createAttributes().build());
+		event.put(SaEntityTypes.ABYSSAL_SENTINEL.get(), AbyssalSentinelEntity.createAttributes().build());
+		event.put(SaEntityTypes.PALE_MARTYR.get(), PaleMartyrEntity.createAttributes().build());
+		event.put(SaEntityTypes.PALE_MARTYR_SHARD.get(), PaleMartyrShardEntity.createAttributes().build());
+	}
 }
