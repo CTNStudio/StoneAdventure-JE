@@ -29,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -458,6 +459,22 @@ public final class SaPetrificationEvents {
    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
       if (event.getEntity() instanceof ServerPlayer player) {
          SaPetrificationSync.syncTo(player, player, getPercent(player));
+      }
+   }
+
+   /** 死亡时立刻清空，石化数据不会跨死亡保留 */
+   @SubscribeEvent
+   public static void onPlayerDeath(LivingDeathEvent event) {
+      if (event.getEntity() instanceof Player player) {
+         clearPetrification(player);
+      }
+   }
+
+   /** 重生后再兜底清一次，防止旧数据被复制到新角色 */
+   @SubscribeEvent
+   public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+      if (!event.isEndConquered()) {
+         clearPetrification(event.getEntity());
       }
    }
 }

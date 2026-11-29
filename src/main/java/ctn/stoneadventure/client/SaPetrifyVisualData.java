@@ -44,4 +44,11 @@ public final class SaPetrifyVisualData {
    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
       PERCENT.clear();
    }
+
+   /** 重生后新旧玩家 ID 都清掉，避免残留的 100% 跟着新角色 */
+   @SubscribeEvent
+   public static void onClone(ClientPlayerNetworkEvent.Clone event) {
+      PERCENT.remove(event.getOldPlayer().getId());
+      PERCENT.remove(event.getNewPlayer().getId());
+   }
 }

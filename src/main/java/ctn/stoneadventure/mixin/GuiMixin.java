@@ -2,7 +2,6 @@ package ctn.stoneadventure.mixin;
 
 import ctn.stoneadventure.client.PaleMartyrBindingClientData;
 import ctn.stoneadventure.client.SaPetrificationClient;
-import ctn.stoneadventure.client.SaPetrifyVisualData;
 import ctn.stoneadventure.client.hud.StoneHeartHud;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -26,7 +25,7 @@ public class GuiMixin {
       if (minecraft.player == null || minecraft.level == null) {
          return;
       }
-      SaPetrificationClient.renderVignette(SaPetrifyVisualData.getPercent(minecraft.player));
+      SaPetrificationClient.renderVignette(SaPetrificationClient.getPercent(minecraft.player));
    }
 
    @Inject(

@@ -31,11 +31,11 @@ public final class SaPetrificationClient {
    }
 
    public static int getPercent(LocalPlayer player) {
-      return player == null ? 0 : SaPetrifyVisualData.getPercent(player);
+      return player == null || player.isDeadOrDying() ? 0 : SaPetrifyVisualData.getPercent(player);
    }
 
    public static boolean isFullyPetrified(LocalPlayer player) {
-      return player != null && SaPetrificationEvents.isFullyPetrified(player);
+      return player != null && !player.isDeadOrDying() && SaPetrificationEvents.isFullyPetrified(player);
    }
 
    /** 只在游戏内锁鼠标，ESC 菜单/死亡界面里放行 */
