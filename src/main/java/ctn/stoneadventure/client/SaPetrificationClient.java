@@ -3,7 +3,6 @@ package ctn.stoneadventure.client;
 import ctn.stoneadventure.client.renderer.SaPetrificationShaders;
 import ctn.stoneadventure.common.petrification.SaPetrificationProtection;
 import ctn.stoneadventure.event.SaPetrificationEvents;
-import ctn.stoneadventure.init.SaMobEffects;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -11,17 +10,14 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 /** 石化客户端：第一人称暗角随进度加深，50% 锁移动输入，100% 再锁操作。 */
 @EventBusSubscriber(modid = "stoneadventure", value = Dist.CLIENT)
@@ -82,18 +78,6 @@ public final class SaPetrificationClient {
       }
    }
 
-   @SubscribeEvent
-   public static void onRenderGuiPost(RenderGuiEvent.Post event) {
-      Minecraft minecraft = Minecraft.getInstance();
-      LocalPlayer player = minecraft.player;
-      if (player == null) {
-         return;
-      }
-      if (player.hasEffect(SaMobEffects.TOTEM_WARD)) {
-         renderTotemWardHud(event.getGuiGraphics(), player, minecraft);
-      }
-   }
-
    /** 全屏暗角：NDC 铺满 quad，着色器按到中心的距离算暗角。 */
    public static void renderVignette(int percent) {
       if (percent <= 0) {
@@ -134,23 +118,6 @@ public final class SaPetrificationClient {
       RenderSystem.enableDepthTest();
       RenderSystem.disableBlend();
    }
-
-   private static void renderTotemWardHud(GuiGraphics guiGraphics, LocalPlayer player, Minecraft minecraft) {
-      MobEffectInstance ward = player.getEffect(SaMobEffects.TOTEM_WARD);
-      if (ward == null) {
-         return;
-      }
-      int durationSeconds = Math.max(0, ward.getDuration() / 20);
-      String time = String.format("%02d:%02d", durationSeconds / 60, durationSeconds % 60);
-      String label = ward.getEffect().value().getDisplayName().getString();
-      String text = label + " " + time;
-
-      // 右上角，纯文字倒计时，和参考图一致
-      int x = guiGraphics.guiWidth() - minecraft.font.width(text) - 8;
-      int y = 8;
-      guiGraphics.drawString(minecraft.font, text, x, y, 0xFFFFC24A, true);
-   }
-
 
    public static boolean isProtected(LocalPlayer player) {
       return player != null && SaPetrificationProtection.isProtected(player);
