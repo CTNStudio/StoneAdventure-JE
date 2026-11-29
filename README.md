@@ -1,11 +1,6 @@
-# 磐石之旅-SA（Stone Adventure）
+# 磐石之旅-Stone Adventure（SA）
 
-磐石之旅-SA 是星屹工作室开发的基岩版石头工艺的 Java 版重制与更新，在保留原版实用性的同时加入了更多玩法，并长期维护。
-
-<!-- TOC -->
-* [磐石之旅-SA（Stone Adventure）](#磐石之旅-sastone-adventure)
-  * [更新日志](#更新日志)
-<!-- TOC -->
+磐石之旅-Stone Adventure 是星屹工作室基于磐石之旅基岩版开发的 Java 版移植版本，为 StoneCraft-JE（石头工艺 Java 版）的附属模组。
 
 ## 更新日志
 
