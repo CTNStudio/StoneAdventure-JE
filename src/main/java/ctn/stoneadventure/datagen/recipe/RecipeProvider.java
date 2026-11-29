@@ -740,15 +740,15 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		}
 
 		if (chestplate != null) {
-			chestplateRecipe(output, helmet, requires, "chestplate");
+			chestplateRecipe(output, chestplate, requires, "chestplate");
 		}
 
 		if (leggings != null) {
-			leggingsRecipe(output, helmet, requires, "leggings");
+			leggingsRecipe(output, leggings, requires, "leggings");
 		}
 
 		if (boots != null) {
-			bootsRecipe(output, helmet, requires, "boots");
+			bootsRecipe(output, boots, requires, "boots");
 		}
 	}
 

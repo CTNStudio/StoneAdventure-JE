@@ -2,7 +2,13 @@ package ctn.stoneadventure;
 
 import ctn.stoneadventure.datagen.SaBlockModel;
 import ctn.stoneadventure.datagen.SaDatapackBuiltinEntriesProvider;
+import ctn.stoneadventure.datagen.SaI18EnUs;
+import ctn.stoneadventure.datagen.SaI18JaJp;
+import ctn.stoneadventure.datagen.SaI18Lzh;
+import ctn.stoneadventure.datagen.SaI18RuRu;
 import ctn.stoneadventure.datagen.SaI18ZhCn;
+import ctn.stoneadventure.datagen.SaI18ZhHk;
+import ctn.stoneadventure.datagen.SaI18ZhTw;
 import ctn.stoneadventure.datagen.SaItemModel;
 import ctn.stoneadventure.datagen.advancement.SaAdvancementProvider;
 import ctn.stoneadventure.datagen.loot.SaLootTableProvider;
@@ -53,6 +59,12 @@ public class StoneDatagen {
 		dataGenerator.addProvider(client, new SaBlockModel(output, helper));
 		dataGenerator.addProvider(client, new SaItemModel(output, helper));
 		dataGenerator.addProvider(client, new SaI18ZhCn(output));
+		dataGenerator.addProvider(client, new SaI18ZhHk(output));
+		dataGenerator.addProvider(client, new SaI18ZhTw(output));
+		dataGenerator.addProvider(client, new SaI18JaJp(output));
+		dataGenerator.addProvider(client, new SaI18Lzh(output));
+		dataGenerator.addProvider(client, new SaI18EnUs(output));
+		dataGenerator.addProvider(client, new SaI18RuRu(output));
 		SaBlockTags blockTags = new SaBlockTags(output, completableFuture, helper);
 		dataGenerator.addProvider(server, blockTags);
 		dataGenerator.addProvider(server, new SaItemTags(output, completableFuture, blockTags.contentsGetter(), helper));
