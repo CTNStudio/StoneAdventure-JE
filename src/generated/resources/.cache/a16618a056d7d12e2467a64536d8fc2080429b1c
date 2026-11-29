@@ -1,0 +1,5 @@
+// 1.21.1	2026-11-28T01:32:20.2320418	Tags for minecraft:worldgen/biome mod id stoneadventure
+15343ca7e7931ca3b093f52c77b5d7fae920fed9 data/stoneadventure/tags/worldgen/biome/molten_stone_shooter_spawns.json
+34772c1d36ab2f676e7eac5fe6e46ad9799d30db data/stoneadventure/tags/worldgen/biome/mossy_stone_guard_spawns.json
+42d7f45693b54847c20b5f5ab083d343e1c0c14d data/stoneadventure/tags/worldgen/biome/sandstone_guard_spawns.json
+e623a1fb58d7fdb10a02a7dfee65506813842e13 data/stoneadventure/tags/worldgen/biome/stone_shooter_spawns.json

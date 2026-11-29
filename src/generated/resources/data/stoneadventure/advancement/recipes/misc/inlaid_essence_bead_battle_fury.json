@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:inlaid_essence_bead_battle_fury"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.inlaid_essence_bead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.inlaid_essence_bead_battle_fury": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead_battle_fury"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stonecraft.compressed_stone_sword_lv3": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_stone_sword_lv3"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.inlaid_essence_bead_battle_fury",
+      "item.stoneadventure.inlaid_essence_bead",
+      "item.stonecraft.compressed_stone_sword_lv3"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:inlaid_essence_bead_battle_fury"
+    ]
+  }
+}

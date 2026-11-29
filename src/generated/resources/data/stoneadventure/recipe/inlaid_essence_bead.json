@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "stoneadventure:stone_essence_crystal"
+    },
+    "G": {
+      "item": "stonecraft:compressed_stone_lv5"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GEG",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead"
+  }
+}

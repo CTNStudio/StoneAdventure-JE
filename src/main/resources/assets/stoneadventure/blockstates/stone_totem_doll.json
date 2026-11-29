@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "stoneadventure:block/stone_totem_doll" },
+    "facing=south": { "model": "stoneadventure:block/stone_totem_doll", "y": 180 },
+    "facing=west":  { "model": "stoneadventure:block/stone_totem_doll", "y": 270 },
+    "facing=east":  { "model": "stoneadventure:block/stone_totem_doll", "y": 90 }
+  }
+}

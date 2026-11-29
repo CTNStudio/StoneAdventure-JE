@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "type": "stoneadventure:potion",
+      "potion": "minecraft:night_vision"
+    },
+    "B": {
+      "item": "stonecraft:stone_carrot"
+    },
+    "C": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    }
+  },
+  "pattern": [
+    "BAB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_night_vision"
+  }
+}

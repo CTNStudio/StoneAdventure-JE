@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    },
+    "S": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SOS",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_keen"
+  }
+}

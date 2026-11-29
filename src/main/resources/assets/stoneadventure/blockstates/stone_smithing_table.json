@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "stoneadventure:block/stone_smithing_table" },
+    "facing=south": { "model": "stoneadventure:block/stone_smithing_table", "y": 180 },
+    "facing=west":  { "model": "stoneadventure:block/stone_smithing_table", "y": 270 },
+    "facing=east":  { "model": "stoneadventure:block/stone_smithing_table", "y": 90 }
+  }
+}

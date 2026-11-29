@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "stoneadventure:inlaid_essence_bead"
+    },
+    {
+      "item": "stonecraft:compressed_stone_sword_lv3"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_battle_fury"
+  }
+}

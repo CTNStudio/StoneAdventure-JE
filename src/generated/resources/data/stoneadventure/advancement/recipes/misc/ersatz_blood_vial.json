@@ -1,0 +1,120 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:ersatz_blood_vial"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.blood_bottle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:blood_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.budding_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:budding_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.bursting_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:bursting_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.ersatz_blood_vial": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:ersatz_blood_vial"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.head_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:head_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.lavatic_remains": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:lavatic_remains"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.oily_withered_remains": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:oily_withered_remains"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.stone_tear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_tear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.withered_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:withered_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.ersatz_blood_vial",
+      "item.stoneadventure.budding_stone",
+      "item.stoneadventure.withered_stone",
+      "item.stoneadventure.oily_withered_remains",
+      "item.stoneadventure.bursting_core",
+      "item.stoneadventure.head_shard",
+      "item.stoneadventure.lavatic_remains",
+      "item.stoneadventure.stone_tear",
+      "item.stoneadventure.blood_bottle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:ersatz_blood_vial"
+    ]
+  }
+}

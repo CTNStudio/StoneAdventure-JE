@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "stoneadventure:raw_stone_essence"
+  },
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:stone_essence"
+  }
+}

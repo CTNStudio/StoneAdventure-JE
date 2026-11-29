@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "stoneadventure:inlaid_essence_bead"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_stun"
+  }
+}

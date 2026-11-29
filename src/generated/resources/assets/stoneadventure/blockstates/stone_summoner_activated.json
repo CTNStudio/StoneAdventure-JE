@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "charged=false,facing=east": {
+      "model": "stoneadventure:block/stone_summoner_activated",
+      "y": 90
+    },
+    "charged=false,facing=north": {
+      "model": "stoneadventure:block/stone_summoner_activated"
+    },
+    "charged=false,facing=south": {
+      "model": "stoneadventure:block/stone_summoner_activated",
+      "y": 180
+    },
+    "charged=false,facing=west": {
+      "model": "stoneadventure:block/stone_summoner_activated",
+      "y": 270
+    },
+    "charged=true,facing=east": {
+      "model": "stoneadventure:block/stone_summoner_activated",
+      "y": 90
+    },
+    "charged=true,facing=north": {
+      "model": "stoneadventure:block/stone_summoner_activated"
+    },
+    "charged=true,facing=south": {
+      "model": "stoneadventure:block/stone_summoner_activated",
+      "y": 180
+    },
+    "charged=true,facing=west": {
+      "model": "stoneadventure:block/stone_summoner_activated",
+      "y": 270
+    }
+  }
+}

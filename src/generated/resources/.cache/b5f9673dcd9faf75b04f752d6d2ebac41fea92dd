@@ -1,0 +1,3 @@
+// 1.21.1	2026-11-28T01:32:20.2460338	Tags for minecraft:entity_type mod id stoneadventure
+a97792baa5de02fa53c94f46b5d212562a4c0ecf data/minecraft/tags/entity_type/can_breathe_under_water.json
+b90be180e0f6e351dd03e9a77fb1c031aee182d7 data/stoneadventure/tags/entity_type/stone.json

@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "block.stonecraft.compressed_stone_lv5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonecraft:compressed_stone_lv5"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:inlaid_essence_bead"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.inlaid_essence_bead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.stone_essence_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_essence_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.inlaid_essence_bead",
+      "block.stonecraft.compressed_stone_lv5",
+      "item.stoneadventure.stone_essence_crystal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:inlaid_essence_bead"
+    ]
+  }
+}

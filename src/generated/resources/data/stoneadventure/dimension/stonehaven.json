@@ -1,0 +1,38 @@
+{
+  "type": "stoneadventure:stonehaven",
+  "generator": {
+    "type": "stoneadventure:stonehaven",
+    "biome_source": {
+      "type": "stoneadventure:stonehaven",
+      "biomes": [
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:stone_plains",
+        "stoneadventure:barren_stone_fields",
+        "stoneadventure:barren_stone_fields",
+        "stoneadventure:barren_stone_fields",
+        "stoneadventure:barren_stone_fields",
+        "stoneadventure:barren_stone_fields",
+        "stoneadventure:barren_stone_fields",
+        "stoneadventure:stone_hoodoo_fields",
+        "stoneadventure:stone_hoodoo_fields",
+        "stoneadventure:stone_hoodoo_fields",
+        "stoneadventure:stone_hoodoo_fields",
+        "stoneadventure:stone_hoodoo_fields",
+        "minecraft:plains",
+        "minecraft:forest",
+        "minecraft:desert"
+      ],
+      "deep_biome": "stoneadventure:sculk_caverns",
+      "river_biome": "stoneadventure:oil_river"
+    },
+    "settings": "stoneadventure:stonehaven"
+  }
+}

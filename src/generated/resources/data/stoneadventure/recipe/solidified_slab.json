@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "stonecraft:compressed_cobblestone_lv1"
+    },
+    "B": {
+      "item": "stoneadventure:stone_essence_crystal"
+    },
+    "C": {
+      "item": "stoneadventure:expansion_slab"
+    },
+    "D": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    }
+  },
+  "pattern": [
+    "ADA",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:solidified_slab"
+  }
+}

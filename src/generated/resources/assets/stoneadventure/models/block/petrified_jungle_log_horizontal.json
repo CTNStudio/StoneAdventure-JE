@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "stoneadventure:block/petrified_jungle_log_top",
+    "side": "stoneadventure:block/petrified_jungle_log"
+  }
+}

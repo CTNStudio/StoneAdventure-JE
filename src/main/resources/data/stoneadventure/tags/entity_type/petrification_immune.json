@@ -1,0 +1,25 @@
+{
+  "values": [
+    "stoneadventure:ancient_stone_totem",
+    "stoneadventure:deepslate_stone_guard",
+    "stoneadventure:deepslate_stone_shooter",
+    "stoneadventure:elder_stone_guard",
+    "stoneadventure:molten_elder_stone_guard",
+    "stoneadventure:molten_stone_guard",
+    "stoneadventure:molten_stone_puppet",
+    "stoneadventure:molten_stone_shooter",
+    "stoneadventure:mossy_stone_guard",
+    "stoneadventure:mossy_stone_shooter",
+    "stoneadventure:sandstone_guard",
+    "stoneadventure:sandstone_shooter",
+    "stoneadventure:sculk_statue",
+    "stoneadventure:spire_remnant",
+    "stoneadventure:stone_block",
+    "stoneadventure:stone_fissuring_husk",
+    "stoneadventure:stone_guard",
+    "stoneadventure:stone_puppet",
+    "stoneadventure:stone_shooter",
+    "stoneadventure:stone_vagabond",
+    "stoneadventure:stone_vendor"
+  ]
+}

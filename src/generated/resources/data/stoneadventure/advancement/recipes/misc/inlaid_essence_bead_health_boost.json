@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:inlaid_essence_bead_health_boost"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.budding_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:budding_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.inlaid_essence_bead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.inlaid_essence_bead_health_boost": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead_health_boost"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.inlaid_essence_bead_health_boost",
+      "item.stoneadventure.budding_stone",
+      "item.stoneadventure.inlaid_essence_bead"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:inlaid_essence_bead_health_boost"
+    ]
+  }
+}

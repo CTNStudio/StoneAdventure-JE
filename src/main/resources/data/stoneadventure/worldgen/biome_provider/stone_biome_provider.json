@@ -1,0 +1,88 @@
+{
+  "type": "minecraft:multi_noise",
+  "preset": "minecraft:overworld",
+  "noise": {
+    "xz_scale": 0.8,
+    "y_scale": 0.0
+  },
+  "biomes": [
+    {
+      "biome": "stoneadventure:stone_plains",
+      "parameters": {
+        "temperature": 0.0,
+        "humidity": 0.0,
+        "continentalness": 0.0,
+        "erosion": 0.0,
+        "depth": 0.0,
+        "weirdness": 0.0,
+        "offset": 0.0
+      },
+      "weight": 70
+    },
+    {
+      "biome": "stoneadventure:barren_stone_fields",
+      "parameters": {
+        "temperature": 0.0,
+        "humidity": 0.0,
+        "continentalness": 0.2,
+        "erosion": -0.3,
+        "depth": 0.1,
+        "weirdness": 0.1,
+        "offset": 0.0
+      },
+      "weight": 20
+    },
+    {
+      "biome": "minecraft:plains",
+      "parameters": {
+        "temperature": 0.1,
+        "humidity": 0.2,
+        "continentalness": 0.3,
+        "erosion": 0.1,
+        "depth": 0.0,
+        "weirdness": 0.2,
+        "offset": 0.0
+      },
+      "weight": 3
+    },
+    {
+      "biome": "minecraft:forest",
+      "parameters": {
+        "temperature": 0.2,
+        "humidity": 0.6,
+        "continentalness": 0.3,
+        "erosion": 0.2,
+        "depth": 0.0,
+        "weirdness": 0.2,
+        "offset": 0.0
+      },
+      "weight": 3
+    },
+    {
+      "biome": "minecraft:desert",
+      "parameters": {
+        "temperature": 0.8,
+        "humidity": -0.4,
+        "continentalness": 0.3,
+        "erosion": 0.1,
+        "depth": 0.0,
+        "weirdness": 0.2,
+        "offset": 0.0
+      },
+      "weight": 3
+    },
+    {
+      "biome": "minecraft:swamp",
+      "parameters": {
+        "temperature": 0.3,
+        "humidity": 0.8,
+        "continentalness": 0.3,
+        "erosion": 0.2,
+        "depth": 0.4,
+        "weirdness": 0.2,
+        "offset": 0.0
+      },
+      "weight": 3
+    }
+  ]
+}

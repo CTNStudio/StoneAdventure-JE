@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:budding_stone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.budding_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:budding_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.veiled_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:veiled_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "stoneadventure:budding_stone_flowers": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stoneadventure:budding_stone_flowers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.budding_stone",
+      "stoneadventure:budding_stone_flowers",
+      "item.stoneadventure.veiled_stone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:budding_stone"
+    ]
+  }
+}

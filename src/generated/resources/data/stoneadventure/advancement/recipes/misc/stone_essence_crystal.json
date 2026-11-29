@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:stone_essence_crystal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.stone_essence": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_essence"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.stone_essence_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_essence_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.stone_essence_crystal",
+      "item.stoneadventure.stone_essence"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:stone_essence_crystal"
+    ]
+  }
+}

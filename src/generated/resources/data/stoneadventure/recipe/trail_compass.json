@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:cobblestone"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "S": {
+      "item": "stoneadventure:stone_essence_crystal"
+    }
+  },
+  "pattern": [
+    "EBE",
+    "BSB",
+    "EBE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:trail_compass"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#stoneadventure:mossy_stone_guard_spawns",
+  "spawners": {
+    "type": "stoneadventure:mossy_stone_guard",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 50
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "stoneadventure:deepslate_stone_shooter_room",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 67891234,
+    "spacing": 40,
+    "separation": 10
+  }
+}

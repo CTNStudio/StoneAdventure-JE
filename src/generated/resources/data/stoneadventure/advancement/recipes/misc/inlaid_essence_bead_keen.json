@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:inlaid_essence_bead_keen"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.minecraft.diamond": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.inlaid_essence_bead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.inlaid_essence_bead_keen": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead_keen"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.inlaid_essence_bead_keen",
+      "item.minecraft.diamond",
+      "item.stoneadventure.inlaid_essence_bead"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:inlaid_essence_bead_keen"
+    ]
+  }
+}

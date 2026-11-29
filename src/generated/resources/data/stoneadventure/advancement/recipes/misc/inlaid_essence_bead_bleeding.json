@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "block.minecraft.oxidized_copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:oxidized_copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "block.stoneadventure.stone_totem_doll": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_totem_doll"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:inlaid_essence_bead_bleeding"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.minecraft.iron_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.inlaid_essence_bead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.inlaid_essence_bead_bleeding": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead_bleeding"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.withered_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:withered_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.inlaid_essence_bead_bleeding",
+      "item.stoneadventure.withered_stone",
+      "item.minecraft.iron_sword",
+      "item.stoneadventure.inlaid_essence_bead",
+      "block.stoneadventure.stone_totem_doll",
+      "block.minecraft.oxidized_copper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:inlaid_essence_bead_bleeding"
+    ]
+  }
+}

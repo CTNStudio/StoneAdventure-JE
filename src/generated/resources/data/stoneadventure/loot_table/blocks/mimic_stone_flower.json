@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "stoneadventure:budding_stone"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.11,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stoneadventure:withered_stone"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.35,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stonecraft:stone_sweet_berries"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stonecraft:stone_glow_berries"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stonecraft:stone_carrot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stonecraft:stone_kelp"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stonecraft:stone_melon_slice"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stonecraft:stone_potato"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stonecraft:stone_apple"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "stoneadventure:blocks/mimic_stone_flower"
+}

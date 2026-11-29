@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "stoneadventure:block/petrified_husk" },
+    "facing=south": { "model": "stoneadventure:block/petrified_husk", "y": 180 },
+    "facing=west":  { "model": "stoneadventure:block/petrified_husk", "y": 270 },
+    "facing=east":  { "model": "stoneadventure:block/petrified_husk", "y": 90 }
+  }
+}

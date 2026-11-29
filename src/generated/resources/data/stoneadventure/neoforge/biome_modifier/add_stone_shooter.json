@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#stoneadventure:stone_shooter_spawns",
+  "spawners": {
+    "type": "stoneadventure:stone_shooter",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 15
+  }
+}

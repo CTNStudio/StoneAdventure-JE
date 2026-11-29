@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "stoneadventure:budding_stone"
+    },
+    {
+      "item": "stoneadventure:withered_stone"
+    },
+    {
+      "item": "stoneadventure:oily_withered_remains"
+    },
+    {
+      "item": "stoneadventure:bursting_core"
+    },
+    {
+      "item": "stoneadventure:head_shard"
+    },
+    {
+      "item": "stoneadventure:lavatic_remains"
+    },
+    {
+      "item": "stoneadventure:stone_tear"
+    },
+    {
+      "item": "stoneadventure:blood_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:ersatz_blood_vial"
+  }
+}

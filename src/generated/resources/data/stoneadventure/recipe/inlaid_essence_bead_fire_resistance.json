@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "minecraft:magma_cream"
+    },
+    "O": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "MOM",
+    "MMM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_fire_resistance"
+  }
+}

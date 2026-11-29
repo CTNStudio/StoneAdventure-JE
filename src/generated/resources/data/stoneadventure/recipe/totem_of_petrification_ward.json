@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "stoneadventure:stone_essence_crystal"
+    },
+    "B": {
+      "item": "minecraft:wither_rose"
+    },
+    "C": {
+      "item": "stoneadventure:stone_totem_doll"
+    },
+    "D": {
+      "item": "stoneadventure:stone_essence"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "DCD",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:totem_of_petrification_ward"
+  }
+}

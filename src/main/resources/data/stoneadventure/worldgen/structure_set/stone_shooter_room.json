@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "stoneadventure:stone_shooter_room",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 45678912,
+    "spacing": 40,
+    "separation": 10,
+    "spread_type": "linear"
+  }
+}

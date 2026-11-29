@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_stone_essence": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:raw_stone_essence"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:stone_essence_from_blasting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_stone_essence"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:stone_essence_from_blasting"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "stoneadventure:inlaid_essence_bead"
+    },
+    {
+      "type": "stoneadventure:potion",
+      "potion": "stoneadventure:blindness"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_blindness"
+  }
+}

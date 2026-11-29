@@ -1,0 +1,65 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "block.minecraft.cobblestone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cobblestone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:trail_compass"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.minecraft.ender_pearl": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:ender_pearl"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.stone_essence_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_essence_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.trail_compass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:trail_compass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.trail_compass",
+      "item.minecraft.ender_pearl",
+      "block.minecraft.cobblestone",
+      "item.stoneadventure.stone_essence_crystal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:trail_compass"
+    ]
+  }
+}

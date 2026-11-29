@@ -1,0 +1,24 @@
+package ctn.stoneadventure.event;
+
+import ctn.stoneadventure.init.SaItems;
+import ctn.stoneadventure.init.SaPotions;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+
+@EventBusSubscriber(
+   modid = "stoneadventure"
+)
+public class SaBrewingRecipes {
+   @SubscribeEvent
+   public static void onRegisterBrewingRecipes(RegisterBrewingRecipesEvent event) {
+      event.getBuilder().addMix(Potions.THICK, Items.ECHO_SHARD, SaPotions.BLINDNESS);
+      event.getBuilder().addMix(SaPotions.BLINDNESS, Items.REDSTONE, SaPotions.LONGER_BLINDNESS);
+      event.getBuilder().addMix(Potions.WATER, (Item)SaItems.BUDDING_STONE.get(), SaPotions.GROWTH);
+      event.getBuilder().addMix(Potions.WATER, (Item)SaItems.WITHERED_STONE.get(), SaPotions.CORRUPTION);
+      event.getBuilder().addRecipe(new BloodOfferingBrewingRecipe());
+   }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "stoneadventure:oil_bucket"
+    },
+    {
+      "item": "stoneadventure:inlaid_essence_bead"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_petrification"
+  }
+}

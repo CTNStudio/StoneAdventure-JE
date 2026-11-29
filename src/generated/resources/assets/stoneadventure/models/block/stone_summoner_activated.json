@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "stoneadventure:block/stone_summoner",
+    "east": "stoneadventure:block/stone_summoner",
+    "north": "stoneadventure:block/activated_stone_summoner_front",
+    "particle": "stoneadventure:block/stone_summoner",
+    "south": "stoneadventure:block/stone_summoner",
+    "up": "stoneadventure:block/stone_summoner",
+    "west": "stoneadventure:block/stone_summoner"
+  }
+}

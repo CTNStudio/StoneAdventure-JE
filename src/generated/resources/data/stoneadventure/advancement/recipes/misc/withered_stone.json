@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "block.minecraft.wither_rose": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wither_rose"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:withered_stone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.veiled_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:veiled_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.withered_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:withered_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.withered_stone",
+      "block.minecraft.wither_rose",
+      "item.stoneadventure.veiled_stone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:withered_stone"
+    ]
+  }
+}

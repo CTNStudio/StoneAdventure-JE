@@ -1,0 +1,120 @@
+{
+  "stone_heart_hurt": {
+    "sounds": ["stoneadventure:stone_heart_hurt"]
+  },
+  "stone_heart_broken": {
+    "sounds": ["stoneadventure:stone_heart_broken"]
+  },
+  "stone_hurt": {
+    "subtitle": "subtitles.stoneadventure.stone_guard.hurt",
+    "sounds": ["stoneadventure:stone_hurt"]
+  },
+  "stone_step": {
+    "subtitle": "subtitles.stoneadventure.stone_guard.step",
+    "sounds": ["stoneadventure:stone_step"]
+  },
+  "stone_death": {
+    "subtitle": "subtitles.stoneadventure.stone_guard.death",
+    "sounds": ["stoneadventure:stone_death"]
+  },
+  "mossy_hurt": {
+    "subtitle": "subtitles.stoneadventure.mossy_stone_guard.hurt",
+    "sounds": ["stoneadventure:mossy_hurt"]
+  },
+  "mossy_step": {
+    "subtitle": "subtitles.stoneadventure.mossy_stone_guard.step",
+    "sounds": ["stoneadventure:mossy_step"]
+  },
+  "mossy_death": {
+    "subtitle": "subtitles.stoneadventure.mossy_stone_guard.death",
+    "sounds": ["stoneadventure:mossy_death"]
+  },
+  "stone_transform": {
+    "subtitle": "subtitles.stoneadventure.stone_transform",
+    "sounds": ["stoneadventure:stone_transform"]
+  },
+  "molten_hurt": {
+    "subtitle": "subtitles.stoneadventure.molten_stone_guard.hurt",
+    "sounds": ["stoneadventure:molten_hurt"]
+  },
+  "molten_step": {
+    "subtitle": "subtitles.stoneadventure.molten_stone_guard.step",
+    "sounds": ["stoneadventure:molten_step"]
+  },
+  "molten_death": {
+    "subtitle": "subtitles.stoneadventure.molten_stone_guard.death",
+    "sounds": ["stoneadventure:molten_death"]
+  },
+  "stone_shooter_hurt": {
+    "subtitle": "subtitles.stoneadventure.stone_shooter.hurt",
+    "sounds": ["stoneadventure:stone_shooter_hurt"]
+  },
+  "stone_shooter_step": {
+    "subtitle": "subtitles.stoneadventure.stone_shooter.step",
+    "sounds": ["stoneadventure:stone_shooter_step"]
+  },
+  "stone_shooter_death": {
+    "subtitle": "subtitles.stoneadventure.stone_shooter.death",
+    "sounds": ["stoneadventure:stone_shooter_death"]
+  },
+  "mossy_shooter_hurt": {
+    "subtitle": "subtitles.stoneadventure.mossy_stone_shooter.hurt",
+    "sounds": ["stoneadventure:mossy_shooter_hurt"]
+  },
+  "mossy_shooter_step": {
+    "subtitle": "subtitles.stoneadventure.mossy_stone_shooter.step",
+    "sounds": ["stoneadventure:mossy_shooter_step"]
+  },
+  "mossy_shooter_death": {
+    "subtitle": "subtitles.stoneadventure.mossy_stone_shooter.death",
+    "sounds": ["stoneadventure:mossy_shooter_death"]
+  },
+  "stone_transform_2": {
+    "subtitle": "subtitles.stoneadventure.stone_transform2",
+    "sounds": ["stoneadventure:stone_transform2"]
+  },
+  "deepslate_shooter_hurt": {
+    "subtitle": "subtitles.stoneadventure.deepslate_stone_shooter.hurt",
+    "sounds": ["stoneadventure:deepslate_shooter_hurt"]
+  },
+  "deepslate_shooter_step": {
+    "subtitle": "subtitles.stoneadventure.deepslate_stone_shooter.step",
+    "sounds": ["stoneadventure:deepslate_shooter_step"]
+  },
+  "deepslate_shooter_death": {
+    "subtitle": "subtitles.stoneadventure.deepslate_stone_shooter.death",
+    "sounds": ["stoneadventure:deepslate_shooter_death"]
+  },
+  "sandstone_shooter_hurt": {
+    "subtitle": "subtitles.stoneadventure.sandstone_shooter.hurt",
+    "sounds": ["stoneadventure:sandstone_shooter_hurt"]
+  },
+  "sandstone_shooter_step": {
+    "subtitle": "subtitles.stoneadventure.sandstone_shooter.step",
+    "sounds": ["stoneadventure:sandstone_shooter_step"]
+  },
+  "sandstone_shooter_death": {
+    "subtitle": "subtitles.stoneadventure.sandstone_shooter.death",
+    "sounds": ["stoneadventure:sandstone_shooter_death"]
+  },
+  "molten_shooter_hurt": {
+    "subtitle": "subtitles.stoneadventure.molten_shooter.hurt",
+    "sounds": ["stoneadventure:molten_shooter_hurt"]
+  },
+  "molten_shooter_step": {
+    "subtitle": "subtitles.stoneadventure.molten_shooter.step",
+    "sounds": ["stoneadventure:molten_shooter_step"]
+  },
+  "molten_shooter_death": {
+    "subtitle": "subtitles.stoneadventure.molten_shooter.death",
+    "sounds": ["stoneadventure:molten_shooter_death"]
+  },
+  "sacrificial_blood_infusion": {
+    "subtitle": "subtitles.stoneadventure.sacrificial_blood_infusion",
+    "sounds": ["stoneadventure:sacrificial_blood_infusion"]
+  },
+  "poured_into_the_bottle": {
+    "subtitle": "subtitles.stoneadventure.poured_into_the_bottle",
+    "sounds": ["stoneadventure:poured_into_the_bottle"]
+  }
+}

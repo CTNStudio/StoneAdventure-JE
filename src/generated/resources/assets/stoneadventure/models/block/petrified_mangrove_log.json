@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "stoneadventure:block/petrified_mangrove_log_top",
+    "side": "stoneadventure:block/petrified_mangrove_log"
+  }
+}

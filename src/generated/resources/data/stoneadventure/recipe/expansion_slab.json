@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "I": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    },
+    "S": {
+      "item": "stonecraft:compressed_stone_lv3"
+    }
+  },
+  "pattern": [
+    "DSD",
+    "SIS",
+    "DSD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:expansion_slab"
+  }
+}

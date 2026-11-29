@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:withered_remains"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.minecraft.bone_meal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:bone_meal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.withered_remains": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:withered_remains"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.withered_remains",
+      "item.minecraft.bone_meal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:withered_remains"
+    ]
+  }
+}

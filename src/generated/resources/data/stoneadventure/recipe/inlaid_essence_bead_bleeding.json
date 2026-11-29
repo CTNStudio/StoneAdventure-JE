@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "stoneadventure:withered_stone"
+    },
+    "B": {
+      "item": "minecraft:iron_sword"
+    },
+    "C": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    },
+    "D": {
+      "item": "stoneadventure:stone_totem_doll"
+    },
+    "E": {
+      "item": "minecraft:oxidized_copper"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "ECE",
+    "EDE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_bleeding"
+  }
+}

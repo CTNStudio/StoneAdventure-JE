@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:deep_dark",
+  "spawners": {
+    "type": "stoneadventure:sculk_statue",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 8
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "B": {
+      "item": "stoneadventure:expansion_slab"
+    },
+    "C": {
+      "item": "stonecraft:compressed_cobblestone_lv5"
+    },
+    "D": {
+      "item": "stonecraft:compressed_cobblestone_lv3"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "DBD",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:advanced_expansion_slab"
+  }
+}

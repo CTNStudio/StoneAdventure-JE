@@ -1,0 +1,19 @@
+{
+  "values": [
+    "stonecraft:compressed_stone_sword_lv4",
+    "stonecraft:compressed_stone_sword_lv5",
+    "stonecraft:compressed_stone_axe_lv4",
+    "stonecraft:compressed_stone_axe_lv5",
+    "stonecraft:compressed_stone_pickaxe_lv4",
+    "stonecraft:compressed_stone_pickaxe_lv5",
+    "stonecraft:compressed_stone_shovel_lv4",
+    "stonecraft:compressed_stone_shovel_lv5",
+    "stonecraft:compressed_stone_hoe_lv4",
+    "stonecraft:compressed_stone_hoe_lv5",
+    "stonecraft:versatile_compressed_stone_tool_lv4",
+    "stonecraft:versatile_compressed_stone_tool_lv5",
+    "stonecraft:ultimate_compressed_stone_sword_act1",
+    "stonecraft:ultimate_compressed_stone_sword_act2",
+    "stonecraft:ultimate_compressed_stone_sword_act3"
+  ]
+}

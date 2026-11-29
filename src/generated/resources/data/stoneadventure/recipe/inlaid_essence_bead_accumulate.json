@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:dragon_breath"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "O": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    }
+  },
+  "pattern": [
+    "GDG",
+    "DOD",
+    "GDG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_accumulate"
+  }
+}

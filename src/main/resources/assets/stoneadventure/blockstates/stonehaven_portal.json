@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "stoneadventure:block/stonehaven_portal_ns"
+    },
+    "axis=z": {
+      "model": "stoneadventure:block/stonehaven_portal_ew"
+    }
+  }
+}

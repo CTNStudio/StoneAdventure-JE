@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#stoneadventure:barren_stone_fields",
+  "features": "stoneadventure:stone_essence_ore_buried_barren",
+  "step": "underground_ores"
+}

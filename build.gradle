@@ -1,0 +1,184 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.96'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+repositories.clear()
+
+repositories {
+    // ModDevGradle 会自动把 https://maven.neoforged.net/releases 和 /mojang-meta 塞进仓库，
+    // 这两个地址（CDN77 节点）在国内基本连不上，会让 createMinecraftArtifacts 一直超时。
+    // 所以先 clear() 掉自动仓库，再换成 ForgeCDN 的等效镜像（国内可直连）。
+    maven { url = uri("https://neoforged.forgecdn.net/releases") }
+    maven { url = uri("https://neoforged.forgecdn.net/mojang-meta") }
+    // 原版库
+    maven { url = uri("https://libraries.minecraft.net/") }
+    // 常用公共库（gson、slf4j、asm 等）
+    maven { url = uri("https://maven.aliyun.com/repository/public") }
+
+    // Modrinth（前置 StoneCraft 从这里拿）
+    maven {
+        url = uri("https://api.modrinth.com/maven")
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+
+    // Curse Maven (用于 CurseForge 模组)
+    maven {
+        url = uri("https://www.cursemaven.com")
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+
+    // BlameJared 的 Forge 相关仓库（JEI 等）
+    maven {
+        url = uri("https://maven.blamejared.com/")
+    }
+}
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    // 反编译产物里用到的 AT（Entity.random / Vindicator.isJohnny / SpawnEggItem.BY_ID）
+    accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+
+            jvmArguments.addAll([
+                    "-XX:+IgnoreUnrecognizedVMOptions",
+                    "-XX:+AllowEnhancedClassRedefinition"
+            ])
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// StoneCraft 直接用 Modrinth 上的构建产物（maven.modrinth:a6PJ0OR8:98qTWG4n），
+// 所以不再需要把前置的源码编进本工程（src/stonecraft 仅保留作参考，不参与构建）。
+sourceSets {
+    main {
+        resources {
+            srcDir 'src/generated/resources'
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+
+    // 前置 StoneCraft（Modrinth 坐标，编译与运行都需要）
+    implementation "maven.modrinth:a6PJ0OR8:98qTWG4n"
+
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}
+
+// main / generated / modMetadata 三个资源目录可能撞名字，以先出现的（main）为准
+tasks.named('processResources', ProcessResources).configure {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

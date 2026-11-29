@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stoneadventure:item/stone_puppet_spawn_egg"
+  }
+}

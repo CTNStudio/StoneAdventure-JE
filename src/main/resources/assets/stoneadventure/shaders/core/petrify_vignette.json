@@ -1,0 +1,8 @@
+{
+  "vertex": "stoneadventure:petrify_vignette",
+  "fragment": "stoneadventure:petrify_vignette",
+  "samplers": [],
+  "uniforms": [
+    { "name": "ColorModulator", "type": "float", "count": 4, "values": [ 0.0, 1.6, 0.0, 1.0 ] }
+  ]
+}

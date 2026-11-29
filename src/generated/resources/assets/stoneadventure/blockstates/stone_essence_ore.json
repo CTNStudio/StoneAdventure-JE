@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "stoneadventure:block/stone_essence_ore"
+    }
+  }
+}

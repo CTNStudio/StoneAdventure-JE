@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_chestplate"
+    },
+    "I": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "N": {
+      "item": "minecraft:netherite_chestplate"
+    },
+    "O": {
+      "item": "stoneadventure:inlaid_essence_bead"
+    },
+    "S": {
+      "item": "stonecraft:stone_chestplate"
+    }
+  },
+  "pattern": [
+    " N ",
+    "SOI",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:inlaid_essence_bead_resistance"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "stoneadventure:budding_stone_flowers"
+    },
+    "S": {
+      "item": "stoneadventure:veiled_stone"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "FSF",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:budding_stone"
+  }
+}

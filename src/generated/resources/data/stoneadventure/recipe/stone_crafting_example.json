@@ -1,0 +1,20 @@
+{
+  "type": "stoneadventure:stone_crafting",
+  "key": {
+    "A": {
+      "item": "stonecraft:compressed_cobblestone_lv1"
+    },
+    "B": {
+      "item": "stoneadventure:stone_essence"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:budding_stone"
+  }
+}

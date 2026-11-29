@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#stoneadventure:sandstone_guard_spawns",
+  "spawners": {
+    "type": "stoneadventure:sandstone_guard",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 60
+  }
+}
