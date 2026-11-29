@@ -214,6 +214,74 @@ public class SaI18ZhTw extends LanguageProvider {
 		addEntitySubtitles("molten_stone_shooter", "熔鑄石頭射手");
 		add("container.stoneadventure.stone_smithing_table", "鍛造");
 		//endregion
+
+		//region 补全缺失条目
+		add("block.stoneadventure.petrified_husk", "石化遺骸");
+		add("commands.stoneadventure.petrify.set", "已將 %s 個目標的石化值設為 %s%%");
+		add("container.stoneadventure.trail_compass", "尋跡羅盤");
+		add("effect.stoneadventure.totem_ward", "不石護盾");
+		add("entity.stoneadventure.pale_martyr", "白衣的殉道者");
+		add("entity.stoneadventure.pale_martyr_shard", "殉道者碎片");
+		add("fluid.stoneadventure.oil", "石油");
+		add("hud.stoneadventure.petrified", "你已完全石化");
+		add("item.stoneadventure.inlaid_essence_bead_coagulate_armor", "鑲髓石珠·§7凝甲§r");
+		add("item.stoneadventure.inlaid_essence_bead_concuss", "鑲髓石珠·§8昏眩§r");
+		add("item.stoneadventure.inlaid_essence_bead_dash", "鑲髓石珠·§b迅突§r");
+		add("item.stoneadventure.inlaid_essence_bead_petrification", "鑲髓石珠·§8石化§r");
+		add("item.stoneadventure.inlaid_essence_bead_return_blade", "鑲髓石珠·§b回鋒§r");
+		add("item.stoneadventure.inlaid_essence_bead_sonic", "鑲髓石珠·§3尖嘯§r");
+		add("item.stoneadventure.inlaid_essence_bead_unpetrified", "鑲髓石珠·§7不石§r");
+		add("item.stoneadventure.inlaid_essence_bead_veil", "鑲髓石珠·§3幽暗§r");
+		add("item.stoneadventure.potion_of_growth", "萌芽藥水");
+		add("item.stoneadventure.potion_of_growth.effect.growth", "萌芽藥水");
+		add("item.stoneadventure.septem_seal_stone", "七兆印石");
+		add("item.stoneadventure.septem_seal_stone.desc", "七道詛咒與七道祝福被封在這塊石中。");
+		add("item.stoneadventure.septem_seal_stone.desc2", "真正的力量尚未甦醒。");
+		add("item.stoneadventure.totem_of_petrification_ward", "不石圖騰");
+		add("item.stoneadventure.totem_of_petrification_ward.activated", "不石護盾已生效");
+		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7右鍵使用：獲得 10 分鐘不石護盾並清除石化§r");
+		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8不石護盾可完全免疫石化，消耗 100 點耐久§r");
+		add("item.stoneadventure.trail_compass", "尋跡羅盤");
+		add("itemGroup.stoneadventure.stone_adventure_blocks", "磐石之旅-方塊");
+		add("itemGroup.stoneadventure.stone_adventure_spawn_eggs", "磐石之旅-生怪蛋");
+		add("stoneadventure.dash.not_ready", "迅突蓄能不足");
+		add("stoneadventure.pale_martyr.binding_hint", "再次右鍵石化遺骸，召喚殉道者");
+		add("stoneadventure.pale_martyr.binding_hint_low", "達到 55 級後再次右鍵石化遺骸");
+		add("stoneadventure.pale_martyr.binding_hud", "遺骸共鳴 · 白衣的殉道者");
+		add("stoneadventure.pale_martyr.binding_started", "石化遺骸已與你共鳴，再次右鍵即可召喚");
+		add("stoneadventure.pale_martyr.phase2", "白衣的殉道者撕開了自己的軀殼");
+		add("stoneadventure.pale_martyr.seal_claimed", "七兆印石已認你為主");
+		add("stoneadventure.petrified_husk.awaken", "石化遺骸甦醒了");
+		add("stoneadventure.petrified_husk.level_too_low", "爾靈澄淨，未蒙垂聽");
+		add("stoneadventure.septem.already", "七兆封印已經在你身上");
+		add("stoneadventure.septem.bound_body", "七道詛咒與七道祝福同時降臨。");
+		add("stoneadventure.septem.bound_title", "七兆封印已解開");
+		add("stoneadventure.septem.cmd.bless_done", "已解除第 %s 條七福");
+		add("stoneadventure.septem.cmd.curse_done", "已解除第 %s 條七咒");
+		add("stoneadventure.septem.curse1_blocked", "你再也無法入睡");
+		add("stoneadventure.septem.curse2_blocked", "村民與行商拒絕與你交易");
+		add("stoneadventure.septem.unc_5_done", "低光失明之咒已解除");
+		add("stoneadventure.sonic.not_ready", "尖嘯蓄能不足");
+		add("stoneadventure.stone_tide.begin", "§c§l石潮爆發！大量石頭生物正在湧來！");
+		add("stoneadventure.stone_tide.end", "§a石潮平息了...");
+		add("stoneadventure.stone_tide.sleep_blocked", "石潮期間無法入睡");
+		add("stoneadventure.stone_tide.unlocked", "§c§l時空的裂隙已然形成，石潮將有機率在晚上出現");
+		add("stoneadventure.trail_compass.cooldown", "尋跡羅盤尚未冷卻");
+		add("stoneadventure.trail_compass.found", "尋跡羅盤指向：%s, %s, %s（距離 %s 格）");
+		add("stoneadventure.trail_compass.found_target", "%s：%s, %s, %s（距離 %s 格）");
+		add("stoneadventure.trail_compass.not_found", "尋跡羅盤沒有發現附近的目標");
+		add("stoneadventure.trail_compass.not_found_target", "附近沒有發現%s");
+		add("stoneadventure.trail_compass.target.ancient_stone_altar", "古石祭壇");
+		add("stoneadventure.trail_compass.target.barren_stone_fields", "磐石荒地");
+		add("stoneadventure.trail_compass.target.snatcher_camp", "掠寶者營地");
+		add("stoneadventure.trail_compass.target.stone_battle_tower", "石之戰塔");
+		add("stoneadventure.trail_compass.target.stone_hoodoo_fields", "石柱荒原");
+		add("stoneadventure.trail_compass.target.stone_sacrifice_land", "石祭之地");
+		add("stoneadventure.trail_compass.target.sunken_stone_altar", "沉沒古石祭壇");
+		addEntitySubtitles("pale_martyr", "白衣的殉道者");
+		addEntitySubtitles("pale_martyr_shard", "殉道者碎片");
+		//endregion
+
 	}
 
 	//region 工具方法

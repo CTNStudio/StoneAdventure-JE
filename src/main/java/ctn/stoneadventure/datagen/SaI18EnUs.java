@@ -226,6 +226,62 @@ public class SaI18EnUs extends LanguageProvider {
 		addEntitySubtitles("molten_stone_shooter", "Molten Stone Shooter");
 		add("container.stoneadventure.stone_smithing_table", "Smithing");
 		//endregion
+
+		//region 补全缺失条目
+		add("block.stoneadventure.petrified_husk", "Petrified Husk");
+		add("commands.stoneadventure.petrify.set", "Set petrification of %s target(s) to %s%%");
+		add("container.stoneadventure.trail_compass", "Trail Compass");
+		add("effect.stoneadventure.totem_ward", "Petrification Ward");
+		add("entity.stoneadventure.pale_martyr", "Pale Martyr");
+		add("entity.stoneadventure.pale_martyr_shard", "Martyr Shard");
+		add("hud.stoneadventure.petrified", "You are fully petrified");
+		add("item.stoneadventure.inlaid_essence_bead_coagulate_armor", "Essence-Inlaid Bead·§7Coagulated Armor§r");
+		add("item.stoneadventure.inlaid_essence_bead_concuss", "Essence-Inlaid Bead·§8Concussion§r");
+		add("item.stoneadventure.inlaid_essence_bead_dash", "Essence-Inlaid Bead·§bDash§r");
+		add("item.stoneadventure.inlaid_essence_bead_petrification", "Essence-Inlaid Bead·§8Petrification§r");
+		add("item.stoneadventure.inlaid_essence_bead_return_blade", "Essence-Inlaid Bead·§bReturn Blade§r");
+		add("item.stoneadventure.inlaid_essence_bead_sonic", "Essence-Inlaid Bead·§3Sonic Shriek§r");
+		add("item.stoneadventure.inlaid_essence_bead_unpetrified", "Essence-Inlaid Bead·§7Unpetrified§r");
+		add("item.stoneadventure.inlaid_essence_bead_veil", "Essence-Inlaid Bead·§3Veil§r");
+		add("item.stoneadventure.septem_seal_stone", "Septem Seal Stone");
+		add("item.stoneadventure.septem_seal_stone.desc", "Seven curses and seven blessings are sealed within this stone.");
+		add("item.stoneadventure.septem_seal_stone.desc2", "Its true power has not yet awakened.");
+		add("item.stoneadventure.totem_of_petrification_ward", "Unpetrified Totem");
+		add("item.stoneadventure.totem_of_petrification_ward.activated", "Petrification Ward activated");
+		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7Right-click: grant a 10-minute Petrification Ward and clear petrification§r");
+		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8The ward fully blocks petrification at the cost of 100 durability§r");
+		add("item.stoneadventure.trail_compass", "Trail Compass");
+		add("stoneadventure.dash.not_ready", "Not enough charge to dash");
+		add("stoneadventure.pale_martyr.seal_claimed", "The Septem Seal Stone has acknowledged you");
+		add("stoneadventure.septem.already", "The Septem Seal is already upon you");
+		add("stoneadventure.septem.bound_body", "Seven curses and seven blessings descend at once.");
+		add("stoneadventure.septem.bound_title", "The Septem Seal is broken");
+		add("stoneadventure.septem.cmd.bless_done", "Removed seven-blessing #%s");
+		add("stoneadventure.septem.cmd.curse_done", "Removed seven-curse #%s");
+		add("stoneadventure.septem.curse1_blocked", "You can no longer sleep");
+		add("stoneadventure.septem.curse2_blocked", "Villagers and traders refuse to trade with you");
+		add("stoneadventure.septem.unc_5_done", "The curse of low-light blindness is lifted");
+		add("stoneadventure.sonic.not_ready", "Not enough charge to shriek");
+		add("stoneadventure.stone_tide.begin", "§c§lStone Tide! A horde of stone creatures is coming!");
+		add("stoneadventure.stone_tide.end", "§aThe Stone Tide subsides...");
+		add("stoneadventure.stone_tide.sleep_blocked", "You cannot sleep during the Stone Tide");
+		add("stoneadventure.stone_tide.unlocked", "§c§lA rift in time has opened; the Stone Tide may now rise at night");
+		add("stoneadventure.trail_compass.cooldown", "The Trail Compass is still recharging");
+		add("stoneadventure.trail_compass.found", "Trail Compass points to: %s, %s, %s (%s blocks away)");
+		add("stoneadventure.trail_compass.found_target", "%s: %s, %s, %s (%s blocks away)");
+		add("stoneadventure.trail_compass.not_found", "The Trail Compass found no targets nearby");
+		add("stoneadventure.trail_compass.not_found_target", "No %s found nearby");
+		add("stoneadventure.trail_compass.target.ancient_stone_altar", "Ancient Stone Altar");
+		add("stoneadventure.trail_compass.target.barren_stone_fields", "Barren Stone Fields");
+		add("stoneadventure.trail_compass.target.snatcher_camp", "Snatcher Camp");
+		add("stoneadventure.trail_compass.target.stone_battle_tower", "Stone Battle Tower");
+		add("stoneadventure.trail_compass.target.stone_hoodoo_fields", "Stone Hoodoo Fields");
+		add("stoneadventure.trail_compass.target.stone_sacrifice_land", "Stone Sacrifice Land");
+		add("stoneadventure.trail_compass.target.sunken_stone_altar", "Sunken Ancient Stone Altar");
+		addEntitySubtitles("pale_martyr", "Pale Martyr");
+		addEntitySubtitles("pale_martyr_shard", "Martyr Shard");
+		//endregion
+
 	}
 
 	//region 工具方法

@@ -214,6 +214,74 @@ public class SaI18JaJp extends LanguageProvider {
 		addEntitySubtitles("molten_stone_shooter", "溶石シューター");
 		add("container.stoneadventure.stone_smithing_table", "鍛造");
 		//endregion
+
+		//region 补全缺失条目
+		add("block.stoneadventure.petrified_husk", "石化した遺骸");
+		add("commands.stoneadventure.petrify.set", "%s 体の石化値を %s%% に設定しました");
+		add("container.stoneadventure.trail_compass", "軌跡の羅針盤");
+		add("effect.stoneadventure.totem_ward", "不石化の護り");
+		add("entity.stoneadventure.pale_martyr", "白衣の殉教者");
+		add("entity.stoneadventure.pale_martyr_shard", "殉教者の欠片");
+		add("fluid.stoneadventure.oil", "石油");
+		add("hud.stoneadventure.petrified", "完全に石化している");
+		add("item.stoneadventure.inlaid_essence_bead_coagulate_armor", "髄嵌めの石珠·§7凝甲§r");
+		add("item.stoneadventure.inlaid_essence_bead_concuss", "髄嵌めの石珠·§8眩暈§r");
+		add("item.stoneadventure.inlaid_essence_bead_dash", "髄嵌めの石珠·§b突進§r");
+		add("item.stoneadventure.inlaid_essence_bead_petrification", "髄嵌めの石珠·§8石化§r");
+		add("item.stoneadventure.inlaid_essence_bead_return_blade", "髄嵌めの石珠·§b返刃§r");
+		add("item.stoneadventure.inlaid_essence_bead_sonic", "髄嵌めの石珠·§3尖嘯§r");
+		add("item.stoneadventure.inlaid_essence_bead_unpetrified", "髄嵌めの石珠·§7不石化§r");
+		add("item.stoneadventure.inlaid_essence_bead_veil", "髄嵌めの石珠·§3幽暗§r");
+		add("item.stoneadventure.potion_of_growth", "発芽のポーション");
+		add("item.stoneadventure.potion_of_growth.effect.growth", "発芽のポーション");
+		add("item.stoneadventure.septem_seal_stone", "七兆の印石");
+		add("item.stoneadventure.septem_seal_stone.desc", "七つの呪いと七つの祝福がこの石に封じられている。");
+		add("item.stoneadventure.septem_seal_stone.desc2", "真の力はまだ目覚めていない。");
+		add("item.stoneadventure.totem_of_petrification_ward", "不石化のトーテム");
+		add("item.stoneadventure.totem_of_petrification_ward.activated", "不石化の護りが発動した");
+		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7右クリック：10 分間の不石化の護りを得て、石化を解除する§r");
+		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8不石化の護りは石化を完全に防ぐが、耐久を 100 消費する§r");
+		add("item.stoneadventure.trail_compass", "軌跡の羅針盤");
+		add("itemGroup.stoneadventure.stone_adventure_blocks", "Stone Adventure-ブロック");
+		add("itemGroup.stoneadventure.stone_adventure_spawn_eggs", "Stone Adventure-スポーンエッグ");
+		add("stoneadventure.dash.not_ready", "突進のチャージが足りない");
+		add("stoneadventure.pale_martyr.binding_hint", "もう一度石化した遺骸を右クリックすると殉教者を召喚する");
+		add("stoneadventure.pale_martyr.binding_hint_low", "レベル 55 に達してから、もう一度石化した遺骸を右クリックする");
+		add("stoneadventure.pale_martyr.binding_hud", "遺骸の共鳴 · 白衣の殉教者");
+		add("stoneadventure.pale_martyr.binding_started", "石化した遺骸があなたと共鳴した。もう一度右クリックで召喚できる");
+		add("stoneadventure.pale_martyr.phase2", "白衣の殉教者が自らの殻を引き裂いた");
+		add("stoneadventure.pale_martyr.seal_claimed", "七兆の印石があなたを主と認めた");
+		add("stoneadventure.petrified_husk.awaken", "石化した遺骸が目覚めた");
+		add("stoneadventure.petrified_husk.level_too_low", "汝の魂は澄んでおり、まだ聴かれない");
+		add("stoneadventure.septem.already", "七兆の封印はすでにあなたにある");
+		add("stoneadventure.septem.bound_body", "七つの呪いと七つの祝福が同時に降りかかる。");
+		add("stoneadventure.septem.bound_title", "七兆の封印が解かれた");
+		add("stoneadventure.septem.cmd.bless_done", "%s 番目の七つの祝福を解除した");
+		add("stoneadventure.septem.cmd.curse_done", "%s 番目の七つの呪いを解除した");
+		add("stoneadventure.septem.curse1_blocked", "もう眠れない");
+		add("stoneadventure.septem.curse2_blocked", "村人と行商人はあなたとの取引を拒む");
+		add("stoneadventure.septem.unc_5_done", "低光での失明の呪いが解かれた");
+		add("stoneadventure.sonic.not_ready", "尖嘯のチャージが足りない");
+		add("stoneadventure.stone_tide.begin", "§c§l石の潮流が発生！大量の石の生物が押し寄せる！");
+		add("stoneadventure.stone_tide.end", "§a石の潮流は収まった…");
+		add("stoneadventure.stone_tide.sleep_blocked", "石の潮流の間は眠れない");
+		add("stoneadventure.stone_tide.unlocked", "§c§l時空の裂け目が生じた。夜に石の潮流が起こりうる");
+		add("stoneadventure.trail_compass.cooldown", "軌跡の羅針盤はまだ冷却中");
+		add("stoneadventure.trail_compass.found", "軌跡の羅針盤は %s, %s, %s を指す（%s ブロック）");
+		add("stoneadventure.trail_compass.found_target", "%s：%s, %s, %s（%s ブロック）");
+		add("stoneadventure.trail_compass.not_found", "軌跡の羅針盤は近くに目標を見つけられなかった");
+		add("stoneadventure.trail_compass.not_found_target", "近くに%sは見つからない");
+		add("stoneadventure.trail_compass.target.ancient_stone_altar", "古の石の祭壇");
+		add("stoneadventure.trail_compass.target.barren_stone_fields", "磐石の荒地");
+		add("stoneadventure.trail_compass.target.snatcher_camp", "略奪者の野営地");
+		add("stoneadventure.trail_compass.target.stone_battle_tower", "石の戦塔");
+		add("stoneadventure.trail_compass.target.stone_hoodoo_fields", "石柱の荒野");
+		add("stoneadventure.trail_compass.target.stone_sacrifice_land", "石の生贄の地");
+		add("stoneadventure.trail_compass.target.sunken_stone_altar", "沈んだ古の石の祭壇");
+		addEntitySubtitles("pale_martyr", "白衣の殉教者");
+		addEntitySubtitles("pale_martyr_shard", "殉教者の欠片");
+		//endregion
+
 	}
 
 	//region 工具方法

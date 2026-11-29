@@ -214,6 +214,74 @@ public class SaI18RuRu extends LanguageProvider {
 		addEntitySubtitles("molten_stone_shooter", "Расплавленный каменный стрелок");
 		add("container.stoneadventure.stone_smithing_table", "Кузница");
 		//endregion
+
+		//region 补全缺失条目
+		add("block.stoneadventure.petrified_husk", "Окаменевшие останки");
+		add("commands.stoneadventure.petrify.set", "Окаменение (%s цел.) установлено на %s%%");
+		add("container.stoneadventure.trail_compass", "Компас-следопыт");
+		add("effect.stoneadventure.totem_ward", "Защита от окаменения");
+		add("entity.stoneadventure.pale_martyr", "Бледный мученик");
+		add("entity.stoneadventure.pale_martyr_shard", "Осколок мученика");
+		add("fluid.stoneadventure.oil", "Нефть");
+		add("hud.stoneadventure.petrified", "Вы полностью окаменели");
+		add("item.stoneadventure.inlaid_essence_bead_coagulate_armor", "Бусина с эссенцией·§7Сгущённая броня§r");
+		add("item.stoneadventure.inlaid_essence_bead_concuss", "Бусина с эссенцией·§8Контузия§r");
+		add("item.stoneadventure.inlaid_essence_bead_dash", "Бусина с эссенцией·§bРывок§r");
+		add("item.stoneadventure.inlaid_essence_bead_petrification", "Бусина с эссенцией·§8Окаменение§r");
+		add("item.stoneadventure.inlaid_essence_bead_return_blade", "Бусина с эссенцией·§bВозврат клинка§r");
+		add("item.stoneadventure.inlaid_essence_bead_sonic", "Бусина с эссенцией·§3Звуковой крик§r");
+		add("item.stoneadventure.inlaid_essence_bead_unpetrified", "Бусина с эссенцией·§7Антиокаменение§r");
+		add("item.stoneadventure.inlaid_essence_bead_veil", "Бусина с эссенцией·§3Покров§r");
+		add("item.stoneadventure.potion_of_growth", "Зелье прорастания");
+		add("item.stoneadventure.potion_of_growth.effect.growth", "Зелье прорастания");
+		add("item.stoneadventure.septem_seal_stone", "Камень семи печатей");
+		add("item.stoneadventure.septem_seal_stone.desc", "В этом камне запечатаны семь проклятий и семь благословений.");
+		add("item.stoneadventure.septem_seal_stone.desc2", "Истинная сила ещё не пробудилась.");
+		add("item.stoneadventure.totem_of_petrification_ward", "Тотем защиты от окаменения");
+		add("item.stoneadventure.totem_of_petrification_ward.activated", "Защита от окаменения активирована");
+		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7ПКМ: даёт защиту от окаменения на 10 минут и снимает окаменение§r");
+		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8Защита полностью блокирует окаменение, тратя 100 прочности§r");
+		add("item.stoneadventure.trail_compass", "Компас-следопыт");
+		add("itemGroup.stoneadventure.stone_adventure_blocks", "Stone Adventure-блоки");
+		add("itemGroup.stoneadventure.stone_adventure_spawn_eggs", "Stone Adventure-яйца призыва");
+		add("stoneadventure.dash.not_ready", "Недостаточно заряда для рывка");
+		add("stoneadventure.pale_martyr.binding_hint", "Снова нажмите ПКМ по окаменевшим останкам, чтобы призвать мученика");
+		add("stoneadventure.pale_martyr.binding_hint_low", "Достигните 55 уровня и снова нажмите ПКМ по окаменевшим останкам");
+		add("stoneadventure.pale_martyr.binding_hud", "Резонанс останков · Бледный мученик");
+		add("stoneadventure.pale_martyr.binding_started", "Останки вступили с вами в резонанс; нажмите ПКМ ещё раз, чтобы призвать");
+		add("stoneadventure.pale_martyr.phase2", "Бледный мученик разрывает собственную оболочку");
+		add("stoneadventure.pale_martyr.seal_claimed", "Камень семи печатей признал вас своим хозяином");
+		add("stoneadventure.petrified_husk.awaken", "Окаменевшие останки пробудились");
+		add("stoneadventure.petrified_husk.level_too_low", "Ваша душа чиста — вас не слышат");
+		add("stoneadventure.septem.already", "Печать семи уже на вас");
+		add("stoneadventure.septem.bound_body", "Семь проклятий и семь благословений обрушиваются разом.");
+		add("stoneadventure.septem.bound_title", "Печать семи снята");
+		add("stoneadventure.septem.cmd.bless_done", "Снято благословение №%s");
+		add("stoneadventure.septem.cmd.curse_done", "Снято проклятие №%s");
+		add("stoneadventure.septem.curse1_blocked", "Вы больше не можете спать");
+		add("stoneadventure.septem.curse2_blocked", "Жители и торговцы отказываются с вами торговать");
+		add("stoneadventure.septem.unc_5_done", "Проклятие слепоты при слабом свете снято");
+		add("stoneadventure.sonic.not_ready", "Недостаточно заряда для крика");
+		add("stoneadventure.stone_tide.begin", "§c§lКаменный прилив! Полчища каменных существ надвигаются!");
+		add("stoneadventure.stone_tide.end", "§aКаменный прилив стихает…");
+		add("stoneadventure.stone_tide.sleep_blocked", "Во время каменного прилива уснуть нельзя");
+		add("stoneadventure.stone_tide.unlocked", "§c§lРазлом во времени открылся; каменный прилив может начаться ночью");
+		add("stoneadventure.trail_compass.cooldown", "Компас-следопыт ещё не остыл");
+		add("stoneadventure.trail_compass.found", "Компас-следопыт указывает на: %s, %s, %s (%s блоков)");
+		add("stoneadventure.trail_compass.found_target", "%s: %s, %s, %s (%s блоков)");
+		add("stoneadventure.trail_compass.not_found", "Компас-следопыт не нашёл целей поблизости");
+		add("stoneadventure.trail_compass.not_found_target", "Поблизости нет: %s");
+		add("stoneadventure.trail_compass.target.ancient_stone_altar", "Древний каменный алтарь");
+		add("stoneadventure.trail_compass.target.barren_stone_fields", "Каменистые пустоши");
+		add("stoneadventure.trail_compass.target.snatcher_camp", "Лагерь расхитителей");
+		add("stoneadventure.trail_compass.target.stone_battle_tower", "Каменная боевая башня");
+		add("stoneadventure.trail_compass.target.stone_hoodoo_fields", "Поле каменных столбов");
+		add("stoneadventure.trail_compass.target.stone_sacrifice_land", "Земля каменных жертв");
+		add("stoneadventure.trail_compass.target.sunken_stone_altar", "Затонувший древний каменный алтарь");
+		addEntitySubtitles("pale_martyr", "Бледный мученик");
+		addEntitySubtitles("pale_martyr_shard", "Осколок мученика");
+		//endregion
+
 	}
 
 	//region 工具方法
