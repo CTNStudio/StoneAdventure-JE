@@ -41,8 +41,6 @@ Java 版移植自基岩版《磐石之旅》，是 **StoneCraft-JE（石头工�
   - [BOSS](#boss)
 - [指令](#指令)
 - [安装](#安装)
-- [构建](#构建)
-- [仓库结构](#仓库结构)
 - [反馈与提问](#反馈与提问)
 - [参与贡献](#参与贡献)
 - [更新日志](#更新日志)
@@ -280,47 +278,6 @@ Java 版移植自基岩版《磐石之旅》，是 **StoneCraft-JE（石头工�
 
 ---
 
-## 构建
-
-需要 **JDK 21**。
-
-```bash
-# 重新生成 data / assets（模型、配方、语言、世界生成）
-./gradlew runData
-
-# 编译并打包，产物在 build/libs/
-./gradlew build
-```
-
----
-
-## 仓库结构
-
-| 路径 | 内容 |
-| --- | --- |
-| `src/main/java/ctn/stoneadventure/` | 全部 Java 源码（约 260 个类） |
-| `src/main/resources/` | 手写资源与数据包：贴图、模型、结构 NBT、世界生成 JSON |
-| `src/generated/resources/` | `runData` 的输出：模型、方块状态、语言、配方、战利品表、进度 |
-| `更新日志/` | 版本更新日志、更新计划、进度列表 |
-| `build.gradle` | 构建脚本（ModDevGradle） |
-
-主要包结构：
-
-| 包 | 职责 |
-| --- | --- |
-| `common/entity/` | 生物与投射物 |
-| `common/block/` | 方块、传送门、祭坛 |
-| `common/component/` | 石珠词条与效果组件 |
-| `common/worldgen/` | 石界维度、群系源、地形生成 |
-| `client/` | 渲染层、模型、界面、HUD |
-| `event/` | 事件监听（石化、石潮、召唤、七兆） |
-| `datagen/` | 数据生成器 |
-| `init/` | 注册表 |
-| `mixin/` | 客户端输入与渲染注入 |
-| `network/` | 网络包 |
-
----
-
 ## 反馈与提问
 
 **请优先通过 Issues 反馈**，这样问题不会被群消息淹没，也方便我们追踪进度。
@@ -342,14 +299,6 @@ Java 版移植自基岩版《磐石之旅》，是 **StoneCraft-JE（石头工�
 1. **改了什么**——对应的 Issue 编号或功能点；
 2. **怎么验证的**——在哪个版本、如何复现验证；
 3. **是否涉及美术资源**——纹理与模型由工作室美术统一把关。
-
-**代码风格**：
-
-- **Tab 缩进**，导入按「其他 / java / static」三组排列
-- 模组 ID 用 `SA_ID`，资源路径用 `path("...")`，不要写字面量
-- 公共方法补中文 Javadoc，大文件用 `//region` 分区
-- 注册项 `.get()` 前不加多余强转
-- 改动后先跑 `./gradlew compileJava` 再提 PR
 
 **文本改动**：新增或修改文本时，请同时补齐 `zh_cn`、`zh_hk`、`zh_tw`、`ja_jp`、`lzh`、`en_us`、`ru_ru` 七套语言文件。
 
@@ -377,9 +326,9 @@ Java 版移植自基岩版《磐石之旅》，是 **StoneCraft-JE（石头工�
 
 **星屹工作室（CTN STUDIO）**
 
-- Liuran：策划 / 移植
-- XiaoJin：程序
+- Liuran：程序 / 策划 / 部分建模与美术
+- XiaoJin：程序框架
 - NewBee：原作 / 程序 / 策划 / 美术
-- MCcaptain5412：程序
+- MCcaptain5412：美术
 
 感谢基岩版《磐石之旅》全体成员打下的底子，以及 StoneCraft-JE 提供的前置与脚手架。
