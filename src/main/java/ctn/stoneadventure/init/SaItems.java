@@ -83,6 +83,9 @@ public class SaItems {
 	public static final DeferredItem<BlockItem> STONE_TOTEM_DOLL = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.STONE_TOTEM_DOLL);
 	public static final DeferredItem<BlockItem> STONE_ESSENCE_ORE = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.STONE_ESSENCE_ORE);
 	public static final DeferredItem<BlockItem> DEEPSLATE_STONE_ESSENCE_ORE = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE);
+	public static final DeferredItem<BlockItem> ABYSS_ORE = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.ABYSS_ORE);
+	public static final DeferredItem<BlockItem> DEEPSLATE_ABYSS_ORE = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.DEEPSLATE_ABYSS_ORE);
+	public static final DeferredItem<BlockItem> GLASSROCK_BLOCK = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.GLASSROCK_BLOCK);
 	public static final DeferredItem<BlockItem> STONE_SUMMONER = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.STONE_SUMMONER);
 	public static final DeferredItem<BlockItem> STONE_SUMMONER_ACTIVATED = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.STONE_SUMMONER_ACTIVATED);
 	public static final DeferredItem<BlockItem> STONE_CRAFTING_TABLE = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.STONE_CRAFTING_TABLE);

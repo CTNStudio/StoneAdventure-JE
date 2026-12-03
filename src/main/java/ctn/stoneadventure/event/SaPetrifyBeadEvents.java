@@ -31,26 +31,21 @@ public final class SaPetrifyBeadEvents {
 			return;
 		}
 
-		if (SaPetrificationProtection.hasUnpetrifiedBead(player) && player.tickCount % 20 == 0) {
-			SaPetrificationEvents.clearPetrification(player);
-		}
-
-		for (EquipmentSlot slot : ARMOR_SLOTS) {
-			ItemStack stack = player.getItemBySlot(slot);
-			if (stack.isEmpty()) {
-				continue;
-			}
-			ForgeData data = stack.get(SaDataComponents.FORGE_DATA.get());
-			if (data == null) {
-				continue;
-			}
-			int level = data.getLevel("unpetrified");
-			if (level <= 0) {
-				continue;
-			}
-			// 不石珠只有一档强度：插上就完全免疫石化，代价是每 3 秒掉 1 点耐久
-			if (player.tickCount % 60 == 0 && stack.isDamageableItem()) {
-				stack.hurtAndBreak(1, player, slot);
+		if (SaPetrificationProtection.hasUnpetrifiedBead(player)
+			&& SaPetrificationEvents.getPercent(player) > SaPetrificationProtection.UNPETRIFIED_FULL_LIMIT) {
+			// 石化值超过 50% 后不石珠只能暂停增长，代价是持续掉耐久。
+			for (EquipmentSlot slot : ARMOR_SLOTS) {
+				ItemStack stack = player.getItemBySlot(slot);
+				if (stack.isEmpty()) {
+					continue;
+				}
+				ForgeData data = stack.get(SaDataComponents.FORGE_DATA.get());
+				if (data == null || data.getLevel("unpetrified") <= 0) {
+					continue;
+				}
+				if (player.tickCount % 60 == 0 && stack.isDamageableItem()) {
+					stack.hurtAndBreak(1, player, slot);
+				}
 			}
 		}
 	}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-28T01:32:20.2450351	Tags for minecraft:block mod id stoneadventure
-300092310815938918d5ec718f5fa2bb0b84aec7 data/minecraft/tags/block/mineable/pickaxe.json
-a0f5deb75aca4c27c05e6da7284e27b515d4fb36 data/minecraft/tags/block/needs_diamond_tool.json
-90110d96803bba50546b39836bb7a6f07548f88d data/minecraft/tags/block/needs_stone_tool.json
+// 1.21.1	2026-12-03T12:20:11.3376163	Tags for minecraft:block mod id stoneadventure
+b2abfa93898d2fc13fd98c0c6a6c26d8b7fa98d0 data/minecraft/tags/block/mineable/pickaxe.json
+7c24313b7253e2c422ceada8b52be1699ddce32c data/minecraft/tags/block/needs_diamond_tool.json
+59a9a1871732c627b8e7587243685fd2e24568f1 data/minecraft/tags/block/needs_stone_tool.json

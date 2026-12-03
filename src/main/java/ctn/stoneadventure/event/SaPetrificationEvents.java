@@ -3,13 +3,18 @@ package ctn.stoneadventure.event;
 import ctn.stoneadventure.common.petrification.SaPetrificationProtection;
 import ctn.stoneadventure.common.petrification.SaPetrificationSync;
 import ctn.stoneadventure.init.SaFluids;
+import ctn.stoneadventure.init.SaItems;
 import ctn.stoneadventure.init.SaMobEffects;
+import ctn.stoneadventure.init.SaSoundEvents;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,6 +27,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -60,6 +66,20 @@ public final class SaPetrificationEvents {
 
 	private static final String NBT_PROGRESS = "PetrifyProgress";
 	private static final String NBT_FROZE_AI = "PetrifyFrozeAi";
+	/** 完全石化后开始缓慢扣血的世界时间点（3-7 分钟随机） */
+	private static final String NBT_DOOM_AT = "PetrifyDoomAt";
+	private static final int DOOM_MIN_TICKS = 20 * 60 * 3;
+	private static final int DOOM_MAX_TICKS = 20 * 60 * 7;
+	private static final int DOOM_BITE_INTERVAL = 60;
+	private static final int STRUGGLE_TICKS = 100;
+	private static final int STRUGGLE_COOLDOWN = 600;
+	/** 第一次从 100% 挣脱时，直接彻底脱困的概率。 */
+	private static final float STRUGGLE_FIRST_CLEAR_CHANCE = 0.25F;
+	private static final String NBT_STRUGGLE = "PetrifyStruggle";
+	private static final String NBT_STRUGGLE_HELD = "PetrifyStruggleHeld";
+	private static final String NBT_STRUGGLE_CD = "PetrifyStruggleCd";
+	/** 已经撑裂过一次：下一次挣脱直接彻底解除。 */
+	private static final String NBT_STRUGGLE_WEAKENED = "PetrifyStruggleWeakened";
 
 	private SaPetrificationEvents() {
 	}
@@ -114,6 +134,8 @@ public final class SaPetrificationEvents {
 		}
 		ensureEffect(entity);
 		writeProgress(entity, Math.round(maxProgressFor(entity) * (Math.min(FULL_PERCENT, percent) / 100.0F)));
+		// 阶段变化必须让客户端立刻拿到新值，避免 100% 的旧缓存继续锁键盘/鼠标。
+		SaPetrificationSync.syncNow(entity, getPercent(entity));
 		refreshStage(entity);
 	}
 
@@ -124,7 +146,15 @@ public final class SaPetrificationEvents {
 		if (entity.hasEffect(SaMobEffects.PETRIFICATION)) {
 			entity.removeEffect(SaMobEffects.PETRIFICATION);
 		}
+		if (entity.hasEffect(SaMobEffects.PETRIFYING)) {
+			entity.removeEffect(SaMobEffects.PETRIFYING);
+		}
 		entity.getPersistentData().remove(NBT_PROGRESS);
+		entity.getPersistentData().remove(NBT_STRUGGLE);
+		entity.getPersistentData().remove(NBT_STRUGGLE_HELD);
+		entity.getPersistentData().remove(NBT_STRUGGLE_CD);
+		entity.getPersistentData().remove(NBT_STRUGGLE_WEAKENED);
+		clearDoom(entity);
 		clearModifiers(entity);
 		if (entity instanceof Mob mob && mob.getPersistentData().getBoolean(NBT_FROZE_AI)) {
 			mob.setNoAi(false);
@@ -134,7 +164,7 @@ public final class SaPetrificationEvents {
 			player.getAbilities().mayfly = true;
 			player.onUpdateAbilities();
 		}
-		SaPetrificationSync.sync(entity, 0);
+		SaPetrificationSync.syncNow(entity, 0);
 	}
 
 	private static void ensureEffect(LivingEntity entity) {
@@ -143,6 +173,8 @@ public final class SaPetrificationEvents {
 		if (instance == null) {
 			entity.addEffect(new MobEffectInstance(SaMobEffects.PETRIFICATION, -1, want, false, false, false));
 		} else if (instance.getAmplifier() != want) {
+			// addEffect 不会用低等级覆盖高等级，50% 时必须先移除再挂 0 级，否则客户端仍按完全石化锁操作。
+			entity.removeEffect(SaMobEffects.PETRIFICATION);
 			entity.addEffect(new MobEffectInstance(SaMobEffects.PETRIFICATION, -1, want, false, false, false));
 		}
 	}
@@ -166,7 +198,8 @@ public final class SaPetrificationEvents {
 		if (entity.level().isClientSide()) {
 			return;
 		}
-		if (SaPetrificationProtection.isProtected(entity)) {
+		SaPetrificationProtection.Protection protection = SaPetrificationProtection.protectionOf(entity);
+		if (protection == SaPetrificationProtection.Protection.FULL) {
 			if (getPercent(entity) > 0 || entity.hasEffect(SaMobEffects.PETRIFICATION)) {
 				clearPetrification(entity);
 			}
@@ -178,7 +211,8 @@ public final class SaPetrificationEvents {
 
 	/** 石化珠：一级只给石化 buff，二级额外至少 20%，三级至少 50% */
 	public static void applyBeadPetrification(LivingEntity target, int level) {
-		if (level <= 0 || target.level().isClientSide() || SaPetrificationProtection.isProtected(target)) {
+		if (level <= 0 || target.level().isClientSide()
+			|| SaPetrificationProtection.protectionOf(target) != SaPetrificationProtection.Protection.NONE) {
 			return;
 		}
 		int duration = switch (level) {
@@ -207,7 +241,8 @@ public final class SaPetrificationEvents {
 			return;
 		}
 
-		if (SaPetrificationProtection.isProtected(entity)) {
+		SaPetrificationProtection.Protection protection = SaPetrificationProtection.protectionOf(entity);
+		if (protection == SaPetrificationProtection.Protection.FULL) {
 			if (getPercent(entity) > 0 || entity.hasEffect(SaMobEffects.PETRIFICATION)) {
 				clearPetrification(entity);
 			}
@@ -215,7 +250,9 @@ public final class SaPetrificationEvents {
 		}
 
 		int percent = getPercent(entity);
-		boolean petrified = entity.hasEffect(SaMobEffects.PETRIFICATION) || percent > 0;
+		boolean petrified = entity.hasEffect(SaMobEffects.PETRIFICATION)
+			|| entity.hasEffect(SaMobEffects.PETRIFYING)
+			|| percent > 0;
 		if (!petrified) {
 			clearModifiers(entity);
 			if (entity instanceof Mob mob && mob.getPersistentData().getBoolean(NBT_FROZE_AI)) {
@@ -231,9 +268,18 @@ public final class SaPetrificationEvents {
 			writeProgress(entity, 1);
 		}
 
-		// 环境 20 tick +1（约 5 分钟），泡在石油里 8 tick +1（约 2 分钟）。
+		// 环境 20 tick +1（约 5 分钟），泡在石油里 8 tick +1（约 2 分钟），石化药水再快 5 倍。
 		int interval = isInOil(entity) ? 8 : 20;
-		if (entity.tickCount % interval == 0) {
+		if (entity.hasEffect(SaMobEffects.PETRIFYING)) {
+			interval = Math.min(interval, 4);
+		}
+		// 石化值已超过 50% 时，不石只能暂停增长，不能清空。
+		// 挣扎后的冷却内暂停增长；再额外留出第二次挣脱的 5 秒，避免刚按下去又涨回 50% 以上。
+		long gameTime = entity.level().getGameTime();
+		long struggleReadyAt = entity instanceof Player player
+			? player.getPersistentData().getLong(NBT_STRUGGLE_CD) : 0L;
+		boolean struggleGrace = struggleReadyAt > 0L && struggleReadyAt + STRUGGLE_TICKS + 20 > gameTime;
+		if (protection != SaPetrificationProtection.Protection.PAUSE && !struggleGrace && entity.tickCount % interval == 0) {
 			int progress = getProgress(entity);
 			if (progress < maxProgressFor(entity)) {
 				if (progress == 0 && entity instanceof ServerPlayer sp) {
@@ -274,9 +320,7 @@ public final class SaPetrificationEvents {
 		boolean full = getPercent(entity) >= FULL_PERCENT;
 		MobEffectInstance instance = entity.getEffect(SaMobEffects.PETRIFICATION);
 		boolean justFrozen = full && (instance == null || instance.getAmplifier() != 1);
-		if (instance != null && instance.getAmplifier() != (full ? 1 : 0)) {
-			entity.addEffect(new MobEffectInstance(SaMobEffects.PETRIFICATION, -1, full ? 1 : 0, false, false, false));
-		}
+		ensureEffect(entity);
 		if (!full) {
 			return;
 		}
@@ -317,6 +361,13 @@ public final class SaPetrificationEvents {
 			return;
 		}
 		int percent = getPercent(player);
+		if (!player.level().isClientSide()) {
+			if (percent >= FULL_PERCENT) {
+				tickPetrifiedDoom(player);
+			} else {
+				clearDoom(player);
+			}
+		}
 		if (percent <= 0) {
 			return;
 		}
@@ -342,10 +393,14 @@ public final class SaPetrificationEvents {
 			if (player.isFallFlying()) {
 				player.stopFallFlying();
 			}
+			// 石化过半后可以长按潜行挣扎，把石化值一点点撑裂。
+			tickStruggle(player);
+		} else {
+			player.getPersistentData().putInt(NBT_STRUGGLE, 0);
+			player.getPersistentData().putBoolean(NBT_STRUGGLE_HELD, false);
 		}
 
 		if (percent >= FULL_PERCENT) {
-			player.setShiftKeyDown(false);
 			player.stopUsingItem();
 			if (player.getAbilities().flying) {
 				player.getAbilities().flying = false;
@@ -397,10 +452,14 @@ public final class SaPetrificationEvents {
 		}
 	}
 
-	/** 完全石化的非石质目标受到镐类武器 3 倍伤害。 */
+	/** 完全石化的非石质目标受到镐类武器 3 倍伤害；挣扎时受击会被打断。 */
 	@SubscribeEvent
 	public static void onLivingHurt(LivingIncomingDamageEvent event) {
 		LivingEntity target = event.getEntity();
+		if (target instanceof Player player && getPercent(player) >= LEG_PERCENT) {
+			player.getPersistentData().putInt(NBT_STRUGGLE, 0);
+			player.getPersistentData().putBoolean(NBT_STRUGGLE_HELD, false);
+		}
 		if (getPercent(target) < FULL_PERCENT || isStoneLike(target)) {
 			return;
 		}
@@ -431,6 +490,133 @@ public final class SaPetrificationEvents {
 	//endregion
 
 	//region 内部工具
+
+	/** 石心共鸣：完全石化时消耗一颗石心，立刻挣脱石化。 */
+	public static void rescueWithStoneHeart(ServerPlayer player) {
+		if (player == null || player.level().isClientSide() || !isFullyPetrified(player)) {
+			return;
+		}
+		if (!consumeStoneHeart(player)) {
+			player.displayClientMessage(Component.translatable("message.stoneadventure.stone_heart_missing"), true);
+			return;
+		}
+		clearPetrification(player);
+		player.displayClientMessage(Component.translatable("message.stoneadventure.stone_heart_rescue"), true);
+		player.level()
+			.playSound(null, player.blockPosition(), SaSoundEvents.STONE_HEART_BROKEN.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
+	}
+
+	private static boolean consumeStoneHeart(Player player) {
+		if (player.hasInfiniteMaterials()) {
+			return true;
+		}
+		Inventory inventory = player.getInventory();
+		for (int i = 0; i < inventory.getContainerSize(); i++) {
+			ItemStack stack = inventory.getItem(i);
+			if (stack.is(SaItems.STONE_HEART.get())) {
+				stack.shrink(1);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** 去石药水：瞬间清空石化值。 */
+	public static void cureWithPotion(LivingEntity entity) {
+		if (entity == null || entity.level().isClientSide()) {
+			return;
+		}
+		if (getPercent(entity) <= 0 && !entity.hasEffect(SaMobEffects.PETRIFICATION)) {
+			return;
+		}
+		clearPetrification(entity);
+	}
+
+	/** 客户端同步挣扎键按住状态；低于 50% 或不按住时立即停手。 */
+	public static void setStruggleHeld(ServerPlayer player, boolean holding) {
+		if (player == null || player.level().isClientSide()) {
+			return;
+		}
+		CompoundTag tag = player.getPersistentData();
+		boolean allowed = holding && !player.isDeadOrDying() && getPercent(player) >= LEG_PERCENT;
+		tag.putBoolean(NBT_STRUGGLE_HELD, allowed);
+		if (!allowed) {
+			tag.putInt(NBT_STRUGGLE, 0);
+		}
+	}
+
+	/** 长按 R 5 秒，把石化值打掉 50 点；受击会打断，每 30 秒只能成功一次。 */
+	private static void tickStruggle(Player player) {
+		if (player.level().isClientSide()) {
+			return;
+		}
+		CompoundTag tag = player.getPersistentData();
+		long gameTime = player.level().getGameTime();
+		int ticks = tag.getInt(NBT_STRUGGLE);
+		if (!tag.getBoolean(NBT_STRUGGLE_HELD)) {
+			if (ticks != 0) {
+				tag.putInt(NBT_STRUGGLE, 0);
+			}
+			return;
+		}
+		long readyAt = tag.getLong(NBT_STRUGGLE_CD);
+		if (gameTime < readyAt) {
+			if (player.tickCount % 20 == 0) {
+				player.displayClientMessage(
+					Component.translatable("message.stoneadventure.struggle_cooldown", (readyAt - gameTime) / 20), true);
+			}
+			return;
+		}
+		ticks++;
+		tag.putInt(NBT_STRUGGLE, ticks);
+		if (ticks >= STRUGGLE_TICKS) {
+			tag.putInt(NBT_STRUGGLE, 0);
+			tag.putBoolean(NBT_STRUGGLE_HELD, false);
+			tag.putLong(NBT_STRUGGLE_CD, gameTime + STRUGGLE_COOLDOWN);
+			int current = getPercent(player);
+			int result = Math.max(0, current - 50);
+			boolean weakened = tag.getBoolean(NBT_STRUGGLE_WEAKENED);
+			boolean cleared = result <= 0 || weakened;
+			// 第一次从完全石化挣脱时，有概率直接把整层石壳打碎。
+			if (!cleared && current >= FULL_PERCENT && player.getRandom().nextFloat() < STRUGGLE_FIRST_CLEAR_CHANCE) {
+				cleared = true;
+			}
+			if (cleared) {
+				clearPetrification(player);
+				player.displayClientMessage(Component.translatable("message.stoneadventure.struggle_break"), false);
+			} else {
+				setPercent(player, result);
+				tag.putBoolean(NBT_STRUGGLE_WEAKENED, true);
+				player.displayClientMessage(Component.translatable("message.stoneadventure.struggle_half", result), false);
+			}
+			player.level().playSound(null, player.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F);
+		} else if (ticks % 10 == 1) {
+			player.displayClientMessage(
+				Component.translatable("message.stoneadventure.struggle_progress", ticks * 100 / STRUGGLE_TICKS), true);
+		}
+	}
+
+	/** 完全石化满 3-7 分钟后，每 3 秒扣 1 点血，直到被救、被杀或死亡清空。 */
+	private static void tickPetrifiedDoom(Player player) {
+		if (player.isCreative() || player.isSpectator()) {
+			return;
+		}
+		CompoundTag tag = player.getPersistentData();
+		long gameTime = player.level().getGameTime();
+		if (!tag.contains(NBT_DOOM_AT)) {
+			int delay = DOOM_MIN_TICKS + player.getRandom().nextInt(DOOM_MAX_TICKS - DOOM_MIN_TICKS + 1);
+			tag.putLong(NBT_DOOM_AT, gameTime + delay);
+			return;
+		}
+		long since = gameTime - tag.getLong(NBT_DOOM_AT);
+		if (since >= 0 && since % DOOM_BITE_INTERVAL == 0) {
+			player.hurt(player.damageSources().magic(), 1.0F);
+		}
+	}
+
+	private static void clearDoom(LivingEntity entity) {
+		entity.getPersistentData().remove(NBT_DOOM_AT);
+	}
 
 	/** 完全石化时清掉这只生物已经出手、还在飞的弹射物。 */
 	private static void discardOwnedProjectiles(Mob mob) {

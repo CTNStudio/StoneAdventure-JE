@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import ctn.stoneadventure.client.renderer.SaPetrificationShaders;
 import ctn.stoneadventure.common.petrification.SaPetrificationProtection;
 import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.init.SaMobEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.Input;
@@ -37,11 +38,28 @@ public final class SaPetrificationClient {
 
 	/** 取本地玩家的石化百分比；死亡或未登录时按 0 处理 */
 	public static int getPercent(LocalPlayer player) {
-		return player == null || player.isDeadOrDying() ? 0 : SaPetrifyVisualData.getPercent(player);
+		if (player == null || player.isDeadOrDying()) {
+			return 0;
+		}
+		int percent = SaPetrifyVisualData.getPercent(player);
+		// 服务端已清除但归零包丢失时的兜底：身上没有任何石化效果就不再锁操作。
+		if (percent > 0 && !player.hasEffect(SaMobEffects.PETRIFICATION) && !player.hasEffect(SaMobEffects.PETRIFYING)) {
+			SaPetrifyVisualData.set(player.getId(), 0);
+			return 0;
+		}
+		return percent;
 	}
 
 	public static boolean isFullyPetrified(LocalPlayer player) {
-		return player != null && !player.isDeadOrDying() && SaPetrificationEvents.isFullyPetrified(player);
+		if (player == null || player.isDeadOrDying()) {
+			return false;
+		}
+		int percent = SaPetrifyVisualData.getPercent(player);
+		// 50% 只是腿锁死，不能因为残留的 1 级 buff 继续按完全石化处理。
+		if (percent > 0 && percent < SaPetrificationEvents.FULL_PERCENT) {
+			return false;
+		}
+		return SaPetrificationEvents.isFullyPetrified(player);
 	}
 
 	/** 只在游戏内锁鼠标，ESC 菜单/死亡界面里放行 */
@@ -73,7 +91,6 @@ public final class SaPetrificationClient {
 		input.leftImpulse = 0.0F;
 		input.forwardImpulse = 0.0F;
 		input.jumping = false;
-		input.shiftKeyDown = false;
 	}
 
 	@SubscribeEvent

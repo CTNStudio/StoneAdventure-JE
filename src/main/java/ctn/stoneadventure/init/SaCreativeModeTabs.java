@@ -13,6 +13,8 @@ import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
 import net.minecraft.world.item.CreativeModeTab.Output;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -58,6 +60,9 @@ public class SaCreativeModeTabs {
 			output.accept(SaItems.ERSATZ_BLOOD_VIAL.get());
 			output.accept(SaItems.BLOOD_OFFERING_VIAL.get());
 			output.accept(SaItems.POTION_OF_GROWTH.get());
+			output.accept(PotionContents.createItemStack(Items.POTION, SaPotions.PETRIFYING));
+			output.accept(PotionContents.createItemStack(Items.POTION, SaPotions.UNPETRIFIED));
+			output.accept(PotionContents.createItemStack(Items.POTION, SaPotions.UNPETRIFICATION));
 			output.accept(SaItems.INLAID_ESSENCE_BEAD.get());
 			output.accept(SaItems.INLAID_ESSENCE_BEAD_REGENERATION.get());
 			output.accept(SaItems.INLAID_ESSENCE_BEAD_BATTLE_FURY.get());
@@ -97,6 +102,9 @@ public class SaCreativeModeTabs {
 		"stone_adventure_blocks", name -> registerCreativeModeTab(name, (parameters, output) -> {
 			output.accept(SaItems.STONE_ESSENCE_ORE.get());
 			output.accept(SaItems.DEEPSLATE_STONE_ESSENCE_ORE.get());
+			output.accept(SaItems.ABYSS_ORE.get());
+			output.accept(SaItems.DEEPSLATE_ABYSS_ORE.get());
+			output.accept(SaItems.GLASSROCK_BLOCK.get());
 			output.accept(SaItems.STONE_SUMMONER.get());
 			output.accept(SaItems.STONE_SUMMONER_ACTIVATED.get());
 			output.accept(SaItems.STONE_SMITHING_TABLE.get());

@@ -1,6 +1,7 @@
-// 1.21.1	2026-11-29T01:22:48.4552792	Item Models: stoneadventure
+// 1.21.1	2026-12-03T12:20:11.3256242	Item Models: stoneadventure
 ef14f192978d898434518a01954190155f908813 assets/stoneadventure/models/item/abyssal_sentinel_spawn_egg.json
 b21545280894a01d64ccc8f3890954e59ed1d7c6 assets/stoneadventure/models/item/abyss_eye_spawn_egg.json
+7d2b48193a2b4e303a0849eb139c1be1235cd7e1 assets/stoneadventure/models/item/abyss_ore.json
 609bf74b3f61de352aee0c669c5a10accec748ec assets/stoneadventure/models/item/abyss_stone_star.json
 5447a56d34bd9b259332b83433404276b98ce28c assets/stoneadventure/models/item/abyss_worm_spawn_egg.json
 c57ead2dfb8987ceab76ae93e53b9c66f3790960 assets/stoneadventure/models/item/advanced_expansion_slab.json
@@ -9,6 +10,7 @@ b098589796cbbf1dca5cf91d84ab7097264fc5b2 assets/stoneadventure/models/item/blood
 624cdfe743d63317d439d08a278129d3db8b7ffe assets/stoneadventure/models/item/blood_offering_vial.json
 ef0ab01008ec14e0d0d07717119be8e0a58023a0 assets/stoneadventure/models/item/budding_stone.json
 9f63d33bf41004287adc6a9e02873fdbde5cb6a2 assets/stoneadventure/models/item/bursting_core.json
+6967fc2d86c2e19869ed704ed3546da2e2197176 assets/stoneadventure/models/item/deepslate_abyss_ore.json
 5e532cf6e8d7dad8c48021ff802e690e32fc4d88 assets/stoneadventure/models/item/deepslate_stone_essence_ore.json
 df03e82e77e1ba23ac66e263d6ac3786999fb2ba assets/stoneadventure/models/item/deepslate_stone_guard_spawn_egg.json
 0a229d0cfdc0c428564b602fd1ccf825fc98e9f9 assets/stoneadventure/models/item/deepslate_stone_shooter_spawn_egg.json
@@ -16,6 +18,7 @@ df03e82e77e1ba23ac66e263d6ac3786999fb2ba assets/stoneadventure/models/item/deeps
 a93cadf569197abab13c1eab973a4739d5aa133a assets/stoneadventure/models/item/end_stone_star.json
 d8f82543501bf21ba8de48e91bf14bd8665fbe16 assets/stoneadventure/models/item/ersatz_blood_vial.json
 e694a7c0b8ca218556e36d585082300515dba0dd assets/stoneadventure/models/item/expansion_slab.json
+5f5dcc0c390886759eff2bdcbb5e99e9e6e763c7 assets/stoneadventure/models/item/glassrock_block.json
 48e10ff7e85b2448a6e61fb570c0ccabf287f5c6 assets/stoneadventure/models/item/head_debris.json
 233c8e803799da3a3c0e7caed22c3e20bde5c645 assets/stoneadventure/models/item/head_shard.json
 ae327d034630a5fc8ee8bcc9924ce86a388e7524 assets/stoneadventure/models/item/inlaid_essence_bead.json

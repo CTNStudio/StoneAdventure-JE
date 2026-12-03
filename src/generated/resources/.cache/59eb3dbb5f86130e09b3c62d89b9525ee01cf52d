@@ -1,5 +1,8 @@
-// 1.21.1	2026-11-28T01:32:20.2340408	Loot Tables
+// 1.21.1	2026-12-03T12:20:11.3176287	Loot Tables
+feb5a4f448edb07cd1e27b7024aa433a276dbffd data/stoneadventure/loot_table/blocks/abyss_ore.json
+529103d5beb3fcb45d3afa3222872096c55008d3 data/stoneadventure/loot_table/blocks/deepslate_abyss_ore.json
 003b68191c0f4b3c11e00e39a74db657320458b6 data/stoneadventure/loot_table/blocks/deepslate_stone_essence_ore.json
+ecbd068078293a1eed19cf406174bfba0645b5f2 data/stoneadventure/loot_table/blocks/glassrock_block.json
 f503394315fa48ec349c9d988a7a5e28f12b5ee1 data/stoneadventure/loot_table/blocks/mimic_stone_flower.json
 6b5edb7b7ddf53e5b43ce712139777e472744d42 data/stoneadventure/loot_table/blocks/petrified_acacia_leaves.json
 5de5297df7b5855b0c7b123c8c41454b7bc68934 data/stoneadventure/loot_table/blocks/petrified_acacia_log.json

@@ -29,6 +29,16 @@ public final class SaPetrificationSync {
 		PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new SaPetrifySyncPayload(entity.getId(), value));
 	}
 
+	/** 强制同步，不查上次缓存；清除石化/死亡等必须让客户端归零时使用。 */
+	public static void syncNow(LivingEntity entity, int percent) {
+		if (entity.level().isClientSide()) {
+			return;
+		}
+		int value = Math.max(0, Math.min(100, percent));
+		LAST_SENT.put(entity, value);
+		PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new SaPetrifySyncPayload(entity.getId(), value));
+	}
+
 	/** 新玩家开始追踪该实体时补发一次 */
 	public static void syncTo(ServerPlayer player, LivingEntity target, int percent) {
 		if (percent > 0) {

@@ -53,6 +53,9 @@ public class SaI18ZhHk extends LanguageProvider {
 		add(SaBlocks.STONE_SMITHING_TABLE.get(), "石頭鍛造臺");
 		add(SaBlocks.STONE_ESSENCE_ORE.get(), "石髓礦石");
 		add(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(), "深層石髓礦石");
+		add(SaBlocks.ABYSS_ORE.get(), "深淵礦石");
+		add(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), "深層深淵礦石");
+		add(SaBlocks.GLASSROCK_BLOCK.get(), "琉璃岩");
 		add(SaItems.STONE_SUMMONER.get(), "血祭石柱");
 		add(SaItems.STONE_SUMMONER_ACTIVATED.get(), "激活的血祭石柱");
 		add(SaBlocks.STONE_CRAFTING_TABLE.get(), "石頭工作台");

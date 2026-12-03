@@ -6,6 +6,7 @@ import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.ProgressScreen;
+import net.minecraft.client.gui.screens.debug.GameModeSwitcherScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.neoforged.api.distmarker.Dist;
@@ -31,11 +32,12 @@ public final class SaPetrificationScreenEvents {
 			return;
 		}
 
-		// 任何阶段都必须能打开 ESC 暂停菜单、死亡界面、断线界面，以及聊天框（T 键）
+		// 任何阶段都必须能打开 ESC 暂停菜单、死亡界面、断线界面、聊天框（T / 斜杠指令），以及 F3+F4 模式切换
 		if (event.getNewScreen() instanceof PauseScreen
 			|| event.getNewScreen() instanceof DeathScreen
 			|| event.getNewScreen() instanceof ProgressScreen
-			|| event.getNewScreen() instanceof ChatScreen) {
+			|| event.getNewScreen() instanceof ChatScreen
+			|| event.getNewScreen() instanceof GameModeSwitcherScreen) {
 			return;
 		}
 

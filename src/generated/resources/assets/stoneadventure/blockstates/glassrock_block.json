@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "stoneadventure:block/glassrock_block"
+    }
+  }
+}

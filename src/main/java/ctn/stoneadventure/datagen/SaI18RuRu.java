@@ -53,6 +53,9 @@ public class SaI18RuRu extends LanguageProvider {
 		add(SaBlocks.STONE_SMITHING_TABLE.get(), "Каменная кузница");
 		add(SaBlocks.STONE_ESSENCE_ORE.get(), "Руда каменной эссенции");
 		add(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(), "Нижнеруд каменной эссенции");
+		add(SaBlocks.ABYSS_ORE.get(), "Руда бездны");
+		add(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), "Глубинносланцевая руда бездны");
+		add(SaBlocks.GLASSROCK_BLOCK.get(), "Стеклянная порода");
 		add(SaItems.STONE_SUMMONER.get(), "Кровавый жертвенный столб");
 		add(SaItems.STONE_SUMMONER_ACTIVATED.get(), "Активированный жертвенный столб");
 		add(SaBlocks.STONE_CRAFTING_TABLE.get(), "Каменный верстак");

@@ -32,7 +32,7 @@
         "minecraft:desert"
       ],
       "river_biome": "stoneadventure:oil_river",
-      "deep_biome": "stoneadventure:sculk_caverns"
+      "deep_biome": "minecraft:deep_dark"
     }
   }
 }

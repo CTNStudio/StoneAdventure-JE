@@ -164,6 +164,12 @@ public class SaItemModel extends ItemModelProvider {
 			.parent(new UncheckedModelFile(path("block/stone_essence_ore")));
 		getBuilder("deepslate_stone_essence_ore")
 			.parent(new UncheckedModelFile(path("block/deepslate_stone_essence_ore")));
+		getBuilder("abyss_ore")
+			.parent(new UncheckedModelFile(path("block/abyss_ore")));
+		getBuilder("deepslate_abyss_ore")
+			.parent(new UncheckedModelFile(path("block/deepslate_abyss_ore")));
+		getBuilder("glassrock_block")
+			.parent(new UncheckedModelFile(path("block/glassrock_block")));
 		getBuilder("inlaid_essence_bead_combo").parent(new UncheckedModelFile("item/generated"))
 			.texture("layer0", path("item/inlaid_essence_bead"));
 		getBuilder("inlaid_essence_bead_blindness").parent(new UncheckedModelFile("item/generated"))

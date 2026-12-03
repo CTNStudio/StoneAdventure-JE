@@ -2,6 +2,8 @@
   "values": [
     "stoneadventure:stone_essence_ore",
     "stoneadventure:deepslate_stone_essence_ore",
+    "stoneadventure:abyss_ore",
+    "stoneadventure:deepslate_abyss_ore",
     "stoneadventure:petrified_husk"
   ]
 }

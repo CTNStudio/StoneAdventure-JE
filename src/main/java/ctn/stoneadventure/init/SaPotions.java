@@ -27,4 +27,13 @@ public class SaPotions {
 		"corruption",
 		() -> new Potion("corruption", new MobEffectInstance[]{new MobEffectInstance(MobEffects.WITHER, 400), new MobEffectInstance(MobEffects.POISON, 400, 1)})
 	);
+	public static final DeferredHolder<Potion, Potion> PETRIFYING = POTIONS.register(
+		"petrifying", () -> new Potion("petrifying", new MobEffectInstance[]{new MobEffectInstance(SaMobEffects.PETRIFYING, 600)})
+	);
+	public static final DeferredHolder<Potion, Potion> UNPETRIFIED = POTIONS.register(
+		"unpetrified", () -> new Potion("unpetrified", new MobEffectInstance[]{new MobEffectInstance(SaMobEffects.UNPETRIFIED, 1200)})
+	);
+	public static final DeferredHolder<Potion, Potion> UNPETRIFICATION = POTIONS.register(
+		"unpetrification", () -> new Potion("unpetrification", new MobEffectInstance[]{new MobEffectInstance(SaMobEffects.UNPETRIFICATION, 1)})
+	);
 }

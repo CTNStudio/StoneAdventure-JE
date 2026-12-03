@@ -28,6 +28,9 @@ public class SaBlockModel extends BlockStateProvider {
 	protected void registerStatesAndModels() {
 		blockItems(SaBlocks.STONE_ESSENCE_ORE);
 		blockItems(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE);
+		blockItems(SaBlocks.ABYSS_ORE);
+		blockItems(SaBlocks.DEEPSLATE_ABYSS_ORE);
+		blockItems(SaBlocks.GLASSROCK_BLOCK);
 		summonerBlock(SaBlocks.STONE_SUMMONER, "stone_summoner_front");
 		summonerBlock(SaBlocks.STONE_SUMMONER_ACTIVATED, "activated_stone_summoner_front");
 		logBlock((RotatedPillarBlock)SaBlocks.PETRIFIED_OAK_LOG.get());

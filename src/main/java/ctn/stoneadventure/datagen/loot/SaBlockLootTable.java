@@ -34,6 +34,9 @@ public class SaBlockLootTable extends BlockLootSubProvider {
 			SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(),
 			createOreDrop(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(), SaItems.RAW_STONE_ESSENCE.get())
 		);
+		add(SaBlocks.ABYSS_ORE.get(), createOreDrop(SaBlocks.ABYSS_ORE.get(), SaItems.ABYSS_STONE_STAR.get()));
+		add(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), createOreDrop(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), SaItems.ABYSS_STONE_STAR.get()));
+		dropSelf(SaBlocks.GLASSROCK_BLOCK.get());
 		add(SaBlocks.STONE_SUMMONER_ACTIVATED.get(), createSingleItemTable(SaBlocks.STONE_SUMMONER_ACTIVATED.get()));
 		add(
 			SaBlocks.MIMIC_STONE_FLOWER.get(),

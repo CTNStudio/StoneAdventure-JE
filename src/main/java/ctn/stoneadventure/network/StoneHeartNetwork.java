@@ -19,5 +19,7 @@ public class StoneHeartNetwork {
 		registrar.playToClient(PaleMartyrBindingPayload.TYPE, PaleMartyrBindingPayload.STREAM_CODEC, PaleMartyrBindingPayload::handle);
 		registrar.playToClient(SaPetrifySyncPayload.TYPE, SaPetrifySyncPayload.STREAM_CODEC, SaPetrifySyncPayload::handle);
 		registrar.playToClient(SaTotemActivatePayload.TYPE, SaTotemActivatePayload.STREAM_CODEC, SaTotemActivatePayload::handle);
+		registrar.playToServer(SaStoneHeartRescuePayload.TYPE, SaStoneHeartRescuePayload.STREAM_CODEC, SaStoneHeartRescuePayload::handle);
+		registrar.playToServer(SaStrugglePayload.TYPE, SaStrugglePayload.STREAM_CODEC, SaStrugglePayload::handle);
 	}
 }

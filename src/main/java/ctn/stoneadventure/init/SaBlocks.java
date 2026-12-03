@@ -53,6 +53,19 @@ public class SaBlocks {
 		Block::new,
 		Properties.of().mapColor(MapColor.DEEPSLATE).strength(14.985F, 300.0F).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()
 	);
+	public static final DeferredBlock<Block> ABYSS_ORE = registerBlock(
+		"abyss_ore", Block::new, Properties.of().mapColor(MapColor.STONE).strength(9.99F, 500.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()
+	);
+	public static final DeferredBlock<Block> DEEPSLATE_ABYSS_ORE = registerBlock(
+		"deepslate_abyss_ore",
+		Block::new,
+		Properties.of().mapColor(MapColor.DEEPSLATE).strength(14.985F, 300.0F).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()
+	);
+	public static final DeferredBlock<Block> GLASSROCK_BLOCK = registerBlock(
+		"glassrock_block",
+		Block::new,
+		Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops()
+	);
 	public static final DeferredBlock<Block> MIMIC_STONE_FLOWER = registerBlock(
 		"mimic_stone_flower",
 		MimicStoneFlowerBlock::new,
@@ -247,7 +260,7 @@ public class SaBlocks {
 	);
 	//endregion
 
-	//region 石港传送门
+	//region 传送门
 
 	public static final DeferredBlock<StonehavenPortalBlock> STONEHAVEN_PORTAL = registerBlock(
 		"stonehaven_portal",

@@ -69,7 +69,7 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 				}
 			}
 		);
-		addSlot(new SlotItemHandler(inventory, 2, 130, 44) {
+		addSlot(new SlotItemHandler(inventory, 2, 131, 44) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;

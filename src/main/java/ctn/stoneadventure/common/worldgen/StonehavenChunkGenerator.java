@@ -175,7 +175,7 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		ChunkAccess chunk,
 		GenerationStep.Carving step
 	) {
-		// 不用原版洞穴/峡谷 carver，只保留 noodle 密度洞穴。
+		// 深层洞穴由 final_density 直接挖出，不启用原版 carver，避免峡谷切穿地表。
 	}
 	//endregion
 }

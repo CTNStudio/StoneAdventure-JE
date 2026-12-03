@@ -30,7 +30,7 @@
         "minecraft:forest",
         "minecraft:desert"
       ],
-      "deep_biome": "stoneadventure:sculk_caverns",
+      "deep_biome": "minecraft:deep_dark",
       "river_biome": "stoneadventure:oil_river"
     },
     "settings": "stoneadventure:stonehaven"

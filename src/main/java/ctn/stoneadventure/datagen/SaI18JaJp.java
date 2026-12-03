@@ -53,6 +53,9 @@ public class SaI18JaJp extends LanguageProvider {
 		add(SaBlocks.STONE_SMITHING_TABLE.get(), "石の鍛冶台");
 		add(SaBlocks.STONE_ESSENCE_ORE.get(), "石髄鉱石");
 		add(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(), "深層石髄鉱石");
+		add(SaBlocks.ABYSS_ORE.get(), "深淵鉱石");
+		add(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), "深層深淵鉱石");
+		add(SaBlocks.GLASSROCK_BLOCK.get(), "瑠璃岩");
 		add(SaItems.STONE_SUMMONER.get(), "血祭の石柱");
 		add(SaItems.STONE_SUMMONER_ACTIVATED.get(), "活性化した血祭の石柱");
 		add(SaBlocks.STONE_CRAFTING_TABLE.get(), "石の作業台");
