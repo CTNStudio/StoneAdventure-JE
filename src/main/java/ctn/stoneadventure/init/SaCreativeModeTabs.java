@@ -1,5 +1,6 @@
 package ctn.stoneadventure.init;
 
+import ctn.stoneadventure.common.item.StoneEncyclopediaItem;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -38,6 +40,10 @@ public class SaCreativeModeTabs {
 		"stone_adventure", name -> registerCreativeModeTab(name, (parameters, output) -> {
 			output.accept(SaItems.SACRIFICIAL_BLADE.get());
 			output.accept(SaItems.TRAIL_COMPASS.get());
+			if (ModList.get().isLoaded(StoneEncyclopediaItem.STONECRAFT_MOD_ID)
+				&& ModList.get().isLoaded(StoneEncyclopediaItem.PATCHOULI_MOD_ID)) {
+				output.accept(SaItems.STONE_ENCYCLOPEDIA.get());
+			}
 			output.accept(SaItems.SEPTEM_SEAL_STONE.get());
 			output.accept(SaItems.BUDDING_STONE.get());
 			output.accept(SaItems.VEILED_STONE.get());

@@ -1,0 +1,17 @@
+{
+  "name": "不石图腾",
+  "icon": "stoneadventure:totem_of_petrification_ward",
+  "category": "stoneadventure:petrification",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:totem_of_petrification_ward",
+      "text": "不石图腾是一次性保命道具：右键消耗 100 点耐久，获得 10 分钟不石护盾。$(br2)护盾期间完全免疫石化，并持续清空已有进度；护盾可以叠加。$(br2)它没有到期反噬，也没有碎裂惩罚。"
+    },
+    {
+      "type": "text",
+      "text": "不石图腾适合以下场景：$(br2)$(li)长时间在石油河附近探索；$(br)$(li)挑战会施加石化的首领；$(br)$(li)带新人进入石界。$(br2)注意：它消耗的是耐久，不是冷却。多带几个，比在石像状态下后悔更划算。"
+    }
+  ]
+}

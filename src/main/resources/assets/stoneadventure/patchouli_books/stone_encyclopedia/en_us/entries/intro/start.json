@@ -1,0 +1,21 @@
+{
+  "name": "The First Four Steps",
+  "icon": "stonecraft:compressed_cobblestone_lv3",
+  "category": "stoneadventure:intro",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The early game has four steps:$(br2)$(li)Get started: mine and compress stone through StoneCraft-JE, then craft basic stone gear.$(br)$(li)Open the gate: build a portal frame from tier-3 compressed cobblestone and right-click it with a Stone Star.$(br)$(li)Adapt: keep away from oil in Stonehaven. It is this dimension's water, and the main source of petrification.$(br)$(li)Go deeper: find an Ancient Stone Altar, claim the Sacrificial Blade, and summon the Stone Totem."
+    },
+    {
+      "type": "spotlight",
+      "item": "stonecraft:compressed_cobblestone_lv3",
+      "text": "The portal frame must be built from §btier-3 compressed cobblestone§r. Push the StoneCraft compression chain to tier 3 before your expedition.$(br2)Leave an interior of at least §e2×3§r; right-click inside the frame with a §bStone Star§r to ignite it."
+    },
+    {
+      "type": "text",
+      "text": "Do not rush underground on the first night. Prepare stone, torches, food, and a weapon that can handle Stonehaven's creatures.$(br2)If you plan to stay long, bring a §bTotem of Unpetrification§r or §bUnpetrification Potion§r. They will save you when petrification locks you down."
+    }
+  ]
+}

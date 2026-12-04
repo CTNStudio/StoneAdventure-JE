@@ -1,0 +1,18 @@
+{
+  "name": "石髓加工链",
+  "icon": "stoneadventure:stone_essence",
+  "category": "stoneadventure:workshop",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_essence",
+      "text": "石髓是石界最基础的加工材料。$(br2)$(li)挖掘石髓矿石，获得§b原石髓§r；$(br)$(li)烧炼或高炉处理，得到§b石髓§r；$(br)$(li)九份石髓合成§b晶石髓§r。$(br2)晶石髓是工作台、锻造台、寻迹罗盘与不石图腾的重要材料。"
+    },
+    {
+      "type": "smelting",
+      "recipe": "stoneadventure:raw_stone_essence",
+      "text": "原石髓可以在熔炉或高炉中处理。$(br2)高炉速度更快，但需要燃料；前期用熔炉就足够。$(br2)时运附魔会影响矿石掉落，但不会影响烧炼产物。"
+    }
+  ]
+}

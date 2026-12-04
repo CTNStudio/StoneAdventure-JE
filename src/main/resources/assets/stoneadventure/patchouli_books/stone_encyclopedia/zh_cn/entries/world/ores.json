@@ -1,0 +1,18 @@
+{
+  "name": "石髓与深渊矿",
+  "icon": "stoneadventure:stone_essence_ore",
+  "category": "stoneadventure:world",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_essence_ore",
+      "text": "§b石髓矿石§r与§b深层石髓矿石§r是石界的基础矿物。$(br2)挖掘后掉落§b原石髓§r；烧炼或高炉处理后得到§b石髓§r，九份石髓可以合成§b晶石髓§r。$(br2)时运附魔有效；精准采集会掉落矿石方块本身。"
+    },
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:abyss_ore",
+      "text": "§b深渊矿石§r与§b深层深渊矿石§r生成于更深处。$(br2)它们掉落§b深渊石之星§r，这是深渊系列的重要材料。$(br2)深渊矿需要钻石镐或更高等级的镐才能开采。"
+    }
+  ]
+}

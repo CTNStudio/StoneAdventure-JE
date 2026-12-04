@@ -1,0 +1,16 @@
+{
+  "name": "Stages",
+  "icon": "stoneadventure:petrified_husk",
+  "category": "stoneadventure:petrification",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§l20% · Hands§r$(br2)Attack speed and mining speed drop linearly; the inventory is locked and items cannot be used normally.$(br2)§l50% · Legs§r$(br2)Movement speed drops linearly until locked; you cannot move or jump.$(br2)§l100% · Full body§r$(br2)Creature AI stops: goals, targeting, pathfinding, and custom skills halt. Players cannot move, interact, or use most keys."
+    },
+    {
+      "type": "text",
+      "text": "Full petrification also:$(br2)$(li)stops creepers from swelling;$(br)$(li)makes endermen drop blocks and disables teleportation;$(br)$(li)discards projectiles already fired by the target;$(br)$(li)blocks explosion skills;$(br)$(li)makes non-stone targets take 3× damage from pickaxes.$(br2)Stone creatures are immune; do not waste potions on them."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Stone Crafting Table",
+  "icon": "stoneadventure:stone_crafting_table",
+  "category": "stoneadventure:workshop",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:stone_crafting_table",
+      "text": "The Stone Crafting Table is Stonehaven's early-game workstation.$(br2)It is crafted from compressed cobblestone, a vanilla crafting table, and a Stone Star; see the recipe.$(br2)Place it near your portal to avoid repeated trips home."
+    },
+    {
+      "type": "text",
+      "text": "The Stone Crafting Table handles some Stonehaven-specific recipes.$(br2)If a recipe does not work in a vanilla table, check whether it needs this table or the Stone Smithing Table.$(br2)It is not affected by petrification and is safe beside oil."
+    }
+  ]
+}

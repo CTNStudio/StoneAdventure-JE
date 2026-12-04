@@ -244,6 +244,9 @@ public class SaI18JaJp extends LanguageProvider {
 		add("item.stoneadventure.totem_of_petrification_ward.activated", "不石化の護りが発動した");
 		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7右クリック：10 分間の不石化の護りを得て、石化を解除する§r");
 		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8不石化の護りは石化を完全に防ぐが、耐久を 100 消費する§r");
+		add("item.stoneadventure.stone_encyclopedia", "磐石大典");
+		add("item.stoneadventure.stone_encyclopedia.missing_patchouli", "『磐石大典』を読むには Patchouli が必要です。");
+		add("item.stoneadventure.stone_encyclopedia.received", "『磐石大典』を手に入れた。");
 		add("item.stoneadventure.trail_compass", "軌跡の羅針盤");
 		add("itemGroup.stoneadventure.stone_adventure_blocks", "Stone Adventure-ブロック");
 		add("itemGroup.stoneadventure.stone_adventure_spawn_eggs", "Stone Adventure-スポーンエッグ");

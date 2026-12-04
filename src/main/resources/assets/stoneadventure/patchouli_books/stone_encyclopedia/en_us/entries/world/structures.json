@@ -1,0 +1,16 @@
+{
+  "name": "Structures",
+  "icon": "minecraft:structure_block",
+  "category": "stoneadventure:world",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Stonehaven hides several structures above and below ground:$(br2)$(li)§lAncient Stone Altar§r: a blood-sacrifice altar in deserts or badlands, with a pillar, spawner, and ancient Stone Guards.$(br)$(li)§lSunken Ancient Altar§r: an underwater altar in the Deep Dark, with submerged chests and spawners.$(br)$(li)§lStone Battle Tower§r: a floor-by-floor trial tower, guarded at the top by the Spire Remnant.$(br)$(li)§lStone Rooms§r: six underground spawn rooms, combining stone/guard/shooter with normal/deepslate themes."
+    },
+    {
+      "type": "text",
+      "text": "Stone Rooms are underground structures, roughly one per 100 chunks.$(br2)If you hear a hollow space under your feet, or hit regular stone bricks, dig down.$(br2)Bring a pickaxe, torches, blocks, and a way home. The Stone Battle Tower is a marathon, not a quick trip."
+    }
+  ]
+}

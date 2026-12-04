@@ -1,0 +1,17 @@
+{
+  "name": "石界维度",
+  "icon": "stonecraft:compressed_cobblestone_lv3",
+  "category": "stoneadventure:world",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "石界是一个由石头构成的独立维度。它有天空与昼夜，床可以使用，重生锚无效，也不会发生袭击。$(br2)维度高度与主世界一致：§emin_y = -64§r，§eheight = 384§r。$(br2)这里的地表大约在 §ey=63§r，以丘陵、小洞穴和石质平原为主，不会生成高山、巨型矿洞或紫水晶洞。"
+    },
+    {
+      "type": "text",
+      "text": "石界不是主世界的资源副本。这里的石头、石油、遗迹和生物构成了一套独立生态。$(br2)如果你想长期探索，先在门附近建立前哨站：床、箱子、工作台、熔炉，以及一个能快速返回主世界的传送门。"
+    }
+  ],
+  "priority": true
+}

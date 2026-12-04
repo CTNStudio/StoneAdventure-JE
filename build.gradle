@@ -130,6 +130,9 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // 磐石大典（Patchouli）开发运行时；只用于 runClient 验证手册，不参与编译。
+    localRuntime "maven.modrinth:nU0bVIaL:BIogJv2D"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

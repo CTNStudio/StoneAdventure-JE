@@ -1,0 +1,16 @@
+{
+  "name": "Unpetrification: Instant Clear",
+  "icon": "minecraft:calcite",
+  "category": "stoneadventure:petrification",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§bUnpetrification Potion§r is not the same as Unpetrified: it grants no lasting protection, but instantly clears the target's petrification.$(br2)Normal, splash, and lingering forms all work; tipped arrows can also deliver it.$(br2)Brew it from a water bottle and §bCalcite§r.$(br2)It creates no shield and grants no temporary immunity. It only removes existing petrification."
+    },
+    {
+      "type": "text",
+      "text": "When to use it:$(br2)$(li)A teammate is fully petrified and cannot struggle out.$(br)$(li)You just climbed out of oil with high petrification.$(br)$(li)Before fighting petrification-themed enemies, clear your own progress.$(br2)Splash potions can save several players at once, but do not waste them on stone creatures."
+    }
+  ]
+}

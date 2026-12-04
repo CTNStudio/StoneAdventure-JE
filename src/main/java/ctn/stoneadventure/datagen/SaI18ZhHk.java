@@ -244,6 +244,9 @@ public class SaI18ZhHk extends LanguageProvider {
 		add("item.stoneadventure.totem_of_petrification_ward.activated", "不石護盾已生效");
 		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7右鍵使用：獲得 10 分鐘不石護盾並清除石化§r");
 		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8不石護盾可完全免疫石化，消耗 100 點耐久§r");
+		add("item.stoneadventure.stone_encyclopedia", "磐石大典");
+		add("item.stoneadventure.stone_encyclopedia.missing_patchouli", "需要安裝 Patchouli（帕秋莉手冊）才能閱讀。");
+		add("item.stoneadventure.stone_encyclopedia.received", "已獲得《磐石大典》。");
 		add("item.stoneadventure.trail_compass", "尋跡羅盤");
 		add("itemGroup.stoneadventure.stone_adventure_blocks", "磐石之旅-方塊");
 		add("itemGroup.stoneadventure.stone_adventure_spawn_eggs", "磐石之旅-生怪蛋");

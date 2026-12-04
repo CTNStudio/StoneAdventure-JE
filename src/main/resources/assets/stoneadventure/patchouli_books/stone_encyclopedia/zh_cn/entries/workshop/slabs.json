@@ -1,0 +1,17 @@
+{
+  "name": "石板系列",
+  "icon": "stoneadventure:expansion_slab",
+  "category": "stoneadventure:workshop",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:expansion_slab",
+      "text": "石板系列是石界的功能道具：$(br2)$(li)§b扩容石板§r：扩展某些石界容器的空间；$(br)$(li)§b高级扩容石板§r：更高阶的扩容；$(br)$(li)§b固化石板§r：用于稳定或强化石界结构。$(br2)具体用途以配方书与游戏内提示为准。"
+    },
+    {
+      "type": "text",
+      "text": "石板不是建筑材料，不要拿去铺地。$(br2)它们通常需要石髓、晶石髓、镶髓石珠或压缩石作为材料；前期先攒资源，不要急着合成。$(br2)如果你不确定某块石板的用途，先放在箱子里，等遇到对应容器或结构再取出来。"
+    }
+  ]
+}

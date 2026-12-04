@@ -1,0 +1,16 @@
+{
+  "name": "三位首领",
+  "icon": "stoneadventure:stone_totem_doll",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§l石之图腾§r$(br2)四阶段首领，依次在棘沼、战狂、荒芜、终末四种形态间轮换。$(br2)召唤流程：献祭短刀取血 → 血瓶 → 赝血祭瓶 → 与石之星酿成血祭之瓶 → 右键血祭石柱。$(br2)击败后解锁石潮。"
+    },
+    {
+      "type": "text",
+      "text": "§l白衣的殉道者§r$(br2)由§b石化遗骸§r召唤。达到 §e55 级§r后，再次右键石化遗骸即可召唤。$(br2)二阶段会撕开自己的躯壳，放出殉道者碎片。$(br2)§l高塔余裔§r$(br2)石之战塔的守关者，击败后掉落§b石心§r；二阶段会提速并减伤。"
+    }
+  ]
+}

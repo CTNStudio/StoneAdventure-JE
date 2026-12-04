@@ -1,0 +1,26 @@
+{
+  "name": "Survival Rules",
+  "icon": "minecraft:shield",
+  "category": "stoneadventure:intro",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lRule one: oil is not water.§r$(br)It accelerates petrification; about two minutes of soaking will petrify you completely.$(br2)§lRule two: petrification does not reset by itself.§r$(br)Leaving oil only stops the gain; accumulated progress stays with you.$(br2)§lRule three: full petrification is not instant death.§r$(br)You have 3–7 minutes for rescue, or you can struggle out."
+    },
+    {
+      "type": "text",
+      "text": "When fully petrified:$(br2)$(li)Hold §eR§r for 5 seconds to struggle; taking damage interrupts it.$(br)$(li)Press §eG§r and spend a Stone Heart to trigger Stone Heart Resonance.$(br)$(li)Ask another player to use an §bUnpetrification Potion§r on you.$(br)$(li)Death clears all petrification data.$(br2)The first struggle has a 25% chance to shatter the shell completely; otherwise it drops to 50%, and the second struggle always frees you."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:petrification/struggle",
+        "stoneadventure:petrification/unpetrified",
+        "stoneadventure:power/stone_heart_rescue"
+      ],
+      "title": "Continue Reading",
+      "text": "Full petrification mechanics, potions, and self-rescue are covered in the Petrification and Stone Heart chapters."
+    }
+  ]
+}

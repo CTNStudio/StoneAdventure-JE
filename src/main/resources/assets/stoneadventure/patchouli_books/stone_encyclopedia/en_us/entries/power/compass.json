@@ -1,0 +1,17 @@
+{
+  "name": "Trail Compass",
+  "icon": "stoneadventure:trail_compass",
+  "category": "stoneadventure:power",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:trail_compass",
+      "text": "Right-click the Trail Compass to point toward the nearest of seven target types, with coordinates and distance in chat.$(br2)Targets: Barren Stone Fields, Stone Hoodoo Fields, Ancient Stone Altar, Snatcher Camp, Stone Battle Tower, Stone Sacrifice Land, and Sunken Ancient Altar.$(br2)The compass has a cooldown and cannot be spammed."
+    },
+    {
+      "type": "text",
+      "text": "The compass gives direction and distance, not an exact structure map.$(br2)Use it for travel, finding altars, or checking whether you have drifted off course.$(br2)If it keeps failing, make sure you are in Stonehaven; it does not point to Overworld dungeons."
+    }
+  ]
+}

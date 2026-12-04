@@ -1,0 +1,17 @@
+{
+  "name": "Opening the Gate",
+  "icon": "stonecraft:stone_star",
+  "category": "stoneadventure:intro",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Stonehaven portal is built like a Nether portal: surround an interior of at least §e2×3§r with §btier-3 compressed cobblestone§r, with no gaps.$(br2)Hold a §bStone Star§r and right-click inside the frame. Once ignited, portal blocks appear.$(br2)Travel works both ways; returning from Stonehaven generates a return portal near your landing point."
+    },
+    {
+      "type": "spotlight",
+      "item": "stonecraft:stone_star",
+      "text": "The Stone Star is the key to Stonehaven and an important material in the blood sacrifice chain.$(br2)It is obtained through StoneCraft-JE progression. Bring a spare so you are never stranded."
+    }
+  ]
+}

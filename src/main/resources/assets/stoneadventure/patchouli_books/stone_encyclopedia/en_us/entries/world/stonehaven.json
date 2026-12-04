@@ -1,0 +1,17 @@
+{
+  "name": "The Stonehaven Dimension",
+  "icon": "stonecraft:compressed_cobblestone_lv3",
+  "category": "stoneadventure:world",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Stonehaven is a separate stone dimension. It has a sky and day-night cycle, beds work, respawn anchors do not, and raids never occur.$(br2)Its height matches the Overworld: §emin_y = -64§r, §eheight = 384§r.$(br2)The surface sits around §ey=63§r, with hills, small caves, and stone plains. There are no high mountains, massive caves, or amethyst geodes."
+    },
+    {
+      "type": "text",
+      "text": "Stonehaven is not a resource mirror of the Overworld. Its stone, oil, ruins, and creatures form a separate ecosystem.$(br2)For long expeditions, build an outpost near the gate: bed, chests, crafting table, furnace, and a reliable return portal."
+    }
+  ],
+  "priority": true
+}

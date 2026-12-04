@@ -1,0 +1,17 @@
+{
+  "name": "Abyss Creatures",
+  "icon": "stoneadventure:abyss_eye_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:abyss_eye_spawn_egg",
+      "text": "Abyss creatures spawn deep in Stonehaven and the Deep Dark:$(br2)$(li)§bAbyss Eye§r: a core boss tied to Abyss Erosion;$(br)$(li)§bAbyss Worm§r: a roaming underground threat;$(br)$(li)§bAbyssal Sentinel§r: a heavy guardian of abyss ruins.$(br2)They share a progression line with Abyss Ore and Abyss Stone Stars."
+    },
+    {
+      "type": "text",
+      "text": "The abyss is not early-game content.$(br2)Prepare erosion resistance, Stone Hearts, and a way home before descending; Abyss Erosion accelerates in darkness.$(br2)If you are only passing through, follow lit routes and avoid fights with no retreat."
+    }
+  ]
+}

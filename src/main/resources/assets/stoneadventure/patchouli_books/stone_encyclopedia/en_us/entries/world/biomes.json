@@ -1,0 +1,16 @@
+{
+  "name": "Biomes and Oil Rivers",
+  "icon": "minecraft:grass_block",
+  "category": "stoneadventure:world",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Stonehaven's land is divided by a jittered Voronoi grid; each cell belongs to one land biome, and cell borders become oil rivers.$(br2)$(li)§lStone Plains§r: the most common stone plains.$(br)$(li)§lBarren Stone Fields§r: petrified oaks and sparse vegetation.$(br)$(li)§lStone Hoodoo Fields§r: tall stone pillars and hoodoos.$(br)$(li)§lOil River§r: oil channels separating the land.$(br)$(li)§lSculk Caverns§r: deep cave biome leading to the Deep Dark."
+    },
+    {
+      "type": "text",
+      "text": "Oil rivers are not decoration. They form a natural network without dead ends or grid-like right angles.$(br2)Watch your step along the banks: oil looks like water, but it constantly raises your petrification."
+    }
+  ]
+}

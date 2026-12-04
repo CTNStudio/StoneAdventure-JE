@@ -135,6 +135,9 @@ public class SaI18ZhCn extends LanguageProvider {
 		add(SaItems.BLOOD_BOTTLE.get(), "血瓶");
 		add(SaItems.ERSATZ_BLOOD_VIAL.get(), "赝血祭瓶");
 		add(SaItems.STONE_ESSENCE_CRYSTAL.get(), "晶石髓");
+		add("item.stoneadventure.stone_encyclopedia", "磐石大典");
+		add("item.stoneadventure.stone_encyclopedia.missing_patchouli", "需要安装 Patchouli（帕秋莉手册）才能阅读。");
+		add("item.stoneadventure.stone_encyclopedia.received", "已获得《磐石大典》。");
 		add(SaItems.TRAIL_COMPASS.get(), "寻迹罗盘");
 		add(SaItems.SEPTEM_SEAL_STONE.get(), "七兆印石");
 		add("item.stoneadventure.septem_seal_stone.desc", "七道诅咒与七道祝福被封印在这块石中。");

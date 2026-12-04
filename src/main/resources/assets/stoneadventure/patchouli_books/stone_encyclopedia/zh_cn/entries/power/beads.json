@@ -1,0 +1,17 @@
+{
+  "name": "镶髓石珠",
+  "icon": "stoneadventure:inlaid_essence_bead",
+  "category": "stoneadventure:power",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:inlaid_essence_bead",
+      "text": "镶髓石珠是 StoneCraft-JE 的装备词条系统。把石珠镶入武器或护甲后，会获得对应效果。$(br2)《磐石之旅》新增了两枚与石化相关的石珠：$(br2)$(li)§b不石珠§r：护甲，完全免疫石化，但每 3 秒消耗 1 点耐久；$(br)$(li)§b石化珠§r：剑，命中附加 5 / 20 / 50 点石化。"
+    },
+    {
+      "type": "text",
+      "text": "石珠的效果受装备部位限制。$(br2)不石珠只适用于护甲；石化珠只适用于剑。$(br2)不石珠适合长时间探索石界，但要注意耐久；石化珠适合 PVP 或压制普通生物，对石头生物无效。$(br2)更多石珠词条（生命恢复、失明、凋零、连击等）来自 StoneCraft-JE，可在其手册中查阅。"
+    }
+  ]
+}

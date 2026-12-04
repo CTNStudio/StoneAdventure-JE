@@ -1,0 +1,16 @@
+{
+  "name": "Three Bosses",
+  "icon": "stoneadventure:stone_totem_doll",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lStone Totem§r$(br2)A four-phase boss cycling through Thornmire, Warfury, Barren, and End forms.$(br2)Summon: Sacrificial Blade → Blood Bottle → Ersatz Blood Vial → brew with a Stone Star into a Blood Offering Vial → right-click the Blood Sacrifice Pillar.$(br2)Defeating it unlocks the Stone Tide."
+    },
+    {
+      "type": "text",
+      "text": "§lPale Martyr§r$(br2)Summoned from a §bPetrified Husk§r. Reach §elevel 55§r and right-click the husk again.$(br2)Its second phase tears open its shell and releases Martyr fragments.$(br2)§lSpire Remnant§r$(br2)Guardian of the Stone Battle Tower; drops §bStone Hearts§r and gains speed and damage reduction in phase two."
+    }
+  ]
+}

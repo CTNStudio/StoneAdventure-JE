@@ -8,6 +8,7 @@ import ctn.stoneadventure.common.item.ErsatzBloodVialItem;
 import ctn.stoneadventure.common.item.PotionOfCorruptionItem;
 import ctn.stoneadventure.common.item.SacrificialBladeItem;
 import ctn.stoneadventure.common.item.SeptemSealStoneItem;
+import ctn.stoneadventure.common.item.StoneEncyclopediaItem;
 import ctn.stoneadventure.common.item.SpawnEgg.AbyssEyeSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.AbyssWormSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.AbyssalSentinelSpawnEggItem;
@@ -151,6 +152,9 @@ public class SaItems {
 	public static final DeferredItem<Item> STONE_ESSENCE = registerItem("stone_essence");
 	public static final DeferredItem<Item> STONE_ESSENCE_CRYSTAL = registerItem("stone_essence_crystal");
 	public static final DeferredItem<Item> TRAIL_COMPASS = registerItem("trail_compass", TrailCompassItem::new, new Properties().stacksTo(1).rarity(Rarity.RARE));
+	public static final DeferredItem<Item> STONE_ENCYCLOPEDIA = registerItem(
+		"stone_encyclopedia", StoneEncyclopediaItem::new, new Properties().stacksTo(1).rarity(Rarity.RARE)
+	);
 	public static final DeferredItem<Item> SEPTEM_SEAL_STONE = registerItem(
 		"septem_seal_stone", SeptemSealStoneItem::new, new Properties().stacksTo(1).rarity(Rarity.EPIC)
 	);

@@ -244,6 +244,9 @@ public class SaI18RuRu extends LanguageProvider {
 		add("item.stoneadventure.totem_of_petrification_ward.activated", "Защита от окаменения активирована");
 		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7ПКМ: даёт защиту от окаменения на 10 минут и снимает окаменение§r");
 		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8Защита полностью блокирует окаменение, тратя 100 прочности§r");
+		add("item.stoneadventure.stone_encyclopedia", "Каменный кодекс");
+		add("item.stoneadventure.stone_encyclopedia.missing_patchouli", "Для чтения «Каменного кодекса» требуется Patchouli.");
+		add("item.stoneadventure.stone_encyclopedia.received", "Получен «Каменный кодекс».");
 		add("item.stoneadventure.trail_compass", "Компас-следопыт");
 		add("itemGroup.stoneadventure.stone_adventure_blocks", "Stone Adventure-блоки");
 		add("itemGroup.stoneadventure.stone_adventure_spawn_eggs", "Stone Adventure-яйца призыва");

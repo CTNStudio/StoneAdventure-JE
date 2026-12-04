@@ -277,6 +277,9 @@ public class SaI18EnUs extends LanguageProvider {
 		add("item.stoneadventure.totem_of_petrification_ward.activated", "Petrification Ward activated");
 		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7Right-click: grant a 10-minute Petrification Ward and clear petrification§r");
 		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8The ward fully blocks petrification at the cost of 100 durability§r");
+		add("item.stoneadventure.stone_encyclopedia", "Stone Codex");
+		add("item.stoneadventure.stone_encyclopedia.missing_patchouli", "Patchouli is required to read the Stone Codex.");
+		add("item.stoneadventure.stone_encyclopedia.received", "You received the Stone Codex.");
 		add("item.stoneadventure.trail_compass", "Trail Compass");
 		add("stoneadventure.dash.not_ready", "Not enough charge to dash");
 		add("stoneadventure.pale_martyr.seal_claimed", "The Septem Seal Stone has acknowledged you");

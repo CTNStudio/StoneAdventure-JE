@@ -1,0 +1,23 @@
+{
+  "name": "欢迎来到磐石之旅",
+  "icon": "minecraft:book",
+  "category": "stoneadventure:intro",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§6《磐石之旅》§r是星屹工作室基于基岩版开发的 Java 版移植作品，也是 §bStoneCraft-JE（石头工艺 Java 版）§r的附属模组。$(br2)在这里，石头不只是建筑材料：它是一种资源、一种生态，也是一种会慢慢爬上你身体的诅咒。$(br2)这本《磐石大典》会陪你把第一块圆石变成第一道石门，再走进石界深处。"
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:intro/start",
+        "stoneadventure:world/stonehaven",
+        "stoneadventure:petrification/overview"
+      ],
+      "title": "推荐阅读顺序",
+      "text": "第一次游玩，建议按「开局 → 石界 → 石化」的顺序阅读。遇到卡关时，再回到对应章节查配方与机制。"
+    }
+  ],
+  "priority": true
+}

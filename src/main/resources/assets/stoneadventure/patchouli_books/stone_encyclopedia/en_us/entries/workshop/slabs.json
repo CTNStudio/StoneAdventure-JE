@@ -1,0 +1,17 @@
+{
+  "name": "Slabs",
+  "icon": "stoneadventure:expansion_slab",
+  "category": "stoneadventure:workshop",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:expansion_slab",
+      "text": "The slab series provides Stonehaven utilities:$(br2)$(li)§bExpansion Slab§r: expands certain Stonehaven containers;$(br)$(li)§bAdvanced Expansion Slab§r: a higher-tier expansion;$(br)$(li)§bSolidified Slab§r: stabilizes or reinforces Stonehaven structures.$(br2)Check the recipe book and in-game tooltips for exact uses."
+    },
+    {
+      "type": "text",
+      "text": "These slabs are not building blocks; do not pave roads with them.$(br2)They usually require Stone Essence, crystals, Inlaid Beads, or compressed stone. Save resources early.$(br2)If you are unsure what a slab does, store it until you find the matching container or structure."
+    }
+  ]
+}

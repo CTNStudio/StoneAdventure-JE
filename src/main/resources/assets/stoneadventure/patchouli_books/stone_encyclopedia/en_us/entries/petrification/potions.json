@@ -1,0 +1,16 @@
+{
+  "name": "Petrification Brewing",
+  "icon": "minecraft:brewing_stand",
+  "category": "stoneadventure:petrification",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "text",
+      "text": "All three petrification potions are brewed at a brewing stand:$(br2)$(li)§bPetrifying Potion§r: water bottle + Stone Essence;$(br)$(li)§bUnpetrified Potion§r: water bottle + Unpetrified Bead;$(br)$(li)§bUnpetrification Potion§r: water bottle + Calcite.$(br2)Add gunpowder for splash, dragon's breath for lingering, and arrows for tipped arrows."
+    },
+    {
+      "type": "text",
+      "text": "Related potions:$(br2)$(li)§bBlindness§r: thick potion + echo shard; redstone extends it.$(br)$(li)§bGrowth§r: water bottle + Budding Stone.$(br)$(li)§bCorruption§r: water bottle + Withered Stone.$(br2)Not every potion is splash-friendly: Unpetrification can save allies, while Petrifying can hit them by mistake."
+    }
+  ]
+}

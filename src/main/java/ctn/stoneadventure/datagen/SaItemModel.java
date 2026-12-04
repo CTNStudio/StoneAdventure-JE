@@ -61,6 +61,7 @@ public class SaItemModel extends ItemModelProvider {
 		basicItem(SaItems.STONE_ESSENCE.get());
 		basicItem(SaItems.STONE_ESSENCE_CRYSTAL.get());
 		basicItem(SaItems.TRAIL_COMPASS.get());
+		basicItem(SaItems.STONE_ENCYCLOPEDIA.get());
 		basicItem(SaItems.SEPTEM_SEAL_STONE.get());
 
 		basicItem(SaItems.BLOOD_BOTTLE.get());

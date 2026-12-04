@@ -16,6 +16,7 @@ Java 版移植自基岩版《磐石之旅》，是 **StoneCraft-JE（石头工�
 | 最新版本 | **0.7.1**（开发中） |
 | 适配版本 | **Minecraft Java 版 1.21.1 + NeoForge 21.1.186 及以上** |
 | 前置模组 | **StoneCraft-JE**（必需，缺失时无法启动） |
+| 可选联动 | **Patchouli（帕秋莉手册）**：安装后可阅读《磐石大典》；未安装时模组正常运行，手册配方不出现 |
 | 类型 | NeoForge 模组（`.jar`） |
 | 游戏内语言 | 简体中文 / 繁體中文（香港·台灣）/ 文言 / English / 日本語 / Русский |
 
@@ -273,8 +274,9 @@ Java 版移植自基岩版《磐石之旅》，是 **StoneCraft-JE（石头工�
 
 1. 安装 **Minecraft Java 版 1.21.1** 与 **NeoForge 21.1.186** 及以上。
 2. 下载并安装前置模组 **StoneCraft-JE**（石头工艺 Java 版）。
-3. 把 `stoneadventure-<版本>.jar` 放进 `.minecraft/mods`。
-4. 启动游戏。缺失前置时模组会直接拒绝加载。
+3. 可选：安装 **Patchouli（帕秋莉手册）**。只有 **StoneCraft 与 Patchouli 都加载**时，玩家首次进入世界才会获得一本《磐石大典》；未安装 Patchouli 时不会发放，也不会出现在创造模式物品栏。已安装时也可用 `/give @s stoneadventure:stone_encyclopedia` 获取；不安装不影响模组其他内容。
+4. 把 `stoneadventure-<版本>.jar` 放进 `.minecraft/mods`。
+5. 启动游戏。缺失前置时模组会直接拒绝加载。
 
 ---
 

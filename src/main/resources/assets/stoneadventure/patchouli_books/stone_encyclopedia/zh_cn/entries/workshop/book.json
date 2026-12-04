@@ -1,0 +1,17 @@
+{
+  "name": "磐石大典的来历",
+  "icon": "minecraft:book",
+  "category": "stoneadventure:workshop",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:stone_encyclopedia",
+      "text": "《磐石大典》由一本普通书与一份§b石髓§r合成。$(br2)它不会被消耗，可以反复翻阅；右键打开，按分类查找内容。$(br2)如果配方没有出现，确认 Patchouli（帕秋莉手册）已安装。"
+    },
+    {
+      "type": "text",
+      "text": "这本书是 0.7.1 版本的第一版《磐石大典》。$(br2)它会随着模组更新继续扩充：新的方块、生物、结构、药水与首领都会写进来。$(br2)如果你发现内容与游戏内不一致，以游戏内实际机制为准，并把问题反馈给星屹工作室。"
+    }
+  ]
+}

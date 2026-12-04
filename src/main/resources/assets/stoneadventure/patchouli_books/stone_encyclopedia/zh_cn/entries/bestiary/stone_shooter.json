@@ -1,0 +1,17 @@
+{
+  "name": "石头射手",
+  "icon": "stoneadventure:stone_shooter_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_shooter_spawn_egg",
+      "text": "石头射手是远程石造生物，会保持距离并发射石弹。$(br2)变种包括苔石、砂岩、深板岩与熔铸射手。$(br2)它们近战较弱，但会把玩家逼进石油河或守卫的包围圈。"
+    },
+    {
+      "type": "text",
+      "text": "优先处理射手，否则你会在与守卫近战时持续挨打。$(br2)盾牌可以挡下石弹；如果你没有盾，利用石柱与地形卡视线。$(br2)它们同样免疫石化。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "七兆印石",
+  "icon": "stoneadventure:septem_seal_stone",
+  "category": "stoneadventure:power",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:septem_seal_stone",
+      "text": "七兆印石是一件高风险道具。使用后，七道诅咒与七道祝福同时加身，且不可撤销。$(br2)诅咒包括失眠、无法交易、装备损耗、易碎、低光失明、敌对与石化；祝福包括石源、额外经验、周常、保留经验、BOSS 战利品、尖啸与真·力量。$(br2)每条诅咒与祝福都可以单独解除：§e/sa curse <1-7>§r、§e/sa bless <1-7>§r。"
+    },
+    {
+      "type": "text",
+      "text": "不要在没有准备的情况下使用它。$(br2)七兆印石会同时改变生存、战斗、交易与石化规则；它适合已经熟悉石界、想要一场长期豪赌的玩家。$(br2)如果你只是想做一本手册的成就，先把它放进箱子，等你有能力承担七道诅咒再说。"
+    }
+  ]
+}

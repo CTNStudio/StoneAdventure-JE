@@ -1,0 +1,17 @@
+{
+  "name": "石油",
+  "icon": "stoneadventure:oil_bucket",
+  "category": "stoneadventure:world",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:oil_bucket",
+      "text": "石油是石界的「水」：它可以被桶收集、被放置，也会像液体一样流动。$(br2)浸在石油中会快速累积石化：约每 8 tick +1，两分钟左右即可让玩家全身石化。$(br2)石油也是石化药水与石化石珠的原料。"
+    },
+    {
+      "type": "text",
+      "text": "石油不是安全的装饰液体。$(br2)$(li)不要在石油河边挂机；$(br)$(li)不要用石油做跑酷落点；$(br)$(li)带一桶石油回家，可以制作石化药水与石化石珠。$(br2)如果你已经积累了大量石化值，先用§b去石药水§r清空，再继续探索。"
+    }
+  ]
+}

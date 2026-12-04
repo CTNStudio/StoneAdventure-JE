@@ -1,0 +1,16 @@
+{
+  "name": "石心共鸣",
+  "icon": "minecraft:heart_of_the_sea",
+  "category": "stoneadventure:power",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "石心共鸣是玩家自救手段之一。$(br2)条件：处于§c完全石化§r状态，并且背包里至少有一颗§b石心§r。$(br2)操作：按 §e$(k:stoneadventure.stone_heart_rescue)§r。$(br2)效果：消耗一颗石心，立刻清空石化值，并在附近播放石心破碎音效。$(br2)它不需要冷却，但每次都要付出一颗石心。"
+    },
+    {
+      "type": "text",
+      "text": "什么时候用：$(br2)$(li)你被完全石化，但身边没有队友；$(br)$(li)挣扎还在冷却，或者你不想赌 25%；$(br)$(li)你带着石心，且确定之后不会再需要它。$(br2)什么时候别用：$(br2)$(li)你只是 50% 腿部石化，先喝去石药水更划算；$(br)$(li)你正在被围攻，挣脱后仍然可能立刻死亡。"
+    }
+  ]
+}

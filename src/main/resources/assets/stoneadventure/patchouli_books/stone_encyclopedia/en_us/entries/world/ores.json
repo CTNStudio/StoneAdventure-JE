@@ -1,0 +1,18 @@
+{
+  "name": "Stone Essence and Abyss Ore",
+  "icon": "stoneadventure:stone_essence_ore",
+  "category": "stoneadventure:world",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_essence_ore",
+      "text": "§bStone Essence Ore§r and §bDeepslate Stone Essence Ore§r are Stonehaven's basic ores.$(br2)They drop §bRaw Stone Essence§r; smelt or blast it into §bStone Essence§r, and nine essences craft one §bStone Essence Crystal§r.$(br2)Fortune applies; Silk Touch drops the ore block itself."
+    },
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:abyss_ore",
+      "text": "§bAbyss Ore§r and §bDeepslate Abyss Ore§r generate deeper underground.$(br2)They drop §bAbyss Stone Stars§r, an important material for abyss equipment.$(br2)A diamond pickaxe or better is required."
+    }
+  ]
+}

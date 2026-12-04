@@ -1,0 +1,17 @@
+{
+  "name": "Stone Smithing Table",
+  "icon": "stoneadventure:stone_smithing_table",
+  "category": "stoneadventure:workshop",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:stone_smithing_table",
+      "text": "The Stone Smithing Table is used for Stonehaven equipment forging and upgrades.$(br2)It is crafted from stone materials, a vanilla smithing table, and a Stone Star; see the recipe.$(br2)Place the equipment in the input slot, add the required material, and take the result from the output slot."
+    },
+    {
+      "type": "text",
+      "text": "The output slot is on the right side of the interface.$(br2)If it looks empty, check both the input and material slots; not every item shares the same upgrade recipe.$(br2)Place it at your outpost alongside the Stone Crafting Table for a complete Stonehaven workshop."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "开启石界之门",
+  "icon": "stonecraft:stone_star",
+  "category": "stoneadventure:intro",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "石界传送门的结构与下界传送门相似：用§b三级压缩圆石§r围出一个至少 §e2×3§r 的内部空间，四边不能漏。$(br2)手持§b石之星§r，对门框内部右键。点燃成功后，门内会出现石界传送门方块。$(br2)主世界与石界可以双向传送；从石界返回时，落点附近会自动生成返回门。"
+    },
+    {
+      "type": "spotlight",
+      "item": "stonecraft:stone_star",
+      "text": "石之星是开启石界的钥匙，也是后续血祭流程的重要材料。$(br2)它可以通过 StoneCraft-JE 的进度获得。出发前多备一颗，以免在石界迷路后无法回家。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "石头工作台",
+  "icon": "stoneadventure:stone_crafting_table",
+  "category": "stoneadventure:workshop",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:stone_crafting_table",
+      "text": "石头工作台是石界前期的工作站。$(br2)它使用压缩圆石、原版工作台与石之星合成；具体配方见左侧。$(br2)把它放在传送门附近，可以少跑很多次主世界。"
+    },
+    {
+      "type": "text",
+      "text": "石头工作台可以处理部分石界专属配方。$(br2)如果你发现原版工作台做不了某个石界物品，先检查是否需要石头工作台或石头锻造台。$(br2)它不会被石化影响，可以安全地放在石油河边。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Stone Puppet",
+  "icon": "stoneadventure:stone_puppet_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_puppet_spawn_egg",
+      "text": "Stone Puppets are heavy but dangerous stone creatures.$(br2)They split into Stone Guards during combat, forcing you to handle multiple targets.$(br2)The Molten Stone Puppet is a hotter variant with stronger attacks."
+    },
+    {
+      "type": "text",
+      "text": "Do not grind the puppet in place.$(br2)Clear the guards it splits into, then focus the main body; otherwise you will be overwhelmed.$(br2)Area weapons or potions can clear the split moment at once."
+    }
+  ]
+}

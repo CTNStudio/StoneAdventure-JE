@@ -1,0 +1,17 @@
+{
+  "name": "Petrification Bead",
+  "icon": "stoneadventure:inlaid_essence_bead_petrification",
+  "category": "stoneadventure:petrification",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:inlaid_essence_bead_petrification",
+      "text": "The §bPetrification Bead§r is a sword-only Inlaid Essence Bead affix: hits apply petrification.$(br2)Levels 1 / 2 / 3 apply §e5 / 20 / 50§r points.$(br2)It does not affect stone creatures, but is dangerous against players and normal mobs."
+    },
+    {
+      "type": "text",
+      "text": "Craft it from a §bOil Bucket + a normal Inlaid Essence Bead§r.$(br2)It works well on fast weapons to push targets past the 20% and 50% thresholds, but does nothing to stone creatures.$(br2)Use carefully in PVP: a petrified player can still struggle, use Stone Heart Resonance, or drink an Unpetrification Potion."
+    }
+  ]
+}

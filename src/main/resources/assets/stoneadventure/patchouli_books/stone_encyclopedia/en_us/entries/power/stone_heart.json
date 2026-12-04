@@ -1,0 +1,18 @@
+{
+  "name": "Stone Heart",
+  "icon": "stoneadventure:stone_heart",
+  "category": "stoneadventure:power",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_heart",
+      "text": "A Stone Heart is a second health bar outside your normal health.$(br2)Eating one adds §e4 Stone Hearts (8 points)§r, and they stack. Damage drains Stone Hearts before your health.$(br2)They do not regenerate; eat another when depleted. A dedicated HUD shows your Stone Hearts."
+    },
+    {
+      "type": "text",
+      "text": "The main source is the §bSpire Remnant§r, guardian of the Stone Battle Tower.$(br2)It is also the fuel for §bStone Heart Resonance§r: while fully petrified, press §e$(k:stoneadventure.stone_heart_rescue)§r to spend one heart and break free.$(br2)In creative mode, resonance does not consume a heart."
+    }
+  ],
+  "priority": true
+}

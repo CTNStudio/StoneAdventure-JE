@@ -1,0 +1,17 @@
+{
+  "name": "Petrification",
+  "icon": "stoneadventure:totem_of_petrification_ward",
+  "category": "stoneadventure:petrification",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Petrification is a §e0–100§r value stored in persistent entity data.$(br2)It does not reset when you leave oil; while progress remains, its penalties remain.$(br2)In normal environments it gains about +1 every 20 ticks, roughly five minutes to full. In oil it gains about +1 every 8 ticks, roughly two minutes.$(br2)Higher-max-health creatures take longer; the cap scales with max health × 15, clamped between 300 and 3000."
+    },
+    {
+      "type": "text",
+      "text": "Petrification is not a single buff; it applies in stages:$(br2)$(li)§e20%§r: hands;$(br)$(li)§e50%§r: legs;$(br)$(li)§e100%§r: full body.$(br2)The next page explains each stage."
+    }
+  ],
+  "priority": true
+}

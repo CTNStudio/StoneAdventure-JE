@@ -1,0 +1,17 @@
+{
+  "name": "石化石珠",
+  "icon": "stoneadventure:inlaid_essence_bead_petrification",
+  "category": "stoneadventure:petrification",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:inlaid_essence_bead_petrification",
+      "text": "§b石化石珠§r是镶髓石珠的剑类词条：命中时附加石化值。$(br2)等级 1 / 2 / 3 分别附加 §e5 / 20 / 50§r 点石化。$(br2)它不会对石头生物生效；对玩家和普通生物则非常危险。"
+    },
+    {
+      "type": "text",
+      "text": "石化石珠的配方是§b石油桶 + 普通镶髓石珠§r。$(br2)它适合配合高攻速武器，快速把目标推过 20% 与 50% 的阈值；但面对石头生物时，这个词条完全无效。$(br2)PVP 中请谨慎使用：被石化的人仍然可以挣扎、使用石心共鸣或喝去石药水。"
+    }
+  ]
+}

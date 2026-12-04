@@ -1,0 +1,17 @@
+{
+  "name": "Totem of Unpetrification",
+  "icon": "stoneadventure:totem_of_petrification_ward",
+  "category": "stoneadventure:petrification",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:totem_of_petrification_ward",
+      "text": "The Totem of Unpetrification is a lifesaver: right-click to spend 100 durability and gain 10 minutes of Unpetrified Ward.$(br2)The ward grants full petrification immunity and continuously clears progress; it can stack.$(br2)It has no expiry backlash and no shatter penalty."
+    },
+    {
+      "type": "text",
+      "text": "Use it for:$(br2)$(li)long expeditions near oil rivers;$(br)$(li)bosses that apply petrification;$(br)$(li)escorting new players into Stonehaven.$(br2)It spends durability, not cooldown. Bring spares; it is cheaper than regret."
+    }
+  ]
+}

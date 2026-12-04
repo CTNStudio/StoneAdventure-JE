@@ -1,0 +1,16 @@
+{
+  "name": "Stone Heart Resonance",
+  "icon": "minecraft:heart_of_the_sea",
+  "category": "stoneadventure:power",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Stone Heart Resonance is one of your self-rescue options.$(br2)Requirement: be §cfully petrified§r and carry at least one §bStone Heart§r.$(br2)Action: press §e$(k:stoneadventure.stone_heart_rescue)§r.$(br2)Effect: consume one heart, instantly clear petrification, and play a heart-breaking sound.$(br2)It has no cooldown, but every use costs a heart."
+    },
+    {
+      "type": "text",
+      "text": "When to use it:$(br2)$(li)You are fully petrified with no teammate nearby.$(br)$(li)Struggle is on cooldown, or you do not want to gamble on 25%.$(br)$(li)You have a heart and will not need it soon.$(br2)When not to:$(br2)$(li)You are only at 50% leg petrification; a potion is cheaper.$(br)$(li)You are surrounded and will die immediately after breaking free."
+    }
+  ]
+}

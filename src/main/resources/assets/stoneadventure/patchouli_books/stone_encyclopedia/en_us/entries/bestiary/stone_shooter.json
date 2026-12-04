@@ -1,0 +1,17 @@
+{
+  "name": "Stone Shooter",
+  "icon": "stoneadventure:stone_shooter_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_shooter_spawn_egg",
+      "text": "Stone Shooters are ranged stone creatures that keep their distance and fire stone projectiles.$(br2)Variants include mossy, sandstone, deepslate, and molten shooters.$(br2)They are weak in melee but can push you into oil rivers or guard ambushes."
+    },
+    {
+      "type": "text",
+      "text": "Deal with shooters first, or they will chip you down while you fight guards.$(br2)A shield blocks their projectiles; without one, use pillars and terrain to break line of sight.$(br2)They are also immune to petrification."
+    }
+  ]
+}

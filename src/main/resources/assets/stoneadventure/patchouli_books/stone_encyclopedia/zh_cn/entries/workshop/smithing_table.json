@@ -1,0 +1,17 @@
+{
+  "name": "石头锻造台",
+  "icon": "stoneadventure:stone_smithing_table",
+  "category": "stoneadventure:workshop",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:stone_smithing_table",
+      "text": "石头锻造台用于石界装备的锻造与升级。$(br2)它由石质材料、原版锻造台与石之星合成；具体配方见左侧。$(br2)把需要强化的装备放在输入槽，按配方放入材料，再从输出槽取回。"
+    },
+    {
+      "type": "text",
+      "text": "锻造台的输出槽在界面右侧。$(br2)如果输出槽看起来是空的，先确认输入槽与材料槽都放对了；不是所有装备都能在同一个配方里升级。$(br2)石头锻造台也适合放在前哨站，和石头工作台组成一套完整的石界工坊。"
+    }
+  ]
+}

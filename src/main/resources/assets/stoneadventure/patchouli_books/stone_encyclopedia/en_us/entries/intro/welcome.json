@@ -1,0 +1,23 @@
+{
+  "name": "Welcome to Stone Adventure",
+  "icon": "minecraft:book",
+  "category": "stoneadventure:intro",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Stone Adventure is the Java port of the Bedrock edition by CTN Studio, and an add-on for StoneCraft-JE.$(br2)Here stone is not just a building material: it is a resource, an ecosystem, and a curse that slowly creeps over your body.$(br2)This Stone Codex will guide you from your first cobblestone to your first gate, and then into the depths."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:intro/start",
+        "stoneadventure:world/stonehaven",
+        "stoneadventure:petrification/overview"
+      ],
+      "title": "Recommended Reading Order",
+      "text": "For a first playthrough, read in the order Start, Stonehaven, Petrification. Come back for recipes and mechanics when you get stuck."
+    }
+  ],
+  "priority": true
+}

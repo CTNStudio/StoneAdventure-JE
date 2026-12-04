@@ -1,0 +1,17 @@
+{
+  "name": "Septem Seal Stone",
+  "icon": "stoneadventure:septem_seal_stone",
+  "category": "stoneadventure:power",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:septem_seal_stone",
+      "text": "The Septem Seal Stone is a high-risk item. Using it applies seven curses and seven blessings at once, irrevocably.$(br2)Curses include insomnia, no trading, equipment wear, fragility, low-light blindness, hostility, and petrification. Blessings include stone source, extra experience, weekly gifts, experience retention, boss loot, shriek, and true strength.$(br2)Each can be removed separately: §e/sa curse <1-7>§r and §e/sa bless <1-7>§r."
+    },
+    {
+      "type": "text",
+      "text": "Do not use it unprepared.$(br2)The Septem Seal changes survival, combat, trading, and petrification rules at once. It is for players who know Stonehaven and want a long gamble.$(br2)If you only want the codex entry, leave it in a chest until you can afford seven curses."
+    }
+  ]
+}

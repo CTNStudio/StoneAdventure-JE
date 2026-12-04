@@ -1,0 +1,17 @@
+{
+  "name": "寻迹罗盘",
+  "icon": "stoneadventure:trail_compass",
+  "category": "stoneadventure:power",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "crafting",
+      "recipe": "stoneadventure:trail_compass",
+      "text": "右键使用寻迹罗盘，它会指向最近的七类目标之一，并在聊天栏给出坐标与距离。$(br2)目标包括：磐石荒地、石柱荒原、古石祭坛、掠宝者营地、石之战塔、石祭之地、沉没古石祭坛。$(br2)罗盘有冷却时间，不能在短时间内连续使用。"
+    },
+    {
+      "type": "text",
+      "text": "寻迹罗盘不会告诉你目标的确切结构，只给方向与距离。$(br2)适合在石界赶路、寻找祭坛或确认自己是否偏离路线。$(br2)如果你连续使用却一直找不到目标，先确认自己是否在正确的维度——它不会指向主世界的地牢。"
+    }
+  ]
+}

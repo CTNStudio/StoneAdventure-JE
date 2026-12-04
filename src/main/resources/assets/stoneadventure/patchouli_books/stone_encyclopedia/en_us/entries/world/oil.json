@@ -1,0 +1,17 @@
+{
+  "name": "Oil",
+  "icon": "stoneadventure:oil_bucket",
+  "category": "stoneadventure:world",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:oil_bucket",
+      "text": "Oil is Stonehaven's water: it can be bucketed, placed, and flows like a liquid.$(br2)Soaking in oil builds petrification quickly, about +1 every 8 ticks, or roughly two minutes to full petrification.$(br2)Oil is also an ingredient for Petrifying Potions and the Petrification Bead."
+    },
+    {
+      "type": "text",
+      "text": "Oil is not a safe decorative fluid.$(br2)$(li)Do not AFK beside an oil river.$(br)$(li)Do not use oil as a parkour landing.$(br)$(li)Bring one bucket home for Petrifying Potions and the Petrification Bead.$(br2)If your petrification is already high, clear it with an §bUnpetrification Potion§r before continuing."
+    }
+  ]
+}

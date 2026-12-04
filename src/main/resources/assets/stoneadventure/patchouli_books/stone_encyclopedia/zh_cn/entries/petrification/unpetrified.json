@@ -1,0 +1,17 @@
+{
+  "name": "不石：免疫与暂停",
+  "icon": "stoneadventure:inlaid_essence_bead_unpetrified",
+  "category": "stoneadventure:petrification",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:inlaid_essence_bead_unpetrified",
+      "text": "§b不石药水§r与护甲上的§b不石珠§r提供不石保护，但效果取决于当前石化值：$(br2)$(li)石化值 §e≤ 50%§r：完全免疫，并持续清空石化；$(br)$(li)石化值 §e> 50%§r：只能暂停增长，不能清空。$(br2)不石珠在装备期间每 3 秒消耗 1 点耐久。"
+    },
+    {
+      "type": "text",
+      "text": "§b不石图腾§r是另一条路线：右键消耗 100 点耐久，获得 10 分钟不石护盾。$(br2)图腾护盾是§e完全免疫§r，不受 50% 限制，并持续清空石化；护盾可以叠加。$(br2)它适合在明知要长时间浸油、或挑战石化系首领前使用。"
+    }
+  ]
+}

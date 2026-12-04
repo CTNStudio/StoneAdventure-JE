@@ -1,0 +1,18 @@
+{
+  "name": "石心",
+  "icon": "stoneadventure:stone_heart",
+  "category": "stoneadventure:power",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_heart",
+      "text": "石心是独立于血条之外的第二条命。$(br2)食用后增加 §e4 颗石心（8 点）§r，可以叠加；受到伤害时石心先行抵挡，扣完才轮到血条。$(br2)石心不会自己长回来；打空了要再吃一颗。屏幕上有独立的石心 HUD。"
+    },
+    {
+      "type": "text",
+      "text": "石心的主要来源是石之战塔的守关者§b高塔余裔§r。$(br2)它也可以作为§b石心共鸣§r的消耗品：完全石化时按 §e$(k:stoneadventure.stone_heart_rescue)§r，消耗一颗石心，立刻挣脱石化。$(br2)在创造模式下，石心共鸣不会消耗石心。"
+    }
+  ],
+  "priority": true
+}
