@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:oil_bucket",
-      "text": "Oil is Stonehaven's water: it can be bucketed, placed, and flows like a liquid.$(br2)Soaking in oil builds petrification quickly, about +1 every 8 ticks, or roughly two minutes to full petrification.$(br2)Oil is also an ingredient for Petrifying Potions and the Petrification Bead."
+      "text": "Oil is the Stone World's water, and the catalyst of its curse.$(br2)While standing in oil, petrification rises once every §b8 ticks§r, about 2.5 times faster than normal. A traveler with twenty health can go from zero to full in roughly two minutes.$(br2)An Oil Bucket can scoop it up, and the oil is also a crafting material."
     },
     {
       "type": "text",
-      "text": "Oil is not a safe decorative fluid.$(br2)$(li)Do not AFK beside an oil river.$(br)$(li)Do not use oil as a parkour landing.$(br)$(li)Bring one bucket home for Petrifying Potions and the Petrification Bead.$(br2)If your petrification is already high, clear it with an §bUnpetrification Potion§r before continuing."
+      "text": "Oil is not drinking water, and it is not fuel.$(br2)It can be collected in a bucket and used to craft a §bPetrification Bead§r. The bead's recipe uses the Oil Bucket directly.$(br2)When you build a workshop beside an oil river, keep the furnace, the chests, and your way out above the oil line. One slip can cost you a Totem of the Unpetrified."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "sortnum": 6,
-  "name": "Credits",
-  "description": "Authors, version, and thanks.",
+  "name": "Scribe's Notes",
+  "description": "Handwritten notes and old stories of the Stone World.",
   "icon": "minecraft:writable_book"
 }

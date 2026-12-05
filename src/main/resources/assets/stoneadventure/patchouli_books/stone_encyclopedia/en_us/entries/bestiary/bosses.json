@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "§lStone Totem§r$(br2)A four-phase boss cycling through Thornmire, Warfury, Barren, and End forms.$(br2)Summon: Sacrificial Blade → Blood Bottle → Ersatz Blood Vial → brew with a Stone Star into a Blood Offering Vial → right-click the Blood Sacrifice Pillar.$(br2)Defeating it unlocks the Stone Tide."
+      "text": "§lThe Stone Totem§r$(br2)The first boss of the Stone World. It begins in a shell form, then cycles through the Thorn Marsh, War Frenzy, Barren, and End forms. Each change raises its health and attack.$(br2)The summoning rite: draw blood with the Sacrificial Blade → Blood Bottle → Ersatz Blood Vial → brew with a Stone Star into a Blood Rite Vial → right-click the Blood Rite Pillar.$(br2)Defeating it unlocks the Stone Tide."
     },
     {
       "type": "text",
-      "text": "§lPale Martyr§r$(br2)Summoned from a §bPetrified Husk§r. Reach §elevel 55§r and right-click the husk again.$(br2)Its second phase tears open its shell and releases Martyr fragments.$(br2)§lSpire Remnant§r$(br2)Guardian of the Stone Battle Tower; drops §bStone Hearts§r and gains speed and damage reduction in phase two."
+      "text": "§lThe Pale Martyr§r$(br2)Summoned from the §bPetrified Husk§r. At §blevel 55§r, right-click the husk again to wake it.$(br2)In its second phase it tears open its own shell and releases Martyr Shards. It drops the §bSeptem Seal Stone§r.$(br2)§lThe Spire Remnant§r$(br2)The guardian at the top of the Stone Battle Tower. It drops a §bStone Heart§r, and its second phase moves faster and takes less damage."
     }
   ]
 }

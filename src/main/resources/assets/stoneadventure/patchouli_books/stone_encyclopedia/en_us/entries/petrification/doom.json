@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "Full petrification is not instant death, but it starts a countdown.$(br2)After §e3–7 minutes§r at full petrification, you take 1 magic damage every 3 seconds until:$(br2)$(li)an §bUnpetrification Potion§r or §bStone Heart Resonance§r frees you;$(br)$(li)you §bstruggle§r out;$(br)$(li)another player kills you;$(br)$(li)the damage kills you.$(br2)Death clears petrification data; you will not respawn with the shell."
+      "text": "Only after full petrification does the real countdown begin.$(br2)After §b3–7 minutes§r, a “final moment” is set. When it arrives, you take §b1 magic damage every 3 seconds§r.$(br2)This is not suffocation and not poison. Armor and resistance cannot stop it."
     },
     {
       "type": "text",
-      "text": "If a teammate turns to stone, first check whether they can still struggle.$(br2)If they can communicate, tell them to hold §eR§r. If not, throw a §bSplash Unpetrification Potion§r or finish them with a pickaxe; pickaxes deal 3× damage to fully petrified non-stone targets.$(br2)Do not use explosions; explosion skills are disabled while fully petrified."
+      "text": "The doom does not kill a full-health traveler immediately, but it continues until you die, are cured, or are pulled out of the stone.$(br2)If a companion is coming with a §bPotion of Unpetrification§r, there is still time. If you are alone, count your Stone Hearts and your struggle cooldown first.$(br2)Full petrification is not an execution. It is a door closing slowly."
     }
   ]
 }

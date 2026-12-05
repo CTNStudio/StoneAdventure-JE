@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "Petrification is a §e0–100§r value stored in persistent entity data.$(br2)It does not reset when you leave oil; while progress remains, its penalties remain.$(br2)In normal environments it gains about +1 every 20 ticks, roughly five minutes to full. In oil it gains about +1 every 8 ticks, roughly two minutes.$(br2)Higher-max-health creatures take longer; the cap scales with max health × 15, clamped between 300 and 3000."
+      "text": "Petrification is a hidden §b0–100§r scale.$(br2)Once it begins, it rises by 1 every §b20 ticks§r under normal conditions. The cap is maximum health ×15, with a minimum of 300 and a maximum of 3000.$(br2)For a traveler with twenty health, going from zero to full takes about §b5 minutes§r."
     },
     {
       "type": "text",
-      "text": "Petrification is not a single buff; it applies in stages:$(br2)$(li)§e20%§r: hands;$(br)$(li)§e50%§r: legs;$(br)$(li)§e100%§r: full body.$(br2)The next page explains each stage."
+      "text": "Three things change the speed:$(br2)$(li)§bOil§r: 1 point every 8 ticks, about two minutes to full;$(br)$(li)§bPetrifying Potion§r: shortens the interval to 4 ticks, about one minute;$(br)$(li)§bPetrification Bead§r: applies progress or an acceleration effect on hit.$(br2)Leaving the hazard, entering protection, or breaking free pauses the growth. The progress you already have does not disappear."
     }
   ],
   "priority": true

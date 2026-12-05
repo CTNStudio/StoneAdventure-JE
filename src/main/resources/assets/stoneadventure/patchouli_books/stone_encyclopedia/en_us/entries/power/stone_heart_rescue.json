@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "Stone Heart Resonance is one of your self-rescue options.$(br2)Requirement: be §cfully petrified§r and carry at least one §bStone Heart§r.$(br2)Action: press §e$(k:stoneadventure.stone_heart_rescue)§r.$(br2)Effect: consume one heart, instantly clear petrification, and play a heart-breaking sound.$(br2)It has no cooldown, but every use costs a heart."
+      "text": "When you are fully petrified and have at least one §bStone Heart§r in your inventory, press §bG§r to trigger Stone Heart Resonance.$(br2)It consumes one heart, instantly clears your petrification, and pulls you out of the shell.$(br2)Resonance has no cooldown, and in creative mode it does not consume a heart."
     },
     {
       "type": "text",
-      "text": "When to use it:$(br2)$(li)You are fully petrified with no teammate nearby.$(br)$(li)Struggle is on cooldown, or you do not want to gamble on 25%.$(br)$(li)You have a heart and will not need it soon.$(br2)When not to:$(br2)$(li)You are only at 50% leg petrification; a potion is cheaper.$(br)$(li)You are surrounded and will die immediately after breaking free."
+      "text": "Stone Heart Resonance works only on full petrification.$(br2)Between 50% and 99%, pressing G does nothing. Struggle with R, or ask a companion for a Potion of Unpetrification.$(br2)If you have no heart, G only leaves you waiting. Before you go deep, keep your hearts somewhere you can reach, not at the bottom of a chest."
     }
   ]
 }

@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:stone_block_spawn_egg",
-      "text": "The Stone Tide is a night event unlocked after defeating the Stone Totem.$(br2)Each night has a §e30%§r chance to trigger. During the tide, stone creatures spawn every 5 seconds within §e16–32 blocks§r, three per player.$(br2)You cannot sleep during the tide."
+      "text": "The Stone Tide is a night event unlocked by defeating the §bStone Totem§r.$(br2)It can only break out on the last two nights of each seven-day cycle, with a §b30%§r chance. While active, it spawns stone-born creatures every §b5 seconds§r within §b16–32 blocks§r of each traveler, three per traveler.$(br2)No one can sleep during the tide."
     },
     {
       "type": "text",
-      "text": "The Stone Tide is sustained pressure, not a one-off raid.$(br2)Prepare lighting, area weapons, healing, and a retreat route; do not try to sleep through it.$(br2)If you do not want to fight, hide in a sealed safe room and clean up at dawn."
+      "text": "The Stone Tide is not a single raid. It is pressure that lasts until dawn.$(br2)It calls Stone Guards, Stone Shooters, and Fissuring Husks. Prepare light, area weapons, healing, and a retreat route.$(br2)If you do not want to fight, seal yourself in a safe room and come out to clear the leftovers after sunrise."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Inlaid Essence Beads",
+  "name": "Essence-Inlaid Beads",
   "icon": "stoneadventure:inlaid_essence_bead",
   "category": "stoneadventure:power",
   "sortnum": 2,
@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:inlaid_essence_bead",
-      "text": "Inlaid Essence Beads are StoneCraft-JE's equipment affix system. Socket a bead into a weapon or armor piece to gain its effect.$(br2)Stone Adventure adds two petrification-related beads:$(br2)$(li)§bUnpetrified Bead§r: armor, full petrification immunity, but consumes 1 durability every 3 seconds;$(br)$(li)§bPetrification Bead§r: sword, hits apply 5 / 20 / 50 petrification."
+      "text": "An §bEssence-Inlaid Bead§r is a trait socketed into tier-four stone weapons or armor.$(br2)Each piece starts with §b3 trait slots§r. A single trait can reach §blevel 3§r, and higher levels consume more slots.$(br2)Beads are made for specific scopes: weapon, armor, hammer, head, sword, legs, feet, chest, sword-and-axe. A bead in the wrong scope does nothing."
     },
     {
       "type": "text",
-      "text": "Bead effects are slot-limited.$(br2)The Unpetrified Bead is armor-only; the Petrification Bead is sword-only.$(br2)The Unpetrified Bead suits long expeditions but drains durability; the Petrification Bead suits PVP or controlling normal mobs, and does nothing to stone creatures.$(br2)More bead affixes (regeneration, blindness, wither, combo, etc.) come from StoneCraft-JE."
+      "text": "Beads are socketed at the §bStone Smithing Table§r. Put the tier-four forged gear on the left and the bead in the material slot.$(br2)If you run out of slots, add capacity with an §bExpansion Slab§r. If you need room without raising the cap, a §bSolidified Slab§r compresses existing traits to one slot each.$(br2)Petrification, Unpetrified, Night Vision, Regeneration, Battle Fury, and the rest each have their own trigger. Read more than the name."
     }
   ]
 }

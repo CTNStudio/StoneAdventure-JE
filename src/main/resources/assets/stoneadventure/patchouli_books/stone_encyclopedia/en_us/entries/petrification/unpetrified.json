@@ -1,5 +1,5 @@
 {
-  "name": "Unpetrified: Immunity and Pause",
+  "name": "Unpetrified: Suppression",
   "icon": "stoneadventure:inlaid_essence_bead_unpetrified",
   "category": "stoneadventure:petrification",
   "sortnum": 3,
@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:inlaid_essence_bead_unpetrified",
-      "text": "§bUnpetrified Potions§r and the §bUnpetrified Bead§r on armor grant Unpetrified protection, depending on your current petrification:$(br2)$(li)§e≤ 50%§r: full immunity and continuous clearing;$(br)$(li)§e> 50%§r: only pauses growth, cannot clear.$(br2)The bead consumes 1 durability every 3 seconds while equipped."
+      "text": "The §bPotion of Unpetrified§r and the §bUnpetrified Bead§r offer suppression, not permanent immunity.$(br2)At §b50% or below§r, they stop petrification completely and gradually clear it. Above 50%, they can only pause the growth; they cannot push the shell back.$(br2)The potion lasts §b1 minute§r. The bead works as long as it is worn."
     },
     {
       "type": "text",
-      "text": "The §bTotem of Unpetrification§r is a different route: right-click to spend 100 durability and gain 10 minutes of Unpetrified Ward.$(br2)The ward is §efull immunity§r, ignores the 50% limit, and continuously clears petrification; it can stack.$(br2)Use it before long oil exposure or a petrification-themed boss."
+      "text": "The Unpetrified Bead works only in an armor slot.$(br2)Above 50%, it spends 1 durability every §b3 seconds§r to hold the growth back. Below 50%, it costs nothing.$(br2)It is a good everyday safeguard, but do not carry its last point of durability into the abyss. Keep a totem, a potion, and a Stone Heart as backup."
     }
   ]
 }

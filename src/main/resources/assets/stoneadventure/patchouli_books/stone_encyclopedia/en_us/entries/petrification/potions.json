@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "All three petrification potions are brewed at a brewing stand:$(br2)$(li)§bPetrifying Potion§r: water bottle + Stone Essence;$(br)$(li)§bUnpetrified Potion§r: water bottle + Unpetrified Bead;$(br)$(li)§bUnpetrification Potion§r: water bottle + Calcite.$(br2)Add gunpowder for splash, dragon's breath for lingering, and arrows for tipped arrows."
+      "text": "The petrification family has three branches:$(br2)$(li)§bPetrifying Potion§r: thick potion + §bEcho Shard§r, making the target petrify five times faster;$(br)$(li)§bPotion of Unpetrified§r: water bottle + §bBudding Stone§r, suppressing petrification for one minute;$(br)$(li)§bPotion of Unpetrification§r: water bottle + §bWithered Stone§r, instantly clearing petrification."
     },
     {
       "type": "text",
-      "text": "Related potions:$(br2)$(li)§bBlindness§r: thick potion + echo shard; redstone extends it.$(br)$(li)§bGrowth§r: water bottle + Budding Stone.$(br)$(li)§bCorruption§r: water bottle + Withered Stone.$(br2)Not every potion is splash-friendly: Unpetrification can save allies, while Petrifying can hit them by mistake."
+      "text": "Redstone extends the Petrifying and Unpetrified effects. Unpetrification is instant and cannot be extended.$(br2)Splash potions are for rescue; lingering potions are for holding a passage. A spare Unpetrification for a companion is worth more than another sword.$(br2)All of them follow the ordinary brewing rules. No special stand is required."
     }
   ]
 }

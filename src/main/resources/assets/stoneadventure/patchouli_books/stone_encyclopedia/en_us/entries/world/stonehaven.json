@@ -1,16 +1,16 @@
 {
-  "name": "The Stonehaven Dimension",
+  "name": "The Stone World",
   "icon": "stonecraft:compressed_cobblestone_lv3",
   "category": "stoneadventure:world",
   "sortnum": 0,
   "pages": [
     {
       "type": "text",
-      "text": "Stonehaven is a separate stone dimension. It has a sky and day-night cycle, beds work, respawn anchors do not, and raids never occur.$(br2)Its height matches the Overworld: §emin_y = -64§r, §eheight = 384§r.$(br2)The surface sits around §ey=63§r, with hills, small caves, and stone plains. There are no high mountains, massive caves, or amethyst geodes."
+      "text": "The Stone World is a dimension roofed by sky and floored by layer upon layer of stone. Far below, it sinks into the Deep Dark.$(br2)It runs from §b-64§r to §b320§r. Beds work normally, and there is none of the Nether's scorching heat, but its nights are not gentle.$(br2)It has its own day and night, its own weather, stone-born creatures in the dark, and oil rivers that cut the land into islands."
     },
     {
       "type": "text",
-      "text": "Stonehaven is not a resource mirror of the Overworld. Its stone, oil, ruins, and creatures form a separate ecosystem.$(br2)For long expeditions, build an outpost near the gate: bed, chests, crafting table, furnace, and a reliable return portal."
+      "text": "The depths of the Stone World are not another cave system; they are the Deep Dark.$(br2)The deeper you go, the thicker the sculk and abyssal colors become. Abyss Ore appears only in the deep, and the Abyss Eye roams there.$(br2)If all you have is a suit of stone armor, do not go down yet. Find an Ancient Stone Altar and a Stone Battle Tower on the surface first, and prepare both equipment and a way back."
     }
   ],
   "priority": true

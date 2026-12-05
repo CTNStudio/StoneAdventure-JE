@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:abyss_eye_spawn_egg",
-      "text": "Abyss creatures spawn deep in Stonehaven and the Deep Dark:$(br2)$(li)§bAbyss Eye§r: a core boss tied to Abyss Erosion;$(br)$(li)§bAbyss Worm§r: a roaming underground threat;$(br)$(li)§bAbyssal Sentinel§r: a heavy guardian of abyss ruins.$(br2)They share a progression line with Abyss Ore and Abyss Stone Stars."
+      "text": "Abyss creatures live in the deep Stone World and the Deep Dark:$(br2)$(li)§bAbyss Eye§r: the boss of the Deep Dark. Its hits can plunge the attacker into darkness.$(br)$(li)§bAbyss Worm§r: a low, crawling threat that likes to come from outside your line of sight.$(br)$(li)§bAbyssal Sentinel§r: a tall, heavily armored guard of the abyssal ruins.$(br2)They share the same darkness as Abyss Ore and Abyss Stone Stars."
     },
     {
       "type": "text",
-      "text": "The abyss is not early-game content.$(br2)Prepare erosion resistance, Stone Hearts, and a way home before descending; Abyss Erosion accelerates in darkness.$(br2)If you are only passing through, follow lit routes and avoid fights with no retreat."
+      "text": "The abyss is not early-game content.$(br2)Before you descend, prepare light, enough Stone Hearts, and a way back. The darkness makes the Abyss Eye harder to fight, and easier to miss the cliff at your feet.$(br2)If you are only passing through, follow the lit route and do not start a fight without a retreat."
     }
   ]
 }

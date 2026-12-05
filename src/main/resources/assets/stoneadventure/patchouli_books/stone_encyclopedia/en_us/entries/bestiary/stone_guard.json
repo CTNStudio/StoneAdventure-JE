@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:stone_guard_spawn_egg",
-      "text": "Stone Guards are Stonehaven's most common melee stone creatures.$(br2)Their attacks apply §bSlowness§r, dragging you into their rhythm.$(br2)Variants include mossy, sandstone, deepslate, molten, and elder guards, with different durability and damage."
+      "text": "The Stone Guard is the most common melee stone-born creature, and its attacks carry §bSlowness§r.$(br2)Its variants include mossy, sandstone, deepslate, molten, and elder guards. Each variant has its own armor, damage, and transformation.$(br2)A guard that stands in water long enough turns mossy. One that falls into lava may turn molten."
     },
     {
       "type": "text",
-      "text": "Stone Guards are immune to petrification; do not use Petrifying Potions or Beads on them.$(br2)They appear in the Stone Tide, Ancient Altars, Stone Rooms, and other structures.$(br2)Pickaxes deal bonus damage to fully petrified non-stone targets, but Stone Guards are already stone."
+      "text": "Stone Guards are immune to petrification. Do not waste a Petrification Bead or a petrifying potion on them.$(br2)They are called by the Stone Tide, and they guard Ancient Stone Altars, stone rooms, and several other structures.$(br2)A pickaxe deals extra damage to fully petrified creatures, but not to Stone Guards. They were stone from the beginning."
     }
   ]
 }

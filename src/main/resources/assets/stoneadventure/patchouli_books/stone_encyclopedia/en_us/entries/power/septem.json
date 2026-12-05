@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:septem_seal_stone",
-      "text": "The Septem Seal Stone is a high-risk item. Using it applies seven curses and seven blessings at once, irrevocably.$(br2)Curses include insomnia, no trading, equipment wear, fragility, low-light blindness, hostility, and petrification. Blessings include stone source, extra experience, weekly gifts, experience retention, boss loot, shriek, and true strength.$(br2)Each can be removed separately: §e/sa curse <1-7>§r and §e/sa bless <1-7>§r."
+      "text": "The §bSeptem Seal Stone§r is the mark left by the Pale Martyr.$(br2)Using it brands you with seven curses and seven blessings at once. It works only once; anyone already bearing the seal cannot use another.$(br2)The curses each take something: sleep, trade, the durability of your gear, your tolerance for pain, your sight in darkness, the goodwill of the creatures around you, and your freedom of movement."
     },
     {
       "type": "text",
-      "text": "Do not use it unprepared.$(br2)The Septem Seal changes survival, combat, trading, and petrification rules at once. It is for players who know Stonehaven and want a long gamble.$(br2)If you only want the codex entry, leave it in a chest until you can afford seven curses."
+      "text": "The seven blessings do not announce themselves. They hide in kills, deaths, the abyss, and cooldowns, waiting to be found when you need them most.$(br2)It is known that slaying a Warden can lift one curse connected to darkness. The rest of the solutions were never finished by the scribes.$(br2)The seal is not pure punishment. It carves the heaviest face of the Stone World into you, and leaves its sharpest rewards for those who walk all seven roads."
     }
   ]
 }

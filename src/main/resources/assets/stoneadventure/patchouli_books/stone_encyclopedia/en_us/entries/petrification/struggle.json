@@ -1,16 +1,16 @@
 {
-  "name": "Struggling",
+  "name": "Struggle and Escape",
   "icon": "minecraft:iron_pickaxe",
   "category": "stoneadventure:petrification",
   "sortnum": 2,
   "pages": [
     {
       "type": "text",
-      "text": "When fully petrified, hold §e$(k:stoneadventure.struggle)§r for 5 seconds to struggle.$(br2)Taking damage interrupts it; each successful struggle has a 30-second cooldown.$(br2)First struggle: §e25%§r chance to shatter the shell completely; otherwise petrification drops to 50%.$(br2)Second struggle: if the shell was weakened, the next struggle always frees you.$(br2)A progress percentage appears on the action bar."
+      "text": "Once petrification reaches §b50%§r, hold §bR§r to struggle.$(br2)You must hold for §b5 seconds§r. Taking damage interrupts it. A successful struggle lowers petrification by §b50 points§r.$(br2)At 50%, success clears it entirely. At 100%, success drops you to 50%."
     },
     {
       "type": "text",
-      "text": "After a struggle, do not rush on.$(br2)If you only dropped to 50%, your legs are still locked. Use an §bUnpetrification Potion§r, find a teammate, or press §e$(k:stoneadventure.stone_heart_rescue)§r for Stone Heart Resonance.$(br2)During the cooldown, petrification gain pauses briefly, giving you time to recover."
+      "text": "The first successful struggle at full value has a §b25%§r chance to shatter the entire shell. Otherwise it only drops you to 50% and leaves a “weakened” mark.$(br2)With that mark, the second successful struggle always frees you completely.$(br2)Every success is followed by a §b30-second§r cooldown. During the cooldown, petrification growth is paused, giving you time to put distance between yourself and the danger."
     }
   ]
 }

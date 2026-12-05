@@ -7,11 +7,11 @@
     {
       "type": "crafting",
       "recipe": "stoneadventure:stone_smithing_table",
-      "text": "The Stone Smithing Table is used for Stonehaven equipment forging and upgrades.$(br2)It is crafted from stone materials, a vanilla smithing table, and a Stone Star; see the recipe.$(br2)Place the equipment in the input slot, add the required material, and take the result from the output slot."
+      "text": "The Stone Smithing Table is made from stone materials, an ordinary smithing table, and a §bStone Star§r.$(br2)It accepts only §btier-four forged weapons or armor§r, and sockets beads, Expansion Slabs, and Solidified Slabs into the gear.$(br2)Place the gear on the left and the material in the middle. The result appears on the right."
     },
     {
       "type": "text",
-      "text": "The output slot is on the right side of the interface.$(br2)If it looks empty, check both the input and material slots; not every item shares the same upgrade recipe.$(br2)Place it at your outpost alongside the Stone Crafting Table for a complete Stonehaven workshop."
+      "text": "The smithing table is not a repair station and not an enchanting table.$(br2)Every socketing writes forge data into the gear: trait levels, used slots, expansion count, and solidification records.$(br2)If the output is empty, check that the gear is tier four, that the bead's scope matches, and that you still have a free slot."
     }
   ]
 }

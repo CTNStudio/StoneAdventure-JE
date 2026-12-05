@@ -1,5 +1,5 @@
 {
-  "name": "About This Codex",
+  "name": "Origin of the Codex",
   "icon": "minecraft:book",
   "category": "stoneadventure:workshop",
   "sortnum": 4,
@@ -7,11 +7,11 @@
     {
       "type": "crafting",
       "recipe": "stoneadventure:stone_encyclopedia",
-      "text": "The Stone Codex is crafted from a vanilla book and one §bStone Essence§r.$(br2)It is not consumed and can be read repeatedly; right-click to open it and browse by category.$(br2)If the recipe is missing, make sure Patchouli is installed."
+      "text": "The Stone Codex is bound from an ordinary book and a portion of §bStone Essence§r.$(br2)It is never consumed. Open it with a right-click and use the category list on the left.$(br2)If you are lost in the Stone World, start with “Petrification”. If you are preparing an expedition, start with “The Stone World”."
     },
     {
       "type": "text",
-      "text": "This is the first edition of the Stone Codex for 0.7.1.$(br2)It will grow with the mod: new blocks, creatures, structures, potions, and bosses will be added.$(br2)If something differs from the in-game behavior, trust the game and report it to CTN Studio."
+      "text": "The oldest copy came from an old altar surrounded by oil rivers.$(br2)On the title page, the scribe left only one line: “Stone remembers everyone who walks across it.”$(br2)Later travelers kept adding notes: where to find Stone Hearts, which oil river must not be waded, which stone-born creature wakes at night.$(br2)The book in your hands is the sum of those notes."
     }
   ]
 }

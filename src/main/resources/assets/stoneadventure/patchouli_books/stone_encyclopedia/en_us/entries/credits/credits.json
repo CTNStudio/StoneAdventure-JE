@@ -1,16 +1,16 @@
 {
-  "name": "Credits",
+  "name": "Scribe's Notes",
   "icon": "minecraft:writable_book",
   "category": "stoneadventure:credits",
   "sortnum": 0,
   "pages": [
     {
       "type": "text",
-      "text": "§lCTN STUDIO§r$(br2)Stone Adventure Java Edition is developed by CTN Studio, ported from the Bedrock edition.$(br2)Authors: Liuran, XiaoJin, NewBee, MCcaptain5412.$(br2)Requires StoneCraft-JE."
+      "text": "§lTo Those Who Come After§r$(br2)If you are reading this page, you have already passed the first stone gate.$(br2)The Stone World has no true fixed map. Pillars move; oil rivers change course. All we can do is write down the roads we walked, so the next traveler can recognize them."
     },
     {
       "type": "text",
-      "text": "This is the first edition of the codex for 0.7.1.$(br2)If you contributed testing, translation, art, or code, add your name in the project repository.$(br2)\"Thus I saw, and heard the stone whisper.\""
+      "text": "§lA Note from the Scribe§r$(br2)“Do not believe that a fully petrified companion is still alive.”$(br2)That line was crossed out in the oldest copy. Someone later wrote beside it: “And do not give up on them either.”$(br2)May you always find a hand before the stone closes."
     }
   ]
 }

@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "Stonehaven's land is divided by a jittered Voronoi grid; each cell belongs to one land biome, and cell borders become oil rivers.$(br2)$(li)§lStone Plains§r: the most common stone plains.$(br)$(li)§lBarren Stone Fields§r: petrified oaks and sparse vegetation.$(br)$(li)§lStone Hoodoo Fields§r: tall stone pillars and hoodoos.$(br)$(li)§lOil River§r: oil channels separating the land.$(br)$(li)§lSculk Caverns§r: deep cave biome leading to the Deep Dark."
+      "text": "The land of the Stone World is assembled from three main biomes:$(br2)$(li)§bStone Plains§r: gentle ground and sparse pillars, the easiest place to make camp;$(br)$(li)§bBarren Stone Fields§r: cracked ground and denser stone-born creatures;$(br)$(li)§bStone Hoodoo Fields§r: tall pillars and narrow passages, good for ambushes and just as good for being ambushed.$(br2)Now and then you will find a pocket of plains, forest, or desert caught between the stone."
     },
     {
       "type": "text",
-      "text": "Oil rivers are not decoration. They form a natural network without dead ends or grid-like right angles.$(br2)Watch your step along the banks: oil looks like water, but it constantly raises your petrification."
+      "text": "The land is divided by §bOil Rivers§r. The water is thick and dark, and touching it accelerates petrification. It is both a natural border and a clue pointing deeper.$(br2)Cross on a bridge of blocks or by boat. Do not wade through.$(br2)The Stone World has no ocean, only land cut apart by pillars and oil."
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
-  "name": "Welcome to Stone Adventure",
+  "name": "Welcome to the Stone Journey",
   "icon": "minecraft:book",
   "category": "stoneadventure:intro",
   "sortnum": 0,
   "pages": [
     {
       "type": "text",
-      "text": "Stone Adventure is the Java port of the Bedrock edition by CTN Studio, and an add-on for StoneCraft-JE.$(br2)Here stone is not just a building material: it is a resource, an ecosystem, and a curse that slowly creeps over your body.$(br2)This Stone Codex will guide you from your first cobblestone to your first gate, and then into the depths."
+      "text": "§lThe Stone World is not a ruin. It is a body still breathing.§r$(br2)Here, cobblestone is soil and oil is river-water. Petrification is no legend: it is a weight that climbs from your fingers and slowly takes the rest of you.$(br2)This Stone Codex records the roads travelers ask about most: where to begin, how to open the gate, and how to break free before the stone closes."
     },
     {
       "type": "relations",
@@ -15,8 +15,8 @@
         "stoneadventure:world/stonehaven",
         "stoneadventure:petrification/overview"
       ],
-      "title": "Recommended Reading Order",
-      "text": "For a first playthrough, read in the order Start, Stonehaven, Petrification. Come back for recipes and mechanics when you get stuck."
+      "title": "Recommended Reading",
+      "text": "When you first enter the Stone World, read “The First Four Steps”, then “The Stone World” and “Petrification”.$(br2)If you are already deep below, turn to “Stone Hearts & Relics” and “Creatures of Stone”.$(br2)Do not try to read it all at once. The Stone World will turn to the page you need when the time comes."
     }
   ],
   "priority": true

@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:stone_puppet_spawn_egg",
-      "text": "Stone Puppets are heavy but dangerous stone creatures.$(br2)They split into Stone Guards during combat, forcing you to handle multiple targets.$(br2)The Molten Stone Puppet is a hotter variant with stronger attacks."
+      "text": "The Stone Puppet is slow and heavy, and dangerous for it.$(br2)It does not split. Instead, it periodically tears a Stone Guard out of its own body. The higher the difficulty, the shorter the interval.$(br2)The Molten Stone Puppet is its heated variant: harder to knock back, and far more painful to touch."
     },
     {
       "type": "text",
-      "text": "Do not grind the puppet in place.$(br2)Clear the guards it splits into, then focus the main body; otherwise you will be overwhelmed.$(br2)Area weapons or potions can clear the split moment at once."
+      "text": "Do not stand still and grind it down.$(br2)Clear the guards it summons first, then focus the body. Otherwise you will drown in a growing crowd.$(br2)If it stays in lava or fire too long, it turns into a Molten Puppet. Pull it away from the heat, or finish it quickly."
     }
   ]
 }

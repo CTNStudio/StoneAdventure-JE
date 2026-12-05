@@ -1,16 +1,16 @@
 {
-  "name": "Stages",
+  "name": "The Four Stages",
   "icon": "stoneadventure:petrified_husk",
   "category": "stoneadventure:petrification",
   "sortnum": 1,
   "pages": [
     {
       "type": "text",
-      "text": "§l20% · Hands§r$(br2)Attack speed and mining speed drop linearly; the inventory is locked and items cannot be used normally.$(br2)§l50% · Legs§r$(br2)Movement speed drops linearly until locked; you cannot move or jump.$(br2)§l100% · Full body§r$(br2)Creature AI stops: goals, targeting, pathfinding, and custom skills halt. Players cannot move, interact, or use most keys."
+      "text": "Petrification shows itself in three places:$(br2)$(li)§b20%§r: the hands. Attack speed and mining speed begin to fall. At 20% you can no longer attack, mine, or use items;$(br)$(li)§b50%§r: the legs. Movement slows step by step, and at 50% you cannot move;$(br)$(li)§b100%§r: the whole body. You cannot act, and non-stone creatures no longer treat you as a target. The abyssal countdown, however, has already begun."
     },
     {
       "type": "text",
-      "text": "Full petrification also:$(br2)$(li)stops creepers from swelling;$(br)$(li)makes endermen drop blocks and disables teleportation;$(br)$(li)discards projectiles already fired by the target;$(br)$(li)blocks explosion skills;$(br)$(li)makes non-stone targets take 3× damage from pickaxes.$(br2)Stone creatures are immune; do not waste potions on them."
+      "text": "Below 20%, the hand slowdown accelerates: the closer you get to 20%, the slower you swing and mine. Below 50%, leg speed falls in a straight line.$(br2)At 100%, a shell closes over the screen and locks your view. You can still see, hear, and wait for a companion.$(br2)Petrification is not instant. The earlier you act, the more choices you have."
     }
   ]
 }

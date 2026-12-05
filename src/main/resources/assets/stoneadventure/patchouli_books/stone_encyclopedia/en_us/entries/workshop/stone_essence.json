@@ -7,12 +7,12 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:stone_essence",
-      "text": "Stone Essence is Stonehaven's basic processed material.$(br2)$(li)Mine Stone Essence Ore for §bRaw Stone Essence§r;$(br)$(li)smelt or blast it into §bStone Essence§r;$(br)$(li)craft nine essences into one §bStone Essence Crystal§r.$(br2)Crystals are used for workstations, the Trail Compass, and the Totem of Unpetrification."
+      "text": "§bStone Essence§r is the foundation of every stone workshop.$(br2)Mine §bStone Essence Ore§r or §bDeepslate Stone Essence Ore§r for §bRaw Stone Essence§r, then smelt or blast it into Stone Essence.$(br2)Nine Stone Essence compress into one §bStone Essence Crystal§r. Crystals are the heart of the crafting table, smithing table, compass, and Totem of the Unpetrified."
     },
     {
       "type": "smelting",
       "recipe": "stoneadventure:raw_stone_essence",
-      "text": "Raw Stone Essence can be processed in a furnace or blast furnace.$(br2)A blast furnace is faster but needs fuel; a furnace is enough early on.$(br2)Fortune affects ore drops, not smelting output."
+      "text": "Raw Stone Essence can be processed in a furnace or a blast furnace: §b200 ticks§r in a furnace, §b100 ticks§r in a blast furnace.$(br2)Stone Essence Ore needs a §bdiamond pickaxe§r. Fortune increases Raw Stone Essence drops; Silk Touch preserves the ore itself.$(br2)If you are short on crystals, smelt a stack of raw essence first, then decide whether it belongs in the workshop or in a relic."
     }
   ]
 }

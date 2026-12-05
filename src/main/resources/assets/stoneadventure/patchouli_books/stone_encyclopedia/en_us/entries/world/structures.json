@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "Stonehaven hides several structures above and below ground:$(br2)$(li)§lAncient Stone Altar§r: a blood-sacrifice altar in deserts or badlands, with a pillar, spawner, and ancient Stone Guards.$(br)$(li)§lSunken Ancient Altar§r: an underwater altar in the Deep Dark, with submerged chests and spawners.$(br)$(li)§lStone Battle Tower§r: a floor-by-floor trial tower, guarded at the top by the Spire Remnant.$(br)$(li)§lStone Rooms§r: six underground spawn rooms, combining stone/guard/shooter with normal/deepslate themes."
+      "text": "Several kinds of ruins lie across the surface and underground of the Stone World:$(br2)$(li)§bAncient Stone Altar§r: on desert and badlands surfaces, the entrance to the blood rite and the Stone Totem;$(br)$(li)§bSunken Stone Altar§r: a buried altar in the Deep Dark, where the Petrified Husk and the Pale Martyr sleep;$(br)$(li)§bStone Battle Tower§r: a multi-floor tower on the surface, with the Spire Remnant at the top."
     },
     {
       "type": "text",
-      "text": "Stone Rooms are underground structures, roughly one per 100 chunks.$(br2)If you hear a hollow space under your feet, or hit regular stone bricks, dig down.$(br2)Bring a pickaxe, torches, blocks, and a way home. The Stone Battle Tower is a marathon, not a quick trip."
+      "text": "Six kinds of stone rooms wait underground: stone and deepslate, each in plain, guard, and shooter variants.$(br2)A stone room appears roughly once every §b100 chunks§r, more often the deeper you go. Inside you will usually find a spawner, a chest, and a way out that is not as safe as it looks.$(br2)If the compass points at a landmark you cannot find, first make sure you are in the same dimension. The compass only searches the dimension you are in."
     }
   ]
 }

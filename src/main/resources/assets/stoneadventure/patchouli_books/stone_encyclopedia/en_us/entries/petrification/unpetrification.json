@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "§bUnpetrification Potion§r is not the same as Unpetrified: it grants no lasting protection, but instantly clears the target's petrification.$(br2)Normal, splash, and lingering forms all work; tipped arrows can also deliver it.$(br2)Brew it from a water bottle and §bCalcite§r.$(br2)It creates no shield and grants no temporary immunity. It only removes existing petrification."
+      "text": "The §bPotion of Unpetrification§r is an instant cleansing potion.$(br2)Drunk, splashed, or applied through a lingering cloud, it instantly clears petrification and removes the petrified effect. It gives no lasting protection.$(br2)Brew it from a water bottle and §bWithered Stone§r. Unpetrification is instant; redstone does not extend it."
     },
     {
       "type": "text",
-      "text": "When to use it:$(br2)$(li)A teammate is fully petrified and cannot struggle out.$(br)$(li)You just climbed out of oil with high petrification.$(br)$(li)Before fighting petrification-themed enemies, clear your own progress.$(br2)Splash potions can save several players at once, but do not waste them on stone creatures."
+      "text": "Unpetrification is for saving others, and for saving yourself at 80%.$(br2)A splash potion can rescue a companion trapped in a shell from a distance. A lingering potion can hold a retreat route.$(br2)It only clears the progress you have. It gives no immunity afterward. Once it is gone, oil will begin dragging you back."
     }
   ]
 }
