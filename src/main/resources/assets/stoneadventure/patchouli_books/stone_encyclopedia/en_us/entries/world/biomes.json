@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "The land of the Stone World is assembled from three main biomes:$(br2)$(li)§bStone Plains§r: gentle ground and sparse pillars, the easiest place to make camp;$(br)$(li)§bBarren Stone Fields§r: cracked ground and denser stone-born creatures;$(br)$(li)§bStone Hoodoo Fields§r: tall pillars and narrow passages, good for ambushes and just as good for being ambushed.$(br2)Now and then you will find a pocket of plains, forest, or desert caught between the stone."
+      "text": "The land of the Stone-Invaded World is assembled from three main biomes:$(br2)$(li)§bStone Plains§r: gentle ground and sparse pillars, the easiest place to make camp;$(br)$(li)§bBarren Stone Fields§r: cracked ground and denser stone-born creatures;$(br)$(li)§bStone Hoodoo Fields§r: tall pillars and narrow passages, good for ambushes and just as good for being ambushed.$(br2)Now and then you will find a pocket of plains, forest, or desert caught between the stone."
     },
     {
       "type": "text",
-      "text": "The land is divided by §bOil Rivers§r. The water is thick and dark, and touching it accelerates petrification. It is both a natural border and a clue pointing deeper.$(br2)Cross on a bridge of blocks or by boat. Do not wade through.$(br2)The Stone World has no ocean, only land cut apart by pillars and oil."
+      "text": "The land is divided by §bOil Rivers§r. The oil is deeply eroded water: thick, dark, and dangerous to touch. It divides the land and points toward deeper ground.$(br2)Cross on a bridge of blocks or by boat. Do not wade through.$(br2)The Stone-Invaded World has no ocean, only land cut apart by pillars and oil."
     }
   ]
 }

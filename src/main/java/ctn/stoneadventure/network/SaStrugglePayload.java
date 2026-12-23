@@ -1,6 +1,6 @@
 package ctn.stoneadventure.network;
 
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationStruggle;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -26,7 +26,7 @@ public record SaStrugglePayload(boolean holding) implements CustomPacketPayload 
 	public static void handle(SaStrugglePayload payload, IPayloadContext context) {
 		context.enqueueWork(() -> {
 			if (context.player() instanceof ServerPlayer player) {
-				SaPetrificationEvents.setStruggleHeld(player, payload.holding());
+				SaPetrificationStruggle.setHeld(player, payload.holding());
 			}
 		});
 	}

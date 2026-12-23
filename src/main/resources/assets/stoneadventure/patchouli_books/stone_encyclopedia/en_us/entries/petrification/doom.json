@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "Only after full petrification does the real countdown begin.$(br2)After §b3–7 minutes§r, a “final moment” is set. When it arrives, you take §b1 magic damage every 3 seconds§r.$(br2)This is not suffocation and not poison. Armor and resistance cannot stop it."
+      "text": "Full petrification starts the final countdown.$(br2)After §b3–7 minutes§r, a “final moment” is set. When it arrives, you take §b1 magic damage every 3 seconds§r.$(br2)Armor and resistance cannot stop this damage."
     },
     {
       "type": "text",
-      "text": "The doom does not kill a full-health traveler immediately, but it continues until you die, are cured, or are pulled out of the stone.$(br2)If a companion is coming with a §bPotion of Unpetrification§r, there is still time. If you are alone, count your Stone Hearts and your struggle cooldown first.$(br2)Full petrification is not an execution. It is a door closing slowly."
+      "text": "The doom continues until you die, are cured, or are pulled out of the stone. A full-health traveler will not die immediately.$(br2)If a companion is coming with a §bPotion of Unpetrification§r, there is still time. If you are alone, count your Stone Hearts and your struggle cooldown first."
     }
   ]
 }

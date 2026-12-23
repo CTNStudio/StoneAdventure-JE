@@ -2,7 +2,7 @@ package ctn.stoneadventure.common.block;
 
 import com.mojang.serialization.MapCodec;
 import ctn.stoneadventure.init.SaBlocks;
-import ctn.stonecraft.init.ScItems;
+import ctn.stoneadventure.init.SaItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -58,7 +58,7 @@ public class StoneSummonerBlock extends HorizontalDirectionalBlock {
 			return ItemInteractionResult.SUCCESS;
 		}
 
-		if (stack.is(ScItems.STONE_STAR.get()) && !(Boolean)state.getValue(CHARGED)) {
+		if (stack.is(SaItems.STONE_STAR.get()) && !(Boolean)state.getValue(CHARGED)) {
 			level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0F, 1.0F);
 			if (!player.isCreative()) {
 				stack.shrink(1);

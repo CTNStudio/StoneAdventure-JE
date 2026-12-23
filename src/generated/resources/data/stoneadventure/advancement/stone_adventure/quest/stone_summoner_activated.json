@@ -1,0 +1,34 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/blood_offering_vial",
+  "criteria": {
+    "stone_adventure/quest/stone_summoner_activated": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_summoner_activated"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_summoner_activated.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:stone_summoner_activated"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_summoner_activated.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/stone_summoner_activated"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

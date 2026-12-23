@@ -3,7 +3,7 @@ package ctn.stoneadventure.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import ctn.stoneadventure.client.SaPetrifyVisualData;
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -79,7 +79,7 @@ public class SaPetrificationRenderLayer<T extends LivingEntity, M extends Entity
 		} else if (model instanceof QuadrupedModel<?> quadruped && QUAD_HEAD != null) {
 			renderQuadruped(quadruped, percent, poseStack, consumer, packedLight, overlay);
 		} else {
-			float ratio = Mth.clamp(percent / (float) SaPetrificationEvents.FULL_PERCENT, 0.0F, 1.0F);
+			float ratio = Mth.clamp(percent / (float) SaPetrificationState.FULL_PERCENT, 0.0F, 1.0F);
 			model.renderToBuffer(poseStack, consumer, packedLight, overlay, stoneColor(ratio));
 		}
 	}
@@ -102,13 +102,13 @@ public class SaPetrificationRenderLayer<T extends LivingEntity, M extends Entity
 		int packedLight,
 		int overlay
 	) {
-		float armAlpha = Mth.clamp(percent / (float) SaPetrificationEvents.HAND_PERCENT, 0.0F, 1.0F);
+		float armAlpha = Mth.clamp(percent / (float) SaPetrificationState.HAND_PERCENT, 0.0F, 1.0F);
 		float legAlpha = Mth.clamp(
-			(percent - SaPetrificationEvents.HAND_PERCENT)
-				/ (float) (SaPetrificationEvents.LEG_PERCENT - SaPetrificationEvents.HAND_PERCENT), 0.0F, 1.0F);
+			(percent - SaPetrificationState.HAND_PERCENT)
+				/ (float) (SaPetrificationState.LEG_PERCENT - SaPetrificationState.HAND_PERCENT), 0.0F, 1.0F);
 		float bodyAlpha = Mth.clamp(
-			(percent - SaPetrificationEvents.LEG_PERCENT)
-				/ (float) (SaPetrificationEvents.FULL_PERCENT - SaPetrificationEvents.LEG_PERCENT), 0.0F, 1.0F);
+			(percent - SaPetrificationState.LEG_PERCENT)
+				/ (float) (SaPetrificationState.FULL_PERCENT - SaPetrificationState.LEG_PERCENT), 0.0F, 1.0F);
 		if (armAlpha <= 0.0F && legAlpha <= 0.0F && bodyAlpha <= 0.0F) {
 			return;
 		}
@@ -141,10 +141,10 @@ public class SaPetrificationRenderLayer<T extends LivingEntity, M extends Entity
 		int packedLight,
 		int overlay
 	) {
-		float legAlpha = Mth.clamp(percent / (float) SaPetrificationEvents.LEG_PERCENT, 0.0F, 1.0F);
+		float legAlpha = Mth.clamp(percent / (float) SaPetrificationState.LEG_PERCENT, 0.0F, 1.0F);
 		float bodyAlpha = Mth.clamp(
-			(percent - SaPetrificationEvents.LEG_PERCENT)
-				/ (float) (SaPetrificationEvents.FULL_PERCENT - SaPetrificationEvents.LEG_PERCENT), 0.0F, 1.0F);
+			(percent - SaPetrificationState.LEG_PERCENT)
+				/ (float) (SaPetrificationState.FULL_PERCENT - SaPetrificationState.LEG_PERCENT), 0.0F, 1.0F);
 		if (legAlpha <= 0.0F && bodyAlpha <= 0.0F) {
 			return;
 		}

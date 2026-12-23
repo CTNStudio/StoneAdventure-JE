@@ -1,0 +1,43 @@
+{
+  "name": "Essence-Inlaid Bead",
+  "icon": "stoneadventure:inlaid_essence_bead",
+  "category": "stoneadventure:workshop",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:inlaid_essence_bead",
+      "text": "An §bEssence-Inlaid Bead§r is the socket core of the stone forging system.$(br2)Every §btier-four stone weapon or armor§r starts with §b3 affix slots§r. Most affixes can reach §blevel 3§r; higher levels take more slots. The forge UI shows the exact cap.$(br2)Affixes are limited by gear type: weapon, armor, hammer, head, sword, legs, feet, chest, or sword-and-axe. A bead in the wrong slot does nothing."
+    },
+    {
+      "type": "text",
+      "text": "A blank bead is shaped from compressed stone around a stone essence crystal.$(br2)Inlay it at the §bStone Smithing Table§r: put tier-four gear on the left and the bead in the material slot.$(br2)If you run out of slots, use an §bExpansion Slab§r; to make room, use a §bSolidified Slab§r to compress existing affixes to one slot each.$(br2)Use the bead only at the Stone Smithing Table."
+    },
+    {
+      "type": "text",
+      "text": "§bWeapon and sword affixes, part one§r:$(br2)$(li)§bRegeneration§r: hits grant Regeneration;$(br)$(li)§bBattle Fury§r: hits grant Strength;$(br)$(li)§bStun§r: hits slow the target;$(br)$(li)§bCleansing§r: hits may clear your debuffs;$(br)$(li)§bBlindness§r: hits blind the target;$(br)$(li)§bWither§r: hits inflict Wither;$(br)$(li)§bBleeding§r: hits cause bleeding;$(br)$(li)§bCombo§r: consecutive hits raise damage, a miss resets it;$(br)$(li)§bAccumulate§r: hits store damage, detonating after three seconds;$(br)$(li)§bKeen§r: hits raise crit chance."
+    },
+    {
+      "type": "text",
+      "text": "§bWeapon and sword affixes, part two§r:$(br2)$(li)§bExecute§r: double damage against low-health targets;$(br)$(li)§bSunder§r: hits deal extra true damage through armor;$(br)$(li)§bDaze§r: hits briefly break enemy targeting;$(br)$(li)§bDash§r: raise a spear to dash;$(br)$(li)§bReturn Blade§r: restores gear durability every five seconds;$(br)$(li)§bSonic Shriek§r: at full charge, right-click to fire a Warden shriek;$(br)$(li)§bConcussion§r: hammer hits inflict nausea."
+    },
+    {
+      "type": "text",
+      "text": "§bArmor and mobility affixes§r:$(br2)$(li)§bHealth Boost§r: more max health;$(br)$(li)§bResistance§r: damage resistance;$(br)$(li)§bBulwark§r: a chance to block a hit;$(br)$(li)§bCoagulated Armor§r: restores gear durability every five seconds;$(br)$(li)§bNight Vision§r: helmets grant Night Vision;$(br)$(li)§bFire Resistance§r: leggings grant Fire Resistance;$(br)$(li)§bSpeed§r: boots grant Speed;$(br)$(li)§bVeil§r: a charged chestplate lets you sneak for three seconds, draping nearby creatures in Darkness and Slowness."
+    },
+    {
+      "type": "text",
+      "text": "§bEssence-Inlaid Bead·Petrification§r is sword-only and affects non-stone targets.$(br2)$(li)Level 1: 10 seconds of Petrifying;$(br)$(li)Level 2: 15 seconds, and raises petrification to at least 20%;$(br)$(li)Level 3: 20 seconds, and raises it to at least 50%.$(br2)It does not affect Stone Guards, Stone Puppets, or fully petrified targets.$(br2)§bEssence-Inlaid Bead·Unpetrified§r is armor-only: at 50% petrification or less it fully blocks growth and clears progress; above 50% it only pauses growth and costs 1 durability every 3 seconds.$(br2)It gives temporary protection; use the Unpetrified Totem for a longer ward. Recipes: blank bead + Unpetrified Totem; or blank bead + Oil Bucket."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:workshop/smithing_table",
+        "stoneadventure:workshop/slabs",
+        "stoneadventure:petrification/overview"
+      ],
+      "title": "Continue reading",
+      "text": "Slot expansion and solidification are in Expansion and Solidified Slabs; the forge flow is in Stone Smithing Table; full petrification rules are in Petrification."
+    }
+  ]
+}

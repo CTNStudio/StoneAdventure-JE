@@ -1,17 +1,27 @@
 {
-  "name": "Unpetrified: Suppression",
-  "icon": "stoneadventure:inlaid_essence_bead_unpetrified",
+  "name": "Potion of Unpetrified",
+  "icon": "minecraft:potion",
   "category": "stoneadventure:petrification",
   "sortnum": 3,
   "pages": [
     {
       "type": "spotlight",
-      "item": "stoneadventure:inlaid_essence_bead_unpetrified",
-      "text": "The §bPotion of Unpetrified§r and the §bUnpetrified Bead§r offer suppression, not permanent immunity.$(br2)At §b50% or below§r, they stop petrification completely and gradually clear it. Above 50%, they can only pause the growth; they cannot push the shell back.$(br2)The potion lasts §b1 minute§r. The bead works as long as it is worn."
+      "item": "minecraft:potion",
+      "text": "The §bPotion of Unpetrified§r is a defensive brew that lasts §b1 minute§r.$(br2)At §b50% petrification or less§r, it fully blocks growth and gradually clears the meter. Above 50%, it only pauses growth.$(br2)For a ten-minute ward, use the §bUnpetrified Totem§r; for an armor affix, use §bEssence-Inlaid Bead·Unpetrified§r."
     },
     {
       "type": "text",
-      "text": "The Unpetrified Bead works only in an armor slot.$(br2)Above 50%, it spends 1 durability every §b3 seconds§r to hold the growth back. Below 50%, it costs nothing.$(br2)It is a good everyday safeguard, but do not carry its last point of durability into the abyss. Keep a totem, a potion, and a Stone Heart as backup."
+      "text": "Brew it by using an §bEssence-Inlaid Bead·Unpetrified§r as the material in a brewing stand.$(br2)A bottle before a short trip is sensible. For long stays in oil rivers or the deep dark, bring the totem and the bead instead.$(br2)§bPotion of Unpetrification§r is the other line: it clears instantly, while the Potion of Unpetrified suppresses growth."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:workshop/inlaid_essence_bead",
+        "stoneadventure:petrification/unpetrification",
+        "stoneadventure:petrification/totem"
+      ],
+      "title": "Continue reading",
+      "text": "For the Unpetrified affix's slots and durability cost, see Essence-Inlaid Bead. For the instant clear, see Unpetrification. For the full ward, see Unpetrified Totem."
     }
   ]
 }

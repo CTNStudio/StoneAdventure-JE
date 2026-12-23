@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "ach/hit_with_arrow_ach": {
+      "conditions": {
+        "type": "hit",
+        "count": 640,
+        "key": "stone_adventure/ach/hit_with_arrow_ach",
+        "target": "stonecraft:stone_arrow"
+      },
+      "trigger": "stoneadventure:quest_count"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/hit_with_arrow_ach.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_arrow"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/hit_with_arrow_ach.title"
+    }
+  },
+  "requirements": [
+    [
+      "ach/hit_with_arrow_ach"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

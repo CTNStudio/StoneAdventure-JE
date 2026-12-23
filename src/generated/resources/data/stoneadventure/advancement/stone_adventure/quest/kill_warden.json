@@ -1,0 +1,38 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/seven_curses_seal",
+  "criteria": {
+    "quest/kill_warden": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "minecraft:warden"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/kill_warden.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/kill_warden.title"
+    }
+  },
+  "requirements": [
+    [
+      "quest/kill_warden"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

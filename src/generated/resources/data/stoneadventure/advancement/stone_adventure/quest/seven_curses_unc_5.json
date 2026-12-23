@@ -1,0 +1,27 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/kill_warden",
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/seven_curses_unc_5.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:septem_seal_stone"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/seven_curses_unc_5.title"
+    }
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

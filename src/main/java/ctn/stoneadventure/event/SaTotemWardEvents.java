@@ -1,5 +1,6 @@
 package ctn.stoneadventure.event;
 
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import ctn.stoneadventure.init.SaItems;
 import ctn.stoneadventure.init.SaMobEffects;
 import ctn.stoneadventure.network.SaTotemActivatePayload;
@@ -62,7 +63,7 @@ public final class SaTotemWardEvents {
 
 		// 刷新为完整的 10 分钟，不叠加
 		player.addEffect(new MobEffectInstance(SaMobEffects.TOTEM_WARD, PROTECTION_TICKS, 0, false, false, false));
-		SaPetrificationEvents.clearPetrification(player);
+		SaPetrificationState.clearPetrification(player);
 
 		EquipmentSlot slot = event.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
 		stack.hurtAndBreak(DURABILITY_COST, player, slot);

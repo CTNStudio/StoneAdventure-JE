@@ -1,0 +1,38 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/ach/ultimate_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "stoneadventure:ultimate_compressed_stone_sword_act1",
+              "stoneadventure:ultimate_compressed_stone_sword_act2",
+              "stoneadventure:ultimate_compressed_stone_sword_act3"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/ultimate_sword.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:ultimate_compressed_stone_sword_act3"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/ultimate_sword.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/ach/ultimate_sword"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

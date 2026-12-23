@@ -2,16 +2,20 @@
   "name": "Stone Shooter",
   "icon": "stoneadventure:stone_shooter_spawn_egg",
   "category": "stoneadventure:bestiary",
-  "sortnum": 1,
+  "sortnum": 2,
   "pages": [
     {
       "type": "spotlight",
       "item": "stoneadventure:stone_shooter_spawn_egg",
-      "text": "The Stone Shooter is a ranged stone-born creature. It keeps its distance and fires stone projectiles.$(br2)Its variants include mossy, sandstone, deepslate, and molten shooters. They are weak in melee, but they will drive you toward an oil river or into a guard's arms.$(br2)Their projectiles can be blocked by a shield, or stopped by pillars and terrain."
+      "text": "The §bStone Shooter§r is the ranged stone-born creature. A base individual has §b36 health§r and fires stone arrows whose base damage rises with difficulty. It keeps its distance and shoots while retreating.$(br2)Like the Stone Guard, it only attacks non-stone targets and can transform in water or fire."
     },
     {
       "type": "text",
-      "text": "Deal with the shooter first, or you will keep taking hits while you fight the guards.$(br2)They are immune to petrification too. Do not waste a bead on them.$(br2)If a shooter has the high ground, knock out its footing or approach from the side. A straight charge only gives it a clean shot."
+      "text": "§bMossy Stone Shooter§r: 30 health, fires §bpoison arrows§r; formed when a Stone Shooter stays in rain or water.$(br2)§bSandstone Shooter§r: 20 health, no extra arrow effect, but dangerous in numbers.$(br2)§bDeepslate Shooter§r: 46 health, arrows apply Slowness; common underground."
+    },
+    {
+      "type": "text",
+      "text": "§bMolten Stone Shooter§r: 20 health, fire immune, arrows apply Slowness; formed when a Deepslate Shooter or Stone Shooter burns.$(br2)Shooters hide behind guards. Whether you kill the shooter or the guard first depends on terrain: in a corridor, push the shooter back; in the open, break the guard first.$(br2)They are immune to petrification too."
     }
   ]
 }

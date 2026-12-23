@@ -1,5 +1,6 @@
 package ctn.stoneadventure;
 
+import ctn.stoneadventure.client.fx.SaFxField;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -15,5 +16,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 public class StoneAdventureClient {
 	public StoneAdventureClient(ModContainer container) {
 		container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+		SaFxField.mount();
 	}
 }

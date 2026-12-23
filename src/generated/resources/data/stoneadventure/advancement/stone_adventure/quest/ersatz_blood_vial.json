@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/blood_bottle",
+  "criteria": {
+    "stone_adventure/quest/ersatz_blood_vial": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:ersatz_blood_vial"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/ersatz_blood_vial.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:ersatz_blood_vial"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/ersatz_blood_vial.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/ersatz_blood_vial"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

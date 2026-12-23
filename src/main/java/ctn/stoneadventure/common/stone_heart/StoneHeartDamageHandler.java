@@ -16,6 +16,7 @@ public class StoneHeartDamageHandler {
 	public static void onLivingDamage(LivingIncomingDamageEvent event) {
 		if (event.getEntity() instanceof Player player) {
 			if (!event.getSource().is(DamageTypes.GENERIC_KILL)) {
+				StoneHeartData.markDamaged(player);
 				float heart = StoneHeartData.get(player);
 				if (!(heart <= 0.0F)) {
 					float damage = event.getAmount();

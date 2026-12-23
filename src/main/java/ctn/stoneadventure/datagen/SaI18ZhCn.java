@@ -43,6 +43,7 @@ public class SaI18ZhCn extends LanguageProvider {
 		add("stoneadventure.stone_tide.sleep_blocked", "石潮期间无法入睡");
 		add("stoneadventure.petrified_husk.level_too_low", "尔灵澄净，未蒙垂听");
 		add("stoneadventure.petrified_husk.awaken", "石化遗骸苏醒了");
+		add("stoneadventure.abyss_eye.sky_gaze", "千目悬空");
 		add("stoneadventure.pale_martyr.phase2", "白衣的殉道者撕开了自己的躯壳");
 		add("stoneadventure.pale_martyr.binding_hud", "遗骸共鸣 · 白衣的殉道者");
 		add("stoneadventure.pale_martyr.binding_hint", "再次右键石化遗骸，召唤殉道者");
@@ -115,9 +116,15 @@ public class SaI18ZhCn extends LanguageProvider {
 		add(SaCreativeModeTabs.STONE_ADVENTURE_SPAWN_EGGS, "磐石之旅-刷怪蛋");
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "磐石之旅-石化方块");
 		add(SaItems.STONE_HEART.get(), "石心");
+		add(SaItems.STONE_STAR.get(), "石之星");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "终极压缩石剑 ACT1");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "终极压缩石剑 ACT2");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "终极压缩石剑 ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "深渊石之星");
 		add(SaItems.NETHER_STONE_STAR.get(), "熔火石之星");
 		add(SaItems.END_STONE_STAR.get(), "终末石之星");
+		add(SaItems.GLASSROCK_SHARD.get(), "琉璃碎片");
+		add(SaItems.ABYSS_GLASSROCK_SHARD.get(), "深渊琉璃残片");
 		add(SaItems.BUDDING_STONE.get(), "新生之石");
 		add(SaItems.SACRIFICIAL_BLADE.get(), "献祭短刀");
 		add(SaItems.VEILED_STONE.get(), "藏生之石");
@@ -183,6 +190,14 @@ public class SaI18ZhCn extends LanguageProvider {
 		add("stoneadventure.sonic.not_ready", "尖啸蓄能不足");
 		add("stoneadventure.dash.not_ready", "迅突蓄能不足");
 		add(SaBlocks.STONE_TOTEM_DOLL.get(), "石之图腾模型");
+		add(SaBlocks.VOLCANIC_ROCK.get(), "火山岩");
+		add(SaBlocks.COOLED_VOLCANIC_ROCK.get(), "冷却火山岩");
+		add(SaBlocks.MOLTEN_VOLCANIC_ROCK.get(), "熔融火山岩");
+		add(SaBlocks.PUMICE.get(), "浮石");
+		add(SaBlocks.RED_SCORIA.get(), "红火山渣");
+		add(SaBlocks.VOLCANIC_ASH_BLOCK.get(), "火山灰块");
+		add(SaBlocks.VOLCANIC_VENT.get(), "火山口");
+		add(SaItems.VOLCANIC_ASH.get(), "火山灰");
 		//endregion
 
 		//region 药水
@@ -220,9 +235,16 @@ public class SaI18ZhCn extends LanguageProvider {
 		add("message.stoneadventure.struggle_cooldown", "石壳还未松动，%s 秒后再试");
 		add("key.categories.stoneadventure", "磐石之旅");
 		add("key.stoneadventure.stone_heart_rescue", "石心共鸣");
+		add("key.stoneadventure.stone_heart_hud", "石心显示切换");
 		add("key.stoneadventure.struggle", "挣扎（长按）");
 		add("message.stoneadventure.stone_heart_rescue", "石心共鸣，石壳崩碎！");
 		add("message.stoneadventure.stone_heart_missing", "身上没有石心，无法共鸣");
+		add("message.stoneadventure.stone_heart_upgrade", "石心等级：%s");
+		add("message.stoneadventure.stone_heart_max", "石心已达到最高等级");
+		add("message.stoneadventure.stone_heart_low_level", "这颗石心的等级不高于你当前的石心");
+		add("lore.stoneadventure.stone_heart_level", "石心等级：%s");
+		add("message.stoneadventure.stone_heart_hud_heart", "石心显示：心形");
+		add("message.stoneadventure.stone_heart_hud_bar", "石心显示：血条");
 		add("item.stoneadventure.potion_of_growth.effect.growth", "萌芽药水");
 		add("item.minecraft.potion.effect.corruption", "腐蚀药水");
 		add("item.minecraft.splash_potion.effect.corruption", "喷溅型腐蚀药水");
@@ -256,7 +278,7 @@ public class SaI18ZhCn extends LanguageProvider {
 		add(SaEntityTypes.STONE_FISSURING_HUSK.get(), "迸裂石壳");
 		add(SaEntityTypes.PALE_MARTYR.get(), "白衣的殉道者");
 		add(SaEntityTypes.PALE_MARTYR_SHARD.get(), "殉道者碎片");
-		add(SaEntityTypes.ABYSSAL_SENTINEL.get(), "深渊守卫");
+		add(SaEntityTypes.ABYSS_BEAST.get(), "深渊兽");
 		add(SaEntityTypes.ABYSS_WORM.get(), "深渊蠕虫");
 		add(SaEntityTypes.ABYSS_EYE.get(), "深渊之眼");
 		//endregion
@@ -265,7 +287,7 @@ public class SaI18ZhCn extends LanguageProvider {
 		add(SaItems.ABYSS_WORM_SPAWN_EGG.get(), "深渊蠕虫刷怪蛋");
 		add(SaItems.ABYSS_EYE_SPAWN_EGG.get(), "深渊之眼刷怪蛋");
 		add(SaItems.SPIRE_REMNANT_SPAWN_EGG.get(), "高塔余裔刷怪蛋");
-		add(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(), "深渊守卫刷怪蛋");
+		add(SaItems.ABYSS_BEAST_SPAWN_EGG.get(), "深渊兽刷怪蛋");
 		add(SaItems.STONE_GUARD_SPAWN_EGG.get(), "石头守卫刷怪蛋");
 		add(SaItems.SCULK_STATUE_SPAWN_EGG.get(), "幽匿石像刷怪蛋");
 		add(SaItems.MOSSY_STONE_GUARD_SPAWN_EGG.get(), "苔石守卫刷怪蛋");
@@ -291,7 +313,12 @@ public class SaI18ZhCn extends LanguageProvider {
 		add(SaItems.PALE_MARTYR_SPAWN_EGG.get(), "白衣的殉道者刷怪蛋");
 		//endregion
 
-		//region 音效字幕
+		//region 群系
+	add("biome.stoneadventure.volcanic_fields", "火山原野");
+	add("biome.stoneadventure.deep_erosion", "深度侵蚀");
+	//endregion
+
+	//region 音效字幕
 		addEntitySubtitles("stone_guard", "石头守卫");
 		addEntitySubtitles("mossy_stone_guard", "苔石守卫");
 		addSubtitle("stone_transform", "石头守卫转化");
@@ -306,6 +333,44 @@ public class SaI18ZhCn extends LanguageProvider {
 		addEntitySubtitles("molten_stone_shooter", "熔铸石头射手");
 		addEntitySubtitles("pale_martyr", "白衣的殉道者");
 		addEntitySubtitles("pale_martyr_shard", "殉道者碎片");
+
+		//region 进度
+		addAdvancement("stone_adventure", "磐石之旅", "从一颗石头之星开始。");
+		addAdvancement("stone_adventure/quest/stone_crafting_table", "石头工作台", "用三级压缩圆石与石头之星合成。");
+		addAdvancement("stone_adventure/quest/stone_smithing_table", "石头锻造台", "给武器与护甲镶入石珠。");
+		addAdvancement("stone_adventure/quest/head_debris", "头颅残骸", "击败远古石头守卫掉落。");
+		addAdvancement("stone_adventure/quest/head_shard", "头颅残片", "用头颅残骸合成。");
+		addAdvancement("stone_adventure/quest/raw_stone_essence", "原石髓", "开采石髓矿石获得。");
+		addAdvancement("stone_adventure/quest/stone_essence", "石髓", "烧炼原石髓获得。");
+		addAdvancement("stone_adventure/quest/stone_essence_crystal", "晶石髓", "在工作台合成。");
+		addAdvancement("stone_adventure/quest/inlaid_essence_bead", "镶髓石珠", "五级压缩石与晶石髓合成。");
+		addAdvancement("stone_adventure/quest/expansion_slab", "扩容石板", "让工具多一次锻造机会。");
+		addAdvancement("stone_adventure/quest/solidified_slab", "固化石板", "由压缩圆石、晶石髓与石板合成。");
+		addAdvancement("stone_adventure/quest/stone_heart", "石心", "击败高塔余裔掉落。");
+		addAdvancement("stone_adventure/quest/stone_tear", "石化之泪", "殉道者与潜伏者掉落。");
+		addAdvancement("stone_adventure/quest/abyss_ore", "深渊矿石", "在深处开采深渊矿石。");
+		addAdvancement("stone_adventure/quest/abyss_eye", "深渊之眼", "击败深渊之眼。");
+		addAdvancement("stone_adventure/quest/sacrificial_blade", "献祭短刀", "在古石祭坛中找到。");
+		addAdvancement("stone_adventure/quest/blood_bottle", "血瓶", "手持玻璃瓶使用献祭短刀。");
+		addAdvancement("stone_adventure/quest/ersatz_blood_vial", "赝血祭瓶", "血瓶与石化材料合成。");
+		addAdvancement("stone_adventure/quest/blood_offering_vial", "血祭之瓶", "在酿造台用石头之星提纯。");
+		addAdvancement("stone_adventure/quest/stone_summoner_activated", "激活的血祭石柱", "灌入血祭之瓶后挖下。");
+		addAdvancement("stone_adventure/quest/septem_seal_stone", "七兆印石", "击败白衣的殉道者掉落。");
+		addAdvancement("stone_adventure/quest/seven_curses_seal", "七兆", "使用七兆印石。");
+		addAdvancement("stone_adventure/quest/kill_warden", "监守者", "身负七兆击败监守者。");
+		addAdvancement("stone_adventure/quest/seven_curses_unc_5", "低光失明", "解除第五道诅咒。");
+		addAdvancement("stone_adventure/ach/stone_guard_ach", "刷石机", "击杀 50 只石头守卫。");
+		addAdvancement("stone_adventure/ach/stone_shooter_ach", "刷石机2.0", "击杀 50 只石头射手。");
+		addAdvancement("stone_adventure/ach/spire_remnant_ach", "真是黑心", "击杀 10 只高塔余裔。");
+		addAdvancement("stone_adventure/ach/hit_with_arrow_ach", "神射手", "石箭命中 640 次。");
+		addAdvancement("stone_adventure/ach/stone_totem_ach", "揭却四兆", "击败一次石之图腾。");
+		addAdvancement("stone_adventure/ach/pale_martyr_ach", "揭却五兆", "击败一次白衣的殉道者。");
+		addAdvancement("stone_adventure/ach/seven_curses_seal_ach", "七兆之影", "使用七兆印石。");
+		addAdvancement("stone_adventure/quest/trail_compass", "寻迹罗盘", "用它找回旧日的路");
+		addAdvancement("stone_adventure/quest/ominous_bottle", "不祥之瓶", "不祥的气息在瓶中翻涌");
+		addAdvancement("stone_adventure/ach/baguette_ach", "法棍爱好者", "吃下100个石头面包");
+		addAdvancement("stone_adventure/ach/ultimate_sword", "究极石中剑", "获得终极压缩石剑");
+		//endregion
 		add("container.stoneadventure.stone_smithing_table", "锻造");
 		//endregion
 	}

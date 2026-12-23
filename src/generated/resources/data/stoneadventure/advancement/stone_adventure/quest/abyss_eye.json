@@ -1,0 +1,38 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/abyss_ore",
+  "criteria": {
+    "quest/abyss_eye": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "stoneadventure:abyss_eye"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/abyss_eye.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:abyss_stone_star"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/abyss_eye.title"
+    }
+  },
+  "requirements": [
+    [
+      "quest/abyss_eye"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

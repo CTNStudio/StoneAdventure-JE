@@ -2,9 +2,9 @@ package ctn.stoneadventure.event;
 
 import ctn.stoneadventure.common.entity.animal.StoneVendorEntity;
 import ctn.stoneadventure.common.entity.animal.WanderingCollectorEntity;
+import ctn.stoneadventure.common.entity.monster.AbyssBeastEntity;
 import ctn.stoneadventure.common.entity.monster.AbyssEyeEntity;
 import ctn.stoneadventure.common.entity.monster.AbyssWormEntity;
-import ctn.stoneadventure.common.entity.monster.AbyssalSentinelEntity;
 import ctn.stoneadventure.common.entity.monster.AncientStoneTotemEntity;
 import ctn.stoneadventure.common.entity.monster.DeepslateStoneGuardEntity;
 import ctn.stoneadventure.common.entity.monster.DeepslateStoneShooterEntity;
@@ -66,7 +66,7 @@ public class EntityAttributeEvents {
 		event.put(SaEntityTypes.SNATCHER.get(), Vindicator.createAttributes().build());
 		event.put(SaEntityTypes.SCULK_STATUE.get(), SculkStatueEntity.createAttributes().build());
 		event.put(SaEntityTypes.STONE_FISSURING_HUSK.get(), StoneFissuringHuskEntity.createAttributes().build());
-		event.put(SaEntityTypes.ABYSSAL_SENTINEL.get(), AbyssalSentinelEntity.createAttributes().build());
+		event.put(SaEntityTypes.ABYSS_BEAST.get(), AbyssBeastEntity.createAttributes().build());
 		event.put(SaEntityTypes.PALE_MARTYR.get(), PaleMartyrEntity.createAttributes().build());
 		event.put(SaEntityTypes.PALE_MARTYR_SHARD.get(), PaleMartyrShardEntity.createAttributes().build());
 	}

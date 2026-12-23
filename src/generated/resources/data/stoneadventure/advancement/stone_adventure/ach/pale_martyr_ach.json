@@ -1,0 +1,38 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "ach/pale_martyr_ach": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "stoneadventure:pale_martyr"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/pale_martyr_ach.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:septem_seal_stone"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/pale_martyr_ach.title"
+    }
+  },
+  "requirements": [
+    [
+      "ach/pale_martyr_ach"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

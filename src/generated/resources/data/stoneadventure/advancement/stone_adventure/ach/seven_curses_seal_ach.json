@@ -1,0 +1,27 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/seven_curses_seal_ach.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:septem_seal_stone"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/seven_curses_seal_ach.title"
+    }
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

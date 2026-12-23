@@ -1,13 +1,14 @@
 package ctn.stoneadventure.client;
 
+import ctn.stoneadventure.client.model.AbyssBeastModel;
 import ctn.stoneadventure.client.model.AbyssEyeModel;
+import ctn.stoneadventure.client.model.AbyssEyePhase2Model;
 import ctn.stoneadventure.client.model.AbyssWormModel;
-import ctn.stoneadventure.client.model.AbyssalSentinelModel;
 import ctn.stoneadventure.client.model.AncientStoneTotemModel;
 import ctn.stoneadventure.client.model.StoneBlockModel;
+import ctn.stoneadventure.client.renderer.AbyssBeastRenderer;
 import ctn.stoneadventure.client.renderer.AbyssEyeRenderer;
 import ctn.stoneadventure.client.renderer.AbyssWormRenderer;
-import ctn.stoneadventure.client.renderer.AbyssalSentinelRenderer;
 import ctn.stoneadventure.client.renderer.AncientStoneTotemRenderer;
 import ctn.stoneadventure.client.renderer.PaleMartyrRenderer;
 import ctn.stoneadventure.client.renderer.PaleMartyrShardRenderer;
@@ -20,7 +21,7 @@ import ctn.stoneadventure.client.renderer.WanderingCollectorRenderer;
 import ctn.stoneadventure.client.screen.StoneCraftingScreen;
 import ctn.stoneadventure.client.screen.StoneSmithingTableScreen;
 import ctn.stoneadventure.client.screen.TrailCompassScreen;
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaEntityTypes;
 import ctn.stoneadventure.init.SaFluids;
@@ -77,7 +78,7 @@ public class SaClientEvents {
 		event.registerEntityRenderer(SaEntityTypes.SCULK_STATUE.get(), SculkStatueRenderer::new);
 		event.registerEntityRenderer(SaEntityTypes.SPIRE_REMNANT.get(), SpireRemnantRenderer::new);
 		event.registerEntityRenderer(SaEntityTypes.WANDERING_COLLECTOR.get(), WanderingCollectorRenderer::new);
-		event.registerEntityRenderer(SaEntityTypes.ABYSSAL_SENTINEL.get(), AbyssalSentinelRenderer::new);
+		event.registerEntityRenderer(SaEntityTypes.ABYSS_BEAST.get(), AbyssBeastRenderer::new);
 		event.registerEntityRenderer(SaEntityTypes.PALE_MARTYR.get(), PaleMartyrRenderer::new);
 		event.registerEntityRenderer(SaEntityTypes.PALE_MARTYR_SHARD.get(), PaleMartyrShardRenderer::new);
 	}
@@ -87,9 +88,10 @@ public class SaClientEvents {
 	public static void onRegisterLayers(RegisterLayerDefinitions event) {
 		event.registerLayerDefinition(AbyssWormRenderer.LAYER, AbyssWormModel::createBodyLayer);
 		event.registerLayerDefinition(AbyssEyeRenderer.LAYER, AbyssEyeModel::createBodyLayer);
+		event.registerLayerDefinition(AbyssEyeRenderer.PHASE2_LAYER, AbyssEyePhase2Model::createBodyLayer);
 		event.registerLayerDefinition(AncientStoneTotemModel.LAYER_LOCATION, AncientStoneTotemModel::createBodyLayer);
 		event.registerLayerDefinition(StoneBlockModel.LAYER_LOCATION, StoneBlockModel::createBodyLayer);
-		event.registerLayerDefinition(AbyssalSentinelRenderer.LAYER, AbyssalSentinelModel::createBodyLayer);
+		event.registerLayerDefinition(AbyssBeastRenderer.LAYER, AbyssBeastModel::createBodyLayer);
 	}
 
 	/** 把石油/传送门相关方块设为半透明渲染层 */
@@ -117,7 +119,7 @@ public class SaClientEvents {
 		if (percent <= 0) {
 			return;
 		}
-		float ratio = Mth.clamp(percent / (float) SaPetrificationEvents.FULL_PERCENT, 0.0F, 1.0F);
+		float ratio = Mth.clamp(percent / (float) SaPetrificationState.FULL_PERCENT, 0.0F, 1.0F);
 		event.setFOV(event.getFOV() * (1.0 - 0.35 * ratio));
 	}
 
@@ -126,7 +128,7 @@ public class SaClientEvents {
 	public static void onKeyInput(Key event) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player != null && mc.options != null) {
-			if (SaPetrificationEvents.isFullyPetrified(mc.player)) {
+			if (SaPetrificationState.isFullyPetrified(mc.player)) {
 				if (event.getKey() == mc.options.keyJump.getKey().getValue()) {
 					mc.options.keyJump.setDown(false);
 				}

@@ -1,22 +1,23 @@
 {
-  "name": "Welcome to the Stone Journey",
+  "name": "How to Use This Book",
   "icon": "minecraft:book",
   "category": "stoneadventure:intro",
   "sortnum": 0,
   "pages": [
     {
       "type": "text",
-      "text": "§lThe Stone World is not a ruin. It is a body still breathing.§r$(br2)Here, cobblestone is soil and oil is river-water. Petrification is no legend: it is a weight that climbs from your fingers and slowly takes the rest of you.$(br2)This Stone Codex records the roads travelers ask about most: where to begin, how to open the gate, and how to break free before the stone closes."
+      "text": "The Stone Encyclopedia is a tutorial book.$(br2)It is arranged by progression: getting started, the Gate of Life, petrification and protection, stone forging, creatures, and bosses.$(br2)You do not have to read it from cover to cover. When you are stuck, open the category on the left and find the page you need."
     },
     {
       "type": "relations",
       "entries": [
         "stoneadventure:intro/start",
         "stoneadventure:world/stonehaven",
-        "stoneadventure:petrification/overview"
+        "stoneadventure:petrification/overview",
+        "stoneadventure:chronicle/chapter_1"
       ],
       "title": "Recommended Reading",
-      "text": "When you first enter the Stone World, read “The First Four Steps”, then “The Stone World” and “Petrification”.$(br2)If you are already deep below, turn to “Stone Hearts & Relics” and “Creatures of Stone”.$(br2)Do not try to read it all at once. The Stone World will turn to the page you need when the time comes."
+      "text": "On a first playthrough, read “The First Four Steps”, then “The Stone-Invaded World” and “Petrification”.$(br2)Before an expedition, read “The Gate of Life”, “Stone Smithing Table”, and “Creatures of the Stone-Invaded World”."
     }
   ],
   "priority": true

@@ -1,6 +1,6 @@
 package ctn.stoneadventure.network;
 
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -24,7 +24,7 @@ public record SaStoneHeartRescuePayload() implements CustomPacketPayload {
 	public static void handle(SaStoneHeartRescuePayload payload, IPayloadContext context) {
 		context.enqueueWork(() -> {
 			if (context.player() instanceof ServerPlayer player) {
-				SaPetrificationEvents.rescueWithStoneHeart(player);
+				SaPetrificationState.rescueWithStoneHeart(player);
 			}
 		});
 	}

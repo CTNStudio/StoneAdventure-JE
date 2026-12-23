@@ -11,7 +11,7 @@
     },
     {
       "type": "text",
-      "text": "The menu lists the landmarks the current dimension can search. The Ancient Stone Altar, the Stone Battle Tower, and the Sunken Stone Altar are the three most reliable signposts of the Stone World.$(br2)If a target has no matching structure in this world, the compass reports that nothing was found. Choose another target, or check that you are in the right dimension.$(br2)The Septem Seal's “True Power” blessing shortens the cooldown to §b1 minute§r."
+      "text": "The menu lists the landmarks the current dimension can search. The Ancient Stone Altar, the Stone Battle Tower, and the Sunken Stone Altar are the three most reliable signposts of the Stone-Invaded World.$(br2)If a target has no matching structure in this world, the compass reports that nothing was found. Choose another target, or check that you are in the right dimension.$(br2)The Septem Seal's “True Power” blessing shortens the cooldown to §b1 minute§r."
     }
   ]
 }

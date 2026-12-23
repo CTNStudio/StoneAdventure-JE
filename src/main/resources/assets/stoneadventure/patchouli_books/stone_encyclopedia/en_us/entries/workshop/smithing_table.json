@@ -7,11 +7,21 @@
     {
       "type": "crafting",
       "recipe": "stoneadventure:stone_smithing_table",
-      "text": "The Stone Smithing Table is made from stone materials, an ordinary smithing table, and a §bStone Star§r.$(br2)It accepts only §btier-four forged weapons or armor§r, and sockets beads, Expansion Slabs, and Solidified Slabs into the gear.$(br2)Place the gear on the left and the material in the middle. The result appears on the right."
+      "text": "The Stone Smithing Table is made from stone materials, a vanilla smithing table, and a §bStone Star§r.$(br2)It only accepts §btier-four forged weapons or armor§r, and inlays §bEssence-Inlaid Beads§r, Expansion Slabs, and Solidified Slabs into the gear.$(br2)Put the gear on the left, the material in the middle, and the result appears on the right."
     },
     {
       "type": "text",
-      "text": "The smithing table is not a repair station and not an enchanting table.$(br2)Every socketing writes forge data into the gear: trait levels, used slots, expansion count, and solidification records.$(br2)If the output is empty, check that the gear is tier four, that the bead's scope matches, and that you still have a free slot."
+      "text": "This station handles gear inlays.$(br2)Every inlay writes forge data into the gear: affix level, used slots, expansion count, and solidification records.$(br2)If the output slot stays empty, check tier four, bead scope, and remaining slots first."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:workshop/inlaid_essence_bead",
+        "stoneadventure:workshop/slabs",
+        "stoneadventure:workshop/stone_essence"
+      ],
+      "title": "Continue reading",
+      "text": "Bead types and the Petrification/Unpetrified affixes are in Essence-Inlaid Bead. Slot work is in Expansion and Solidified Slabs. Material processing is in Stone Essence Processing."
     }
   ]
 }

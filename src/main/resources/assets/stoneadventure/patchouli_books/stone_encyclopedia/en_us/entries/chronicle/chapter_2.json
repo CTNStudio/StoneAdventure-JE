@@ -1,0 +1,36 @@
+{
+  "name": "Chapter 1 · Chronicle of Recovered Memories",
+  "icon": "stonecraft:compressed_cobblestone_lv3",
+  "category": "stoneadventure:chronicle",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lCompressed Cobblestone Level 1§r$(br2)This is where everything begins. On a crafting table, combine 9 cobblestone into Level 1 Compressed Cobblestone. Other stones will do as well.$(br2)There are harder stones in this world."
+    },
+    {
+      "type": "text",
+      "text": "§lLevel 1 Compressed Stone Pickaxe§r$(br2)A little stronger than a stone pickaxe."
+    },
+    {
+      "type": "text",
+      "text": "§lCompressed Cobblestone Level 2§r$(br2)On a crafting table, combine nine Level 1 Compressed Cobblestones into one Level 2 Compressed Cobblestone.$(br2)You feel something calling out to you."
+    },
+    {
+      "type": "text",
+      "text": "§lLevel 2 Compressed Stone Pickaxe§r$(br2)A decent transitional tool."
+    },
+    {
+      "type": "text",
+      "text": "§lCompressed Cobblestone Level 3§r$(br2)On a crafting table, combine nine Level 2 Compressed Cobblestones into one Level 3 Compressed Cobblestone.$(br2)A memory that never existed surfaces in your mind."
+    },
+    {
+      "type": "text",
+      "text": "All around is pitch black; a single candle lights a few swarthy faces. In its faint glow those faces seem to speak excitedly of something, then they sink into darkness."
+    },
+    {
+      "type": "text",
+      "text": "§lLevel 3 Compressed Stone Pickaxe§r$(br2)Truly serviceable."
+    }
+  ]
+}

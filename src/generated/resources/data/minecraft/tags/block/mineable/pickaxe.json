@@ -9,6 +9,12 @@
     "stoneadventure:stone_summoner_activated",
     "stoneadventure:petrified_oak_log",
     "stoneadventure:petrified_oak_leaves",
-    "stoneadventure:petrified_husk"
+    "stoneadventure:petrified_husk",
+    "stoneadventure:volcanic_rock",
+    "stoneadventure:cooled_volcanic_rock",
+    "stoneadventure:molten_volcanic_rock",
+    "stoneadventure:pumice",
+    "stoneadventure:red_scoria",
+    "stoneadventure:volcanic_vent"
   ]
 }

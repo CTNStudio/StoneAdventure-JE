@@ -1,0 +1,32 @@
+{
+  "name": "Side Story · Antiquities Reclaimed from the Sands",
+  "icon": "stoneadventure:stone_essence_crystal",
+  "category": "stoneadventure:chronicle",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lRaw Stone Essence§r$(br2)Mine Stone Essence Ore to obtain Raw Stone Essence.$(br2)A strange gem buried deep underground, no alluring gleam, and riddled with impurities."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Essence§r$(br2)Smelt Raw Stone Essence to obtain Stone Essence.$(br2)The essence of ten thousand years of stone, purged of impurities in searing heat."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Essence Crystal§r$(br2)Craft Stone Essence Crystal at a crafting table.$(br2)All stone essence condenses into this single crystal soul; every impurity falls away."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Smithing Table§r$(br2)Use the Stone Smithing Table to inlay essence beads onto your weapons and armor.$(br2)Only this table can bear the work of inlaying essence."
+    },
+    {
+      "type": "text",
+      "text": "§lInlaid Essence Bead§r$(br2)Craft Inlaid Essence Beads at a crafting table, combine them with other items to grant attributes, and upgrade your tools at the Stone Smithing Table.$(br2)Endless recipes, endless possibilities."
+    },
+    {
+      "type": "text",
+      "text": "§lExpansion Slab§r$(br2)At a steep cost, your tools gain more forging opportunities.$(br2)A steep price to break past the limit of slots."
+    }
+  ]
+}

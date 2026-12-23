@@ -1,8 +1,8 @@
 {
-  "name": "§b磐石大典§r §8· §7Stone Codex",
-  "landing_text": "§b「如是我见，窥磐石低语」§r$(br2)这是一本写给石界旅人的手记。$(br2)从第一块圆石、第一道石门，到石化、石心与三位首领，愿它陪你在石头低语中走得更远。",
+  "name": "§b磐石大典§r",
+  "landing_text": "《磐石大典》是一本教程书，按游戏进度整理开局、生命之门、石化、锻造、生物与首领。卡住时按左侧分类查阅即可。",
   "version": "1",
-  "subtitle": "石界行旅手记",
+  "subtitle": "石侵之界教程书",
   "i18n": false,
   "book_texture": "patchouli:textures/gui/book_brown.png",
   "model": "stoneadventure:stone_encyclopedia",

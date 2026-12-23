@@ -6,21 +6,22 @@
   "pages": [
     {
       "type": "text",
-      "text": "§lRule one: oil is not water.§r$(br)It accelerates petrification. Standing in it, you can go from stiff hands to a body of stone in about two minutes.$(br2)§lRule two: petrification does not reset by itself.§r$(br)Leaving the oil only stops the growth. The progress you have already gained stays with you.$(br2)§lRule three: full petrification is not an instant death.§r$(br)You have 3–7 minutes to wait for help, or to break free yourself."
+      "text": "§lRule one: oil accelerates petrification.§r$(br)Standing in it, you can go from stiff hands to a body of stone in about two minutes.$(br2)§lRule two: petrification does not reset by itself.§r$(br)Leaving the oil only stops the growth. The progress you have already gained stays with you.$(br2)§lRule three: full petrification leaves time to be rescued.§r$(br)You have 3–7 minutes to wait for help, or to break free yourself."
     },
     {
       "type": "text",
-      "text": "Once fully petrified:$(br2)$(li)Hold §bR§r to struggle for 5 seconds. Taking damage interrupts it.$(br)$(li)Press §bG§r to spend a Stone Heart and trigger Stone Heart Resonance.$(br)$(li)Ask a companion to use a §bPotion of Unpetrification§r on you.$(br)$(li)Death clears your petrification data, though the price needs no explanation.$(br2)On a full-value struggle, there is a 25% chance to shatter the shell outright; otherwise you drop to 50%, and the second successful struggle always frees you."
+      "text": "Once fully petrified:$(br2)$(li)Hold §bR§r to struggle for 5 seconds. Taking damage interrupts it.$(br)$(li)Press §bG§r to spend a Stone Heart and trigger Stone Heart Resonance.$(br)$(li)Ask a companion to use a §bPotion of Unpetrification§r on you.$(br)$(li)Death clears your petrification data.$(br2)On a full-value struggle, there is a 25% chance to shatter the shell outright; otherwise you drop to 50%, and the second successful struggle always frees you."
     },
     {
       "type": "relations",
       "entries": [
         "stoneadventure:petrification/struggle",
+        "stoneadventure:workshop/inlaid_essence_bead",
         "stoneadventure:petrification/unpetrified",
         "stoneadventure:power/stone_heart_rescue"
       ],
       "title": "Keep Reading",
-      "text": "The full mechanics, potions, and emergency tools are in “Petrification”. How to find and use Stone Hearts is in “Stone Hearts & Relics”.$(br2)If you remember only one thing, remember this: in the Stone World, the most valuable thing you carry is a way back."
+      "text": "The full mechanics, potions, and emergency tools are in “Petrification”. How to find and use Stone Hearts is in “Stone Hearts & Relics”.$(br2)Prepare a way back before you leave."
     }
   ]
 }

@@ -2,6 +2,7 @@ package ctn.stoneadventure.event;
 
 import ctn.stoneadventure.common.component.ForgeData;
 import ctn.stoneadventure.common.petrification.SaPetrificationProtection;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import ctn.stoneadventure.init.SaDataComponents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,7 +33,7 @@ public final class SaPetrifyBeadEvents {
 		}
 
 		if (SaPetrificationProtection.hasUnpetrifiedBead(player)
-			&& SaPetrificationEvents.getPercent(player) > SaPetrificationProtection.UNPETRIFIED_FULL_LIMIT) {
+			&& SaPetrificationState.getPercent(player) > SaPetrificationProtection.UNPETRIFIED_FULL_LIMIT) {
 			// 石化值超过 50% 后不石珠只能暂停增长，代价是持续掉耐久。
 			for (EquipmentSlot slot : ARMOR_SLOTS) {
 				ItemStack stack = player.getItemBySlot(slot);
@@ -67,7 +68,7 @@ public final class SaPetrifyBeadEvents {
 		}
 		int level = data.getLevel("petrification");
 		if (level > 0) {
-			SaPetrificationEvents.applyBeadPetrification(target, level);
+			SaPetrificationState.applyBeadPetrification(target, level);
 		}
 	}
 }

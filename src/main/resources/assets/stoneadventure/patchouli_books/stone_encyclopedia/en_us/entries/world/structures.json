@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "text",
-      "text": "Several kinds of ruins lie across the surface and underground of the Stone World:$(br2)$(li)§bAncient Stone Altar§r: on desert and badlands surfaces, the entrance to the blood rite and the Stone Totem;$(br)$(li)§bSunken Stone Altar§r: a buried altar in the Deep Dark, where the Petrified Husk and the Pale Martyr sleep;$(br)$(li)§bStone Battle Tower§r: a multi-floor tower on the surface, with the Spire Remnant at the top."
+      "text": "Several kinds of ruins lie across the surface and underground of the Stone-Invaded World:$(br2)$(li)§bAncient Stone Altar§r: on desert and badlands surfaces, the entrance to the blood rite and the Stone Totem;$(br)$(li)§bSunken Stone Altar§r: a buried altar in the Deep Dark, where the Petrified Husk and the Pale Martyr sleep;$(br)$(li)§bStone Battle Tower§r: a multi-floor tower on the surface, with the Spire Remnant at the top."
     },
     {
       "type": "text",
-      "text": "Six kinds of stone rooms wait underground: stone and deepslate, each in plain, guard, and shooter variants.$(br2)A stone room appears roughly once every §b100 chunks§r, more often the deeper you go. Inside you will usually find a spawner, a chest, and a way out that is not as safe as it looks.$(br2)If the compass points at a landmark you cannot find, first make sure you are in the same dimension. The compass only searches the dimension you are in."
+      "text": "Six kinds of stone rooms wait underground: stone and deepslate, each in plain, guard, and shooter variants.$(br2)A stone room appears roughly once every §b100 chunks§r, more often the deeper you go. Inside you will usually find a spawner, a chest, and a way out with its own risks.$(br2)If the compass points at a landmark you cannot find, first make sure you are in the same dimension. The compass only searches the dimension you are in."
     }
   ]
 }

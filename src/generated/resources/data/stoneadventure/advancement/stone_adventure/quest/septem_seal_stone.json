@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/septem_seal_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:septem_seal_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/septem_seal_stone.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:septem_seal_stone"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/septem_seal_stone.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/septem_seal_stone"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

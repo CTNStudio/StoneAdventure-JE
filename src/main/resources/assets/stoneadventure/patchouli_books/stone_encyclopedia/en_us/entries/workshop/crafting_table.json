@@ -11,7 +11,7 @@
     },
     {
       "type": "text",
-      "text": "The Stone Crafting Table does not petrify and is not corroded by oil. It is safe to place beside an oil river.$(br2)If a stone item refuses to appear in an ordinary crafting table, first check whether it needs the Stone Crafting Table or the Stone Smithing Table.$(br2)Build the crafting table first, then the smithing table. Those two stations are the skeleton of every stone workshop."
+      "text": "Oil does not corrode the Stone Crafting Table, so it is safe beside an oil river.$(br2)If a stone item refuses to appear in an ordinary crafting table, first check whether it needs the Stone Crafting Table or the Stone Smithing Table.$(br2)Build the crafting table first, then the smithing table."
     }
   ]
 }

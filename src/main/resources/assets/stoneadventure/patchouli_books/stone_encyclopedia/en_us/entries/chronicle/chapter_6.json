@@ -1,0 +1,32 @@
+{
+  "name": "Chapter 4 · The Chapter of Sculk Martyrdom",
+  "icon": "stoneadventure:septem_seal_stone",
+  "category": "stoneadventure:chronicle",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lTrail Compass§r$(br2)Craft the Trail Compass at a crafting table and seek out the unknown far away.$(br2)They say the adventurers of old always carried this compass on their travels."
+    },
+    {
+      "type": "text",
+      "text": "§lOminous Bottle§r$(br2)Obtain an Ominous Bottle.$(br2)\"You who were dead in the sins of the past, the Lord has raised you. In those days you walked in the ways of this age, following the ruler of the power of the air, the spirit now at work in the children of disobedience.\""
+    },
+    {
+      "type": "text",
+      "text": "§lSevenfold Seal Stone§r$(br2)Defeat the White-Robed Martyr to obtain the Sevenfold Seal Stone.$(br2)\"We too once lived among them, indulging the desires of the flesh, following the flesh and the thoughts of the heart, and were by nature children of wrath, like the rest.\""
+    },
+    {
+      "type": "text",
+      "text": "§lSevenfold Seal§r$(br2)Use the Sevenfold Seal Stone and bear the curse of the old civilization.$(br2)You have obtained it. Touch it, and you will learn more of the truth."
+    },
+    {
+      "type": "text",
+      "text": "§lWarden§r$(br2)Bearing the seven curses, defeat the Warden to lift one of them.$(br2)Child who bears the curse, child who longs for light, go and take the eye of the beast of sin."
+    },
+    {
+      "type": "text",
+      "text": "§lLow-Light Blindness§r$(br2)You have lifted the curse: Low-Light Blindness.$(br2)You did well. Very well."
+    }
+  ]
+}

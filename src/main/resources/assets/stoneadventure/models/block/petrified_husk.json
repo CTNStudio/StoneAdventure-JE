@@ -2,40 +2,13 @@
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
 	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
 	"texture_size": [64, 64],
 	"textures": {
-		"1": "block/stone",
+		"1": "stoneadventure:block/petrified_husk",
 		"particle": "block/stone"
 	},
 	"elements": [
-		{
-			"name": "rightLeg",
-			"from": [4.1, 0, 1.5],
-			"to": [8.1, 4, 13.5],
-			"rotation": {"angle": 0, "axis": "y", "origin": [1.9, 1, 4]},
-			"faces": {
-				"north": {"uv": [3, 3, 4, 4], "texture": "#1"},
-				"east": {"uv": [0, 3, 3, 4], "texture": "#1"},
-				"south": {"uv": [7, 3, 8, 4], "texture": "#1"},
-				"west": {"uv": [4, 3, 7, 4], "texture": "#1"},
-				"up": {"uv": [4, 3, 3, 0], "texture": "#1"},
-				"down": {"uv": [5, 0, 4, 3], "texture": "#1"}
-			}
-		},
-		{
-			"name": "rightPants",
-			"from": [3.85, -0.25, 1.5],
-			"to": [8.35, 4.25, 14],
-			"rotation": {"angle": 0, "axis": "y", "origin": [1.9, 1, 4]},
-			"faces": {
-				"north": {"uv": [3, 3, 4, 4], "texture": "#1"},
-				"east": {"uv": [0, 3, 3, 4], "texture": "#1"},
-				"south": {"uv": [7, 3, 8, 4], "texture": "#1"},
-				"west": {"uv": [4, 3, 7, 4], "texture": "#1"},
-				"up": {"uv": [4, 3, 3, 0], "texture": "#1"},
-				"down": {"uv": [5, 0, 4, 3], "texture": "#1"}
-			}
-		},
 		{
 			"name": "leftLeg",
 			"from": [8.1, 0, 1.5],
@@ -64,8 +37,8 @@
 		},
 		{
 			"name": "body",
-			"from": [4, -1.1334, 11.77999],
-			"to": [12, 10.8666, 15.77999],
+			"from": [4, -1.29191, 9.54955],
+			"to": [12, 10.70809, 13.54955],
 			"rotation": {"angle": -22.5, "axis": "x", "origin": [0, 0, 0]},
 			"faces": {
 				"north": {"uv": [5, 5, 7, 8], "texture": "#1"},
@@ -78,8 +51,8 @@
 		},
 		{
 			"name": "leftArm",
-			"from": [0, 4, 8],
-			"to": [4, 16, 12],
+			"from": [0, 3, 6],
+			"to": [4, 15, 10],
 			"faces": {
 				"north": {"uv": [9, 13, 10, 16], "texture": "#1"},
 				"east": {"uv": [8, 13, 9, 16], "texture": "#1"},
@@ -91,8 +64,8 @@
 		},
 		{
 			"name": "leftSleeve",
-			"from": [-0.25, 3.75, 7.75],
-			"to": [4.25, 16.25, 12.25],
+			"from": [-0.25, 2.75, 5.75],
+			"to": [4.25, 15.25, 10.25],
 			"faces": {
 				"north": {"uv": [13, 13, 14, 16], "texture": "#1"},
 				"east": {"uv": [12, 13, 13, 16], "texture": "#1"},
@@ -104,8 +77,8 @@
 		},
 		{
 			"name": "rightArm",
-			"from": [12, 3, 8],
-			"to": [16, 15, 12],
+			"from": [12, 2, 6],
+			"to": [16, 14, 10],
 			"faces": {
 				"north": {"uv": [11, 5, 12, 8], "texture": "#1"},
 				"east": {"uv": [10, 5, 11, 8], "texture": "#1"},
@@ -117,8 +90,8 @@
 		},
 		{
 			"name": "rightSleeve",
-			"from": [11.75, 3.75, 7.75],
-			"to": [16.25, 16.25, 12.25],
+			"from": [11.75, 2.75, 5.75],
+			"to": [16.25, 15.25, 10.25],
 			"faces": {
 				"north": {"uv": [11, 9, 12, 12], "texture": "#1"},
 				"east": {"uv": [10, 9, 11, 12], "texture": "#1"},
@@ -130,8 +103,8 @@
 		},
 		{
 			"name": "jacket",
-			"from": [3.75, -1.3834, 11.52999],
-			"to": [12.25, 11.1166, 16.02999],
+			"from": [3.75, -1.54191, 9.29955],
+			"to": [12.25, 10.95809, 13.79955],
 			"rotation": {"angle": -22.5, "axis": "x", "origin": [0, 0, 0]},
 			"faces": {
 				"north": {"uv": [1, 1, 3, 4], "texture": "#1"},
@@ -140,6 +113,32 @@
 				"west": {"uv": [3, 1, 4, 4], "texture": "#1"},
 				"up": {"uv": [3, 1, 1, 0], "texture": "#1"},
 				"down": {"uv": [5, 0, 3, 1], "texture": "#1"}
+			}
+		},
+		{
+			"name": "leftLeg",
+			"from": [3.1, 0, 1.5],
+			"to": [7.1, 4, 13.5],
+			"faces": {
+				"north": {"uv": [7, 15, 8, 16], "texture": "#1"},
+				"east": {"uv": [4, 15, 7, 16], "texture": "#1"},
+				"south": {"uv": [11, 15, 12, 16], "texture": "#1"},
+				"west": {"uv": [8, 15, 11, 16], "texture": "#1"},
+				"up": {"uv": [8, 15, 7, 12], "texture": "#1"},
+				"down": {"uv": [9, 12, 8, 15], "texture": "#1"}
+			}
+		},
+		{
+			"name": "leftPants",
+			"from": [2.85, -0.25, 1.5],
+			"to": [7.35, 4.25, 14],
+			"faces": {
+				"north": {"uv": [3, 15, 4, 16], "texture": "#1"},
+				"east": {"uv": [0, 15, 3, 16], "texture": "#1"},
+				"south": {"uv": [7, 15, 8, 16], "texture": "#1"},
+				"west": {"uv": [4, 15, 7, 16], "texture": "#1"},
+				"up": {"uv": [4, 15, 3, 12], "texture": "#1"},
+				"down": {"uv": [5, 12, 4, 15], "texture": "#1"}
 			}
 		}
 	],
@@ -179,36 +178,19 @@
 	},
 	"groups": [
 		{
-			"name": "rightLeg",
-			"origin": [1.9, 1, 4],
-			"rotation": [90, 0, 0],
-			"scope": 0,
-			"color": 2,
-			"children": [
-				0,
-				{
-					"name": "rightPants",
-					"origin": [1.9, 1, 4],
-					"scope": 0,
-					"color": 3,
-					"children": [1]
-				}
-			]
-		},
-		{
 			"name": "leftLeg",
 			"origin": [-1.9, 2, 2],
 			"rotation": [90, 0, 0],
 			"scope": 0,
 			"color": 0,
 			"children": [
-				2,
+				0,
 				{
 					"name": "leftPants",
 					"origin": [-1.9, 2, 2],
 					"scope": 0,
 					"color": 1,
-					"children": [3]
+					"children": [1]
 				}
 			]
 		},
@@ -225,7 +207,7 @@
 					"scope": 0,
 					"color": 2,
 					"children": [
-						4,
+						2,
 						{
 							"name": "leftArm",
 							"origin": [-5, 14, 4],
@@ -233,13 +215,13 @@
 							"scope": 0,
 							"color": 3,
 							"children": [
-								5,
+								3,
 								{
 									"name": "leftSleeve",
 									"origin": [-5, 14, 4],
 									"scope": 0,
 									"color": 4,
-									"children": [6]
+									"children": [4]
 								},
 								{
 									"name": "leftItem",
@@ -257,13 +239,13 @@
 							"scope": 0,
 							"color": 6,
 							"children": [
-								7,
+								5,
 								{
 									"name": "rightSleeve",
 									"origin": [5, 14, 4],
 									"scope": 0,
 									"color": 7,
-									"children": [8]
+									"children": [6]
 								},
 								{
 									"name": "rightItem",
@@ -279,9 +261,26 @@
 							"origin": [0, 16, 4],
 							"scope": 0,
 							"color": 9,
-							"children": [9]
+							"children": [7]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "leftLeg",
+			"origin": [-1.9, 2, 2],
+			"rotation": [90, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				8,
+				{
+					"name": "leftPants",
+					"origin": [-1.9, 2, 2],
+					"scope": 0,
+					"color": 1,
+					"children": [9]
 				}
 			]
 		}

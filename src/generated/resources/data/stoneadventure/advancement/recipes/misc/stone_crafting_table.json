@@ -37,11 +37,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "item.stonecraft.stone_star": {
+    "item.stoneadventure.stone_star": {
       "conditions": {
         "items": [
           {
-            "items": "stonecraft:stone_star"
+            "items": "stoneadventure:stone_star"
           }
         ]
       },
@@ -54,7 +54,7 @@
       "block.stoneadventure.stone_crafting_table",
       "block.stonecraft.compressed_cobblestone_lv3",
       "block.minecraft.crafting_table",
-      "item.stonecraft.stone_star"
+      "item.stoneadventure.stone_star"
     ]
   ],
   "rewards": {

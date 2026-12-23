@@ -10,7 +10,17 @@
     },
     {
       "type": "text",
-      "text": "三种因素会改变速度：$(br2)$(li)§b石油§r：每 8 tick 增加 1 点，约 2 分钟满值；$(br)$(li)§b石化药水§r：把间隔再压到 4 tick，约 1 分钟；$(br)$(li)§b石化珠§r：命中时直接施加石化值或加速效果。$(br2)离开危险源、进入保护状态或成功挣脱，都会让增长暂停；但已经积累的进度不会自动消失。"
+      "text": "三种因素会改变速度：$(br2)$(li)§b石油§r：每 8 tick 增加 1 点，约 2 分钟满值；$(br)$(li)§b石化药水§r：把间隔再压到 4 tick，约 1 分钟；$(br)$(li)§b镶髓石珠·石化§r：命中时施加石化侵蚀或直接推高石化值。$(br2)离开危险源、进入保护状态或成功挣脱，都会让增长暂停；但已经积累的进度不会自动消失。"
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:workshop/inlaid_essence_bead",
+        "stoneadventure:petrification/unpetrified",
+        "stoneadventure:petrification/struggle"
+      ],
+      "title": "继续阅读",
+      "text": "石化与不石两支词条都已并入「镶髓石珠」；不石药水见「不石药水」，挣脱流程见「挣扎与脱困」。"
     }
   ],
   "priority": true

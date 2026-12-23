@@ -78,9 +78,16 @@ public class SaI18ZhHk extends LanguageProvider {
 		add(SaCreativeModeTabs.STONE_ADVENTURE, "磐石之旅");
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "磐石之旅-石化方塊");
 		add(SaItems.STONE_HEART.get(), "石心");
+		add("lore.stoneadventure.stone_heart_level", "石心等級：%s");
+		add(SaItems.STONE_STAR.get(), "石之星");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "究極壓縮石劍 ACT1");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "究極壓縮石劍 ACT2");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "究極壓縮石劍 ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "深淵石之星");
 		add(SaItems.NETHER_STONE_STAR.get(), "熔火石之星");
 		add(SaItems.END_STONE_STAR.get(), "終末石之星");
+		add(SaItems.GLASSROCK_SHARD.get(), "琉璃碎片");
+		add(SaItems.ABYSS_GLASSROCK_SHARD.get(), "深淵琉璃殘片");
 		add(SaItems.BUDDING_STONE.get(), "新生之石");
 		add(SaItems.SACRIFICIAL_BLADE.get(), "獻祭短刀");
 		add(SaItems.VEILED_STONE.get(), "藏生之石");
@@ -122,6 +129,14 @@ public class SaI18ZhHk extends LanguageProvider {
 		add(SaItems.INLAID_ESSENCE_BEAD_SUNDER.get(), "鑲髓石珠·§4破甲§r");
 		add(SaItems.INLAID_ESSENCE_BEAD_DAZE.get(), "鑲髓石珠·§8致盲§r");
 		add(SaBlocks.STONE_TOTEM_DOLL.get(), "石之圖騰模型");
+		add(SaBlocks.VOLCANIC_ROCK.get(), "火山岩");
+		add(SaBlocks.COOLED_VOLCANIC_ROCK.get(), "冷卻火山岩");
+		add(SaBlocks.MOLTEN_VOLCANIC_ROCK.get(), "熔融火山岩");
+		add(SaBlocks.PUMICE.get(), "浮石");
+		add(SaBlocks.RED_SCORIA.get(), "紅火山渣");
+		add(SaBlocks.VOLCANIC_ASH_BLOCK.get(), "火山灰塊");
+		add(SaBlocks.VOLCANIC_VENT.get(), "火山口");
+		add(SaItems.VOLCANIC_ASH.get(), "火山灰");
 		//endregion
 
 		//region 药水
@@ -167,7 +182,7 @@ public class SaI18ZhHk extends LanguageProvider {
 		add(SaEntityTypes.SNATCHER.get(), "掠寶者");
 		add(SaEntityTypes.SPIRE_REMNANT.get(), "高塔餘裔");
 		add(SaEntityTypes.STONE_FISSURING_HUSK.get(), "迸裂石殼");
-		add(SaEntityTypes.ABYSSAL_SENTINEL.get(), "深淵守衛");
+		add(SaEntityTypes.ABYSS_BEAST.get(), "深淵獸");
 		add(SaEntityTypes.ABYSS_WORM.get(), "深淵蠕蟲");
 		add(SaEntityTypes.ABYSS_EYE.get(), "深淵之眼");
 		//endregion
@@ -176,7 +191,7 @@ public class SaI18ZhHk extends LanguageProvider {
 		add(SaItems.ABYSS_WORM_SPAWN_EGG.get(), "深淵蠕蟲刷怪蛋");
 		add(SaItems.ABYSS_EYE_SPAWN_EGG.get(), "深淵之眼刷怪蛋");
 		add(SaItems.SPIRE_REMNANT_SPAWN_EGG.get(), "高塔餘裔刷怪蛋");
-		add(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(), "深淵守衛刷怪蛋");
+		add(SaItems.ABYSS_BEAST_SPAWN_EGG.get(), "深淵獸刷怪蛋");
 		add(SaItems.STONE_GUARD_SPAWN_EGG.get(), "石頭守衛刷怪蛋");
 		add(SaItems.SCULK_STATUE_SPAWN_EGG.get(), "幽匿石像刷怪蛋");
 		add(SaItems.MOSSY_STONE_GUARD_SPAWN_EGG.get(), "苔石守衛刷怪蛋");
@@ -202,7 +217,12 @@ public class SaI18ZhHk extends LanguageProvider {
 		add(SaItems.PALE_MARTYR_SPAWN_EGG.get(), "白衣的殉道者刷怪蛋");
 		//endregion
 
-		//region 音效字幕
+		//region 群系
+	add("biome.stoneadventure.volcanic_fields", "火山原野");
+	add("biome.stoneadventure.deep_erosion", "深度侵蝕");
+	//endregion
+
+	//region 音效字幕
 		addEntitySubtitles("stone_guard", "石頭守衛");
 		addEntitySubtitles("mossy_stone_guard", "苔石守衛");
 		addSubtitle("stone_transform", "石頭守衛轉化");
@@ -255,6 +275,7 @@ public class SaI18ZhHk extends LanguageProvider {
 		add("stoneadventure.pale_martyr.binding_hint_low", "達到 55 級後再次右鍵石化遺骸");
 		add("stoneadventure.pale_martyr.binding_hud", "遺骸共鳴 · 白衣的殉道者");
 		add("stoneadventure.pale_martyr.binding_started", "石化遺骸已與你共鳴，再次右鍵即可召喚");
+		add("stoneadventure.abyss_eye.sky_gaze", "千目懸空");
 		add("stoneadventure.pale_martyr.phase2", "白衣的殉道者撕開了自己的軀殼");
 		add("stoneadventure.pale_martyr.seal_claimed", "七兆印石已認你為主");
 		add("stoneadventure.petrified_husk.awaken", "石化遺骸甦醒了");
@@ -286,6 +307,7 @@ public class SaI18ZhHk extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "沉沒古石祭壇");
 		addEntitySubtitles("pale_martyr", "白衣的殉道者");
 		addEntitySubtitles("pale_martyr_shard", "殉道者碎片");
+		addAdvancement("stone_adventure/ach/ultimate_sword", "究極石中劍", "得到終極壓縮石劍");
 		//endregion
 
 	}

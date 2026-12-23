@@ -53,7 +53,7 @@ public class SaClientExtensions {
 			SaItems.SCULK_STATUE_SPAWN_EGG.get(),
 			SaItems.SPIRE_REMNANT_SPAWN_EGG.get(),
 			SaItems.SNATCHER_SPAWN_EGG.get(),
-			SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(),
+			SaItems.ABYSS_BEAST_SPAWN_EGG.get(),
 			SaItems.PALE_MARTYR_SPAWN_EGG.get()
 		);
 	}

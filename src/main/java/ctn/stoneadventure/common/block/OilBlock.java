@@ -1,6 +1,6 @@
 package ctn.stoneadventure.common.block;
 
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import ctn.stoneadventure.init.SaFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -20,7 +20,7 @@ public class OilBlock extends LiquidBlock {
 	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
 		super.entityInside(state, level, pos, entity);
 		if (!level.isClientSide() && entity instanceof LivingEntity living) {
-			SaPetrificationEvents.onOilContact(living, living.tickCount);
+			SaPetrificationState.onOilContact(living);
 		}
 	}
 }

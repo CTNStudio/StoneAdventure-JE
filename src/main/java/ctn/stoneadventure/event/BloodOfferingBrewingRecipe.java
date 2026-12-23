@@ -1,7 +1,6 @@
 package ctn.stoneadventure.event;
 
 import ctn.stoneadventure.init.SaItems;
-import ctn.stonecraft.init.ScItems;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.brewing.IBrewingRecipe;
 
@@ -14,7 +13,7 @@ public class BloodOfferingBrewingRecipe implements IBrewingRecipe {
 
 	@Override
 	public boolean isIngredient(ItemStack ingredient) {
-		return ingredient.is(ScItems.STONE_STAR.get());
+		return ingredient.is(SaItems.STONE_STAR.get());
 	}
 
 	@Override

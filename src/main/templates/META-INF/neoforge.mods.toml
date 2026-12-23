@@ -20,7 +20,6 @@ versionRange = "[1.0.5,)"
 ordering = "AFTER"
 side = "BOTH"
 
-# 磐石大典使用 Patchouli 的数据驱动手册；未安装时模组仍可正常加载，仅手册不可用。
 [[dependencies.${mod_id}]]
 modId = "patchouli"
 type = "optional"

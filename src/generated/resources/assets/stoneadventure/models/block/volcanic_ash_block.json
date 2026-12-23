@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "stoneadventure:block/volcanic_ash_block_top",
+    "east": "stoneadventure:block/volcanic_ash_block_side",
+    "north": "stoneadventure:block/volcanic_ash_block_side",
+    "particle": "stoneadventure:block/volcanic_ash_block_side",
+    "south": "stoneadventure:block/volcanic_ash_block_side",
+    "up": "stoneadventure:block/volcanic_ash_block_top",
+    "west": "stoneadventure:block/volcanic_ash_block_side"
+  }
+}

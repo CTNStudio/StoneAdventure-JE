@@ -1,0 +1,36 @@
+{
+  "name": "Prologue · The Seeker Reborn",
+  "icon": "minecraft:cobblestone",
+  "category": "stoneadventure:chronicle",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lStone Craft§r$(br2)The beginning and the end of the story."
+    },
+    {
+      "type": "text",
+      "text": "§lArt of Conversion§r$(br2)Too much waste stone in your inventory? Use the Stone Convert Table to turn it into cobblestone.$(br2)Newly awakened, you learn how to turn waste stone into cobblestone."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Armor§r$(br2)Craft stone armor from cobblestone.$(br2)Submittable items: Stone Helmet, Stone Chestplate, Stone Leggings, or Stone Boots.$(br2)Mend my stone armor, that we may march as one."
+    },
+    {
+      "type": "text",
+      "text": "§lCompressed Stone Hammer§r$(br2)A new tool that combines the mining of a pickaxe and the damage of a sword. Although it gets heavier as its level increases.$(br2)The heavier the stone, the deeper the blow."
+    },
+    {
+      "type": "text",
+      "text": "§lObtain Stone Nuggets§r$(br2)A throwable trinket, obtained by smelting vanilla stone tools.$(br2)Even a stone chip, once thrown, can wound."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Tongbao§r$(br2)Craft Stone Coins from stone and stone essence.$(br2)Stone Wandering Traders trade in the currency made from this very stone. It has been so since long ago."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Food§r$(br2)Craft Stone Food from 8 cobblestone and one food item.$(br2)Take stone as your grain, wondrous results may follow."
+    }
+  ]
+}

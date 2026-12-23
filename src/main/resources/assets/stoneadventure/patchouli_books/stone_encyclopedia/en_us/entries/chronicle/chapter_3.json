@@ -1,0 +1,44 @@
+{
+  "name": "Chapter 2 · The Dark Slumber",
+  "icon": "stoneadventure:stone_star",
+  "category": "stoneadventure:chronicle",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lHead Debris§r$(br2)Defeat the Elder Stone Guardian to obtain Head Debris.$(br2)Calamity, calamity drove the exiled warrior to leave his final relic in the Nether."
+    },
+    {
+      "type": "text",
+      "text": "§lHead Shard§r$(br2)Craft Head Shards from Head Debris.$(br2)The warriors gave everything. Even with their bodies turned to stone, their lifetime's fighting spirit never wavered."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Star§r$(br2)Craft this precious item from Level 3 Compressed Cobblestone and a Nether Star at the Stone Crafting Table.$(br2)It is the crystallized craft of our forebears. Countless souls sought it all their lives; countless gave their lives for it."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Crafting Table§r$(br2)Craft from Level 3 Compressed Cobblestone, a Stone Star and a crafting table. The Stone Crafting Table can make more advanced items.$(br2)The King said: \"Having offered this craft of his own accord, it ought to be prized. Bestow ten thousand strings of coins to commend his merit.\""
+    },
+    {
+      "type": "text",
+      "text": "§lCompressed Cobblestone Level 4§r$(br2)At the Stone Crafting Table, combine nine Level 3 Compressed Cobblestones into one Level 4 Compressed Cobblestone.$(br2)Even ancient civilizations struggled to reach such heights; only the technological outburst at the dynasty's end brought this stone into being."
+    },
+    {
+      "type": "text",
+      "text": "§lCompressed Cobblestone Level 5§r$(br2)At the Stone Crafting Table, combine nine Level 4 Compressed Cobblestones into one Level 5 Compressed Cobblestone.$(br2)The last glimpse of a vanished civilization now sees the light of day again."
+    },
+    {
+      "type": "text",
+      "text": "§lLevel 5 Compressed Stone Sword§r$(br2)Craft the Level 5 Compressed Stone Sword at a crafting table.$(br2)A replica of the King's own blade."
+    },
+    {
+      "type": "text",
+      "text": "§lStone Hodgepodge§r$(br2)Craft Stone Hodgepodge at the Stone Crafting Table.$(br2)The essence of every stone food, condensed into one."
+    },
+    {
+      "type": "text",
+      "text": "§lLevel 5 Compressed Stone Armor§r$(br2)Craft any piece of Level 5 Compressed Stone Armor.$(br2)Impenetrable in every respect."
+    }
+  ]
+}

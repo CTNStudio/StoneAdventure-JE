@@ -2,15 +2,24 @@
   "name": "Three Bosses",
   "icon": "stoneadventure:stone_totem_doll",
   "category": "stoneadventure:bestiary",
-  "sortnum": 4,
+  "sortnum": 7,
   "pages": [
     {
-      "type": "text",
-      "text": "§lThe Stone Totem§r$(br2)The first boss of the Stone World. It begins in a shell form, then cycles through the Thorn Marsh, War Frenzy, Barren, and End forms. Each change raises its health and attack.$(br2)The summoning rite: draw blood with the Sacrificial Blade → Blood Bottle → Ersatz Blood Vial → brew with a Stone Star into a Blood Rite Vial → right-click the Blood Rite Pillar.$(br2)Defeating it unlocks the Stone Tide."
+      "type": "spotlight",
+      "item": "stoneadventure:stone_totem_doll",
+      "text": "The §bStone Totem§r has §b300 health§r and §b6 attack§r. It is the first boss of the Stone-Invaded World. Its initial shell only takes damage from a §bpickaxe§r. When it is reduced to about §b20 health§r (0 on Easy), it enters phase one, raises its max health, and rotates through Thorn Marsh, War Frenzy, Barren, and End.$(br2)Each rotation lasts about §b20 seconds§r; it is briefly invulnerable and heals during the change."
     },
     {
       "type": "text",
-      "text": "§lThe Pale Martyr§r$(br2)Summoned from the §bPetrified Husk§r. At §blevel 55§r, right-click the husk again to wake it.$(br2)In its second phase it tears open its own shell and releases Martyr Shards. It drops the §bSeptem Seal Stone§r.$(br2)§lThe Spire Remnant§r$(br2)The guardian at the top of the Stone Battle Tower. It drops a §bStone Heart§r, and its second phase moves faster and takes less damage."
+      "text": "The four forms specialize:$(br2)$(li)§bThorn Marsh§r: summons Mossy Stone Guards, uses fangs and poison;$(br)$(li)§bWar Frenzy§r: summons Molten Stone Puppets, fireballs, knockback, and area damage;$(br)$(li)§bBarren§r: summons Sandstone Guards, applies Blindness and Hunger;$(br)$(li)§bEnd§r: summons Stone Puppets and spits dragon fireballs.$(br2)Defeating it unlocks the Stone Tide."
+    },
+    {
+      "type": "text",
+      "text": "The §bPale Martyr§r has §b360 health§r, §b8 armor§r, and §b14 attack§r. In phase one it hides inside its shell and is invulnerable, surrounded by §b7 Martyr Shards§r. Each shard has §b50 health§r, and about thirty percent are sonic shards. Destroy all shards to tear the shell open; it enters phase two at full health.$(br2)In phase two it teleports, uses a sonic attack for §b8 magic damage§r plus Darkness and Slowness, and occasionally arranges the shards in a ring before pulling them in."
+    },
+    {
+      "type": "text",
+      "text": "The §bSpire Remnant§r has §b150 health§r and §b8 attack§r, and is fire immune. At §b50–65% health§r it enters a rage: attack and speed rise, and incoming damage falls by §b25–40%§r. It throws fireballs, summons Stone Blocks, shockwaves, and blink strikes; in phase two it adds disintegration spikes and rockfall.$(br2)It always drops a §bStone Heart§r, but only to the player who lands the kill."
     }
   ]
 }

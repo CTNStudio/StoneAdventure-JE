@@ -31,6 +31,31 @@ public class SaBlockModel extends BlockStateProvider {
 		blockItems(SaBlocks.ABYSS_ORE);
 		blockItems(SaBlocks.DEEPSLATE_ABYSS_ORE);
 		blockItems(SaBlocks.GLASSROCK_BLOCK);
+		simpleBlockWithItem(SaBlocks.VOLCANIC_ROCK.get(), cubeAll(SaBlocks.VOLCANIC_ROCK.get()));
+		simpleBlockWithItem(SaBlocks.COOLED_VOLCANIC_ROCK.get(), cubeAll(SaBlocks.COOLED_VOLCANIC_ROCK.get()));
+		simpleBlockWithItem(SaBlocks.MOLTEN_VOLCANIC_ROCK.get(), cubeAll(SaBlocks.MOLTEN_VOLCANIC_ROCK.get()));
+		simpleBlockWithItem(SaBlocks.PUMICE.get(), cubeAll(SaBlocks.PUMICE.get()));
+		simpleBlockWithItem(SaBlocks.RED_SCORIA.get(), cubeAll(SaBlocks.RED_SCORIA.get()));
+		ModelFile volcanicAshBlockModel = models().cube(
+			"volcanic_ash_block",
+			modLoc("block/volcanic_ash_block_top"),
+			modLoc("block/volcanic_ash_block_top"),
+			modLoc("block/volcanic_ash_block_side"),
+			modLoc("block/volcanic_ash_block_side"),
+			modLoc("block/volcanic_ash_block_side"),
+			modLoc("block/volcanic_ash_block_side")
+		).texture("particle", modLoc("block/volcanic_ash_block_side"));
+		simpleBlockWithItem(SaBlocks.VOLCANIC_ASH_BLOCK.get(), volcanicAshBlockModel);
+		ModelFile volcanicVentModel = models().cube(
+			"volcanic_vent",
+			modLoc("block/volcanic_rock"),
+			modLoc("block/volcanic_vent_top"),
+			modLoc("block/volcanic_rock"),
+			modLoc("block/volcanic_rock"),
+			modLoc("block/volcanic_rock"),
+			modLoc("block/volcanic_rock")
+		).texture("particle", modLoc("block/volcanic_rock"));
+		simpleBlockWithItem(SaBlocks.VOLCANIC_VENT.get(), volcanicVentModel);
 		summonerBlock(SaBlocks.STONE_SUMMONER, "stone_summoner_front");
 		summonerBlock(SaBlocks.STONE_SUMMONER_ACTIVATED, "activated_stone_summoner_front");
 		logBlock((RotatedPillarBlock)SaBlocks.PETRIFIED_OAK_LOG.get());

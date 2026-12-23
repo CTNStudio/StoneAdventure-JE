@@ -7,7 +7,7 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:stone_essence",
-      "text": "§bStone Essence§r is the foundation of every stone workshop.$(br2)Mine §bStone Essence Ore§r or §bDeepslate Stone Essence Ore§r for §bRaw Stone Essence§r, then smelt or blast it into Stone Essence.$(br2)Nine Stone Essence compress into one §bStone Essence Crystal§r. Crystals are the heart of the crafting table, smithing table, compass, and Totem of the Unpetrified."
+      "text": "§bStone Essence§r is the foundation of every stone workshop.$(br2)Mine §bStone Essence Ore§r or §bDeepslate Stone Essence Ore§r for §bRaw Stone Essence§r, then smelt or blast it into Stone Essence.$(br2)Nine Stone Essence compress into one §bStone Essence Crystal§r. Crystals are the heart of the crafting table, smithing table, compass, and Unpetrified Totem."
     },
     {
       "type": "smelting",

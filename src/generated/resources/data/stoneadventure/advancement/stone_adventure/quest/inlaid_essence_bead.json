@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/stone_essence_crystal",
+  "criteria": {
+    "stone_adventure/quest/inlaid_essence_bead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:inlaid_essence_bead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/inlaid_essence_bead.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:inlaid_essence_bead"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/inlaid_essence_bead.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/inlaid_essence_bead"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

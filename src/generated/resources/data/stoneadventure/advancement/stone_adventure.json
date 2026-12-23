@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "root": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:stone_star"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure.title"
+    }
+  },
+  "requirements": [
+    [
+      "root"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -15,9 +15,6 @@ group = mod_group_id
 repositories.clear()
 
 repositories {
-    // ModDevGradle 会自动把 https://maven.neoforged.net/releases 和 /mojang-meta 塞进仓库，
-    // 这两个地址（CDN77 节点）在国内基本连不上，会让 createMinecraftArtifacts 一直超时。
-    // 所以先 clear() 掉自动仓库，再换成 ForgeCDN 的等效镜像（国内可直连）。
     maven { url = uri("https://neoforged.forgecdn.net/releases") }
     maven { url = uri("https://neoforged.forgecdn.net/mojang-meta") }
     // 原版库
@@ -25,7 +22,7 @@ repositories {
     // 常用公共库（gson、slf4j、asm 等）
     maven { url = uri("https://maven.aliyun.com/repository/public") }
 
-    // Modrinth（前置 StoneCraft 从这里拿）
+    // Modrinth（磐石大典 Patchouli 从这里拿）
     maven {
         url = uri("https://api.modrinth.com/maven")
         content {
@@ -108,7 +105,7 @@ neoForge {
     }
 }
 
-// StoneCraft 直接用 Modrinth 上的构建产物（maven.modrinth:a6PJ0OR8:98qTWG4n），
+// StoneCraft 直接引用 libs/ 下的本地构建产物，
 // 所以不再需要把前置的源码编进本工程（src/stonecraft 仅保留作参考，不参与构建）。
 sourceSets {
     main {
@@ -124,8 +121,8 @@ configurations {
 
 dependencies {
 
-    // 前置 StoneCraft（Modrinth 坐标，编译与运行都需要）
-    implementation "maven.modrinth:a6PJ0OR8:98qTWG4n"
+    // 前置 StoneCraft（本地构建，放在 libs/ 下；需要更新时直接替换该 jar）
+    implementation files("libs/stonecraft-1.0.7_part2.jar")
 
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"

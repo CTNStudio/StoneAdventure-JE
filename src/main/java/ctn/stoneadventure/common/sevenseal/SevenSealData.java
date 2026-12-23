@@ -1,5 +1,6 @@
 package ctn.stoneadventure.common.sevenseal;
 
+import ctn.stoneadventure.common.advancement.SaAdvancementAwards;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -57,6 +58,8 @@ public final class SevenSealData {
 
 	public static void bind(ServerPlayer player) {
 		grant(player);
+		SaAdvancementAwards.award(player, "quest/seven_curses_seal", "code");
+		SaAdvancementAwards.award(player, "ach/seven_curses_seal_ach", "code");
 		player.displayClientMessage(Component.translatable("stoneadventure.septem.bound_title"), false);
 		player.displayClientMessage(Component.translatable("stoneadventure.septem.bound_body"), false);
 	}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "*": {
+      "item": "stoneadventure:stone_star"
+    },
+    "A": {
+      "item": "stonecraft:compressed_stone_sword_lv5"
+    }
+  },
+  "pattern": [
+    " * ",
+    "*A*",
+    " * "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stoneadventure:ultimate_compressed_stone_sword_act1"
+  }
+}

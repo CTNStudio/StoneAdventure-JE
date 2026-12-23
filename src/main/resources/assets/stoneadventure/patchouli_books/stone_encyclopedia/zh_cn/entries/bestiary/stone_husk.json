@@ -1,0 +1,21 @@
+{
+  "name": "石壳与石像",
+  "icon": "stoneadventure:stone_fissuring_husk_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_fissuring_husk_spawn_egg",
+      "text": "§b迸裂石壳§r有 §b24 点生命§r、§b5 点攻击§r，攻击附带缓慢。它会追着目标靠近，在距旅者约 §b1 格§r 时开始引信，约 §b1.4–3 秒§r 后爆炸，威力随难度提高。$(br2)水能暂时压住引信；被攻击或死亡时，它会掉出§b石块§r。"
+    },
+    {
+      "type": "text",
+      "text": "§b石块§r只有 §b6 点生命§r、§b1 点攻击§r，是迸裂石壳留下的短暂小怪；它会缓慢挪动、攻击，并间歇僵直。$(br2)§b幽匿石像§r有 §b20 点生命§r，不能移动，也不能被推动；当旅者进入 §b12–20 格§r 且与它对视时，它会苏醒，每 §b8–15 秒§r 召唤 §b1–2 只石头傀儡§r。"
+    },
+    {
+      "type": "text",
+      "text": "幽匿石像离开视野或旅者退到 §b14–22 格§r 外会重新沉睡。$(br2)石像召唤出两只以上傀儡时，先退到掩体后清傀儡，再拆石像；否则石像会持续补兵。$(br2)迸裂石壳怕水，幽匿石像怕远程。"
+    }
+  ]
+}

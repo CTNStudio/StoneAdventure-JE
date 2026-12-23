@@ -9,9 +9,10 @@ import ctn.stoneadventure.common.item.PotionOfCorruptionItem;
 import ctn.stoneadventure.common.item.SacrificialBladeItem;
 import ctn.stoneadventure.common.item.SeptemSealStoneItem;
 import ctn.stoneadventure.common.item.StoneEncyclopediaItem;
+import ctn.stoneadventure.common.item.StoneHeartItem;
+import ctn.stoneadventure.common.item.SpawnEgg.AbyssBeastSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.AbyssEyeSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.AbyssWormSpawnEggItem;
-import ctn.stoneadventure.common.item.SpawnEgg.AbyssalSentinelSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.AncientStoneTotemSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.DeepslateStoneGuardSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.DeepslateStoneShooterSpawnEggItem;
@@ -37,6 +38,7 @@ import ctn.stoneadventure.common.item.SpawnEgg.StoneVagabondSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.StoneVendorSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.WanderingCollectorSpawnEggItem;
 import ctn.stoneadventure.common.item.TrailCompassItem;
+import ctn.stonecraft.init.ScTiers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -105,6 +107,14 @@ public class SaItems {
 	public static final DeferredItem<BlockItem> PETRIFIED_DARK_OAK_LEAVES = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.PETRIFIED_DARK_OAK_LEAVES);
 	public static final DeferredItem<BlockItem> PETRIFIED_MANGROVE_LEAVES = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.PETRIFIED_MANGROVE_LEAVES);
 	public static final DeferredItem<BlockItem> PETRIFIED_CHERRY_LEAVES = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.PETRIFIED_CHERRY_LEAVES);
+	public static final DeferredItem<BlockItem> VOLCANIC_ROCK = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.VOLCANIC_ROCK);
+	public static final DeferredItem<BlockItem> COOLED_VOLCANIC_ROCK = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.COOLED_VOLCANIC_ROCK);
+	public static final DeferredItem<BlockItem> MOLTEN_VOLCANIC_ROCK = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.MOLTEN_VOLCANIC_ROCK);
+	public static final DeferredItem<BlockItem> PUMICE = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.PUMICE);
+	public static final DeferredItem<BlockItem> RED_SCORIA = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.RED_SCORIA);
+	public static final DeferredItem<BlockItem> VOLCANIC_ASH_BLOCK = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.VOLCANIC_ASH_BLOCK);
+	public static final DeferredItem<BlockItem> VOLCANIC_VENT = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.VOLCANIC_VENT);
+	public static final DeferredItem<Item> VOLCANIC_ASH = registerItem("volcanic_ash");
 	public static final DeferredItem<BlockItem> PETRIFIED_OAK_LOG = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.PETRIFIED_OAK_LOG);
 	public static final DeferredItem<BlockItem> PETRIFIED_OAK_LEAVES = ITEM_REGISTER.registerSimpleBlockItem(SaBlocks.PETRIFIED_OAK_LEAVES);
 	//endregion
@@ -113,8 +123,11 @@ public class SaItems {
 
 	public static final DeferredItem<Item> STONE_HEART = ITEM_REGISTER.registerItem(
 		"stone_heart",
-		Item::new,
-		new Properties().food(FoodPropertiesBuilder.foodBuilder().nutrition(10).saturation(12.0F).alwaysEdible().eatSeconds(1.4F).build()).rarity(Rarity.RARE)
+		StoneHeartItem::new,
+		new Properties()
+			.food(FoodPropertiesBuilder.foodBuilder().nutrition(10).saturation(12.0F).alwaysEdible().eatSeconds(1.4F).build())
+			.rarity(Rarity.RARE)
+			.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("lore.stoneadventure.stone_heart_level", 0))))
 	);
 	public static final DeferredItem<Item> BLOOD_BOTTLE = ITEM_REGISTER.register(
 		"blood_bottle",
@@ -134,12 +147,27 @@ public class SaItems {
 		)
 	);
 	public static final DeferredItem<Item> BLOOD_OFFERING_VIAL = registerItem("blood_offering_vial", new Properties().stacksTo(1).fireResistant());
+	public static final DeferredItem<Item> STONE_STAR = registerItem("stone_star", new Properties().rarity(Rarity.RARE));
 	public static final DeferredItem<Item> ABYSS_STONE_STAR = registerItem("abyss_stone_star", new Properties().rarity(Rarity.RARE));
 	public static final DeferredItem<Item> NETHER_STONE_STAR = registerItem("nether_stone_star", new Properties().rarity(Rarity.RARE));
 	public static final DeferredItem<Item> END_STONE_STAR = registerItem("end_stone_star", new Properties().rarity(Rarity.RARE));
+	public static final DeferredItem<Item> GLASSROCK_SHARD = registerItem("glassrock_shard");
+	public static final DeferredItem<Item> ABYSS_GLASSROCK_SHARD = registerItem("abyss_glassrock_shard");
 	public static final DeferredItem<Item> BUDDING_STONE = registerItem("budding_stone", BuddingStoneItem::new);
 	public static final DeferredItem<Item> VEILED_STONE = registerItem("veiled_stone");
 	public static final DeferredItem<Item> SACRIFICIAL_BLADE = registerItem("sacrificial_blade", SacrificialBladeItem::new, new Properties().stacksTo(1));
+	public static final DeferredItem<Item> ULTIMATE_COMPRESSED_STONE_SWORD_ACT1 = registerItem(
+		"ultimate_compressed_stone_sword_act1",
+		properties -> new SwordItem(ScTiers.LV5, properties),
+		new Properties().attributes(SwordItem.createAttributes(ScTiers.LV5, 4, -2.4F)));
+	public static final DeferredItem<Item> ULTIMATE_COMPRESSED_STONE_SWORD_ACT2 = registerItem(
+		"ultimate_compressed_stone_sword_act2",
+		properties -> new SwordItem(ScTiers.LV5, properties),
+		new Properties().attributes(SwordItem.createAttributes(ScTiers.LV5, 7, -2.4F)));
+	public static final DeferredItem<Item> ULTIMATE_COMPRESSED_STONE_SWORD_ACT3 = registerItem(
+		"ultimate_compressed_stone_sword_act3",
+		properties -> new SwordItem(ScTiers.LV5, properties),
+		new Properties().attributes(SwordItem.createAttributes(ScTiers.LV5, 11, -2.4F)));
 	public static final DeferredItem<Item> WITHERED_STONE = registerItem("withered_stone");
 	public static final DeferredItem<Item> HEAD_DEBRIS = registerItem("head_debris");
 	public static final DeferredItem<Item> LAVATIC_REMAINS = registerItem("lavatic_remains");
@@ -236,8 +264,8 @@ public class SaItems {
 	public static final DeferredItem<DeferredSpawnEggItem> WANDERING_COLLECTOR_SPAWN_EGG = ITEM_REGISTER.register(
 		"wandering_collector_spawn_egg", WanderingCollectorSpawnEggItem::new
 	);
-	public static final DeferredItem<DeferredSpawnEggItem> ABYSSAL_SENTINEL_SPAWN_EGG = ITEM_REGISTER.register(
-		"abyssal_sentinel_spawn_egg", AbyssalSentinelSpawnEggItem::new
+	public static final DeferredItem<DeferredSpawnEggItem> ABYSS_BEAST_SPAWN_EGG = ITEM_REGISTER.register(
+		"abyss_beast_spawn_egg", AbyssBeastSpawnEggItem::new
 	);
 	public static final DeferredItem<DeferredSpawnEggItem> PALE_MARTYR_SPAWN_EGG = ITEM_REGISTER.register("pale_martyr_spawn_egg", PaleMartyrSpawnEggItem::new);
 	//endregion

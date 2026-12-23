@@ -45,6 +45,7 @@ public class SaCreativeModeTabs {
 				output.accept(SaItems.STONE_ENCYCLOPEDIA.get());
 			}
 			output.accept(SaItems.SEPTEM_SEAL_STONE.get());
+			output.accept(SaItems.VOLCANIC_ASH.get());
 			output.accept(SaItems.BUDDING_STONE.get());
 			output.accept(SaItems.VEILED_STONE.get());
 			output.accept(SaItems.STONE_HEART.get());
@@ -59,9 +60,12 @@ public class SaCreativeModeTabs {
 			output.accept(SaItems.RAW_STONE_ESSENCE.get());
 			output.accept(SaItems.STONE_ESSENCE.get());
 			output.accept(SaItems.STONE_ESSENCE_CRYSTAL.get());
-			output.accept(SaItems.ABYSS_STONE_STAR.get());
+			output.accept(SaItems.STONE_STAR.get());
+	    	output.accept(SaItems.ABYSS_STONE_STAR.get());
 			output.accept(SaItems.NETHER_STONE_STAR.get());
 			output.accept(SaItems.END_STONE_STAR.get());
+			output.accept(SaItems.GLASSROCK_SHARD.get());
+			output.accept(SaItems.ABYSS_GLASSROCK_SHARD.get());
 			output.accept(SaItems.BLOOD_BOTTLE.get());
 			output.accept(SaItems.ERSATZ_BLOOD_VIAL.get());
 			output.accept(SaItems.BLOOD_OFFERING_VIAL.get());
@@ -111,6 +115,13 @@ public class SaCreativeModeTabs {
 			output.accept(SaItems.ABYSS_ORE.get());
 			output.accept(SaItems.DEEPSLATE_ABYSS_ORE.get());
 			output.accept(SaItems.GLASSROCK_BLOCK.get());
+			output.accept(SaItems.VOLCANIC_ROCK.get());
+			output.accept(SaItems.COOLED_VOLCANIC_ROCK.get());
+			output.accept(SaItems.MOLTEN_VOLCANIC_ROCK.get());
+			output.accept(SaItems.PUMICE.get());
+			output.accept(SaItems.RED_SCORIA.get());
+			output.accept(SaItems.VOLCANIC_ASH_BLOCK.get());
+			output.accept(SaItems.VOLCANIC_VENT.get());
 			output.accept(SaItems.STONE_SUMMONER.get());
 			output.accept(SaItems.STONE_SUMMONER_ACTIVATED.get());
 			output.accept(SaItems.STONE_SMITHING_TABLE.get());
@@ -147,7 +158,7 @@ public class SaCreativeModeTabs {
 			output.accept(SaItems.ANCIENT_STONE_TOTEM_SPAWN_EGG.get());
 			output.accept(SaItems.ABYSS_WORM_SPAWN_EGG.get());
 			output.accept(SaItems.ABYSS_EYE_SPAWN_EGG.get());
-			output.accept(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get());
+			output.accept(SaItems.ABYSS_BEAST_SPAWN_EGG.get());
 			output.accept(SaItems.PALE_MARTYR_SPAWN_EGG.get());
 		}, () -> ((DeferredSpawnEggItem)SaItems.STONE_GUARD_SPAWN_EGG.get()).getDefaultInstance())
 	);

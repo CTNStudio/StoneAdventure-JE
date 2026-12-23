@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/sacrificial_blade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:sacrificial_blade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/sacrificial_blade.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:sacrificial_blade"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/sacrificial_blade.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/sacrificial_blade"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

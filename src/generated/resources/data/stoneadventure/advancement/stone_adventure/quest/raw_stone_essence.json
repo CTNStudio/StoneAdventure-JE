@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/raw_stone_essence": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:raw_stone_essence"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/raw_stone_essence.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:raw_stone_essence"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/raw_stone_essence.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/raw_stone_essence"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

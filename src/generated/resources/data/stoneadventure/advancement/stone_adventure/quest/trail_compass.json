@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/trail_compass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:trail_compass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/trail_compass.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:trail_compass"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/trail_compass.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/trail_compass"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

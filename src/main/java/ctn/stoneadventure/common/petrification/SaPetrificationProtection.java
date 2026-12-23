@@ -2,7 +2,6 @@ package ctn.stoneadventure.common.petrification;
 
 import ctn.stoneadventure.common.component.ForgeData;
 import ctn.stoneadventure.datagen.SaTags;
-import ctn.stoneadventure.event.SaPetrificationEvents;
 import ctn.stoneadventure.init.SaDataComponents;
 import ctn.stoneadventure.init.SaMobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -71,7 +70,7 @@ public final class SaPetrificationProtection {
 		if (!hasUnpetrifiedEffect(player) && !hasUnpetrifiedBead(player)) {
 			return Protection.NONE;
 		}
-		return SaPetrificationEvents.getPercent(player) <= UNPETRIFIED_FULL_LIMIT ? Protection.FULL : Protection.PAUSE;
+		return SaPetrificationState.getPercent(player) <= UNPETRIFIED_FULL_LIMIT ? Protection.FULL : Protection.PAUSE;
 	}
 
 	public static boolean isProtected(LivingEntity entity) {

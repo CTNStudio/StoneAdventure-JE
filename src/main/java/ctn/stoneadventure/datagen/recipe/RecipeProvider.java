@@ -5,6 +5,7 @@ import ctn.stoneadventure.datagen.SaTags;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaItems;
 import ctn.stoneadventure.init.SaPotions;
+import ctn.stonecraft.datagen.ScTags;
 import ctn.stonecraft.init.ScItems;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger.TriggerInstance;
@@ -64,6 +65,13 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		//region 工作台合成配方
 		ShapedBuilder.basicBuilder(
 			output,
+			SaItems.VOLCANIC_ASH_BLOCK,
+			RecipeCategory.BUILDING_BLOCKS,
+			shapedBuilder -> shapedBuilder.define('A', SaItems.VOLCANIC_ASH).pattern("AA").pattern("AA")
+		);
+
+		ShapedBuilder.basicBuilder(
+			output,
 			SaItems.BUDDING_STONE,
 			RecipeCategory.MISC,
 			shapedBuilder -> shapedBuilder.define('F', SaTags.ScItems.BUDDING_STONE_FLOWERS)
@@ -119,7 +127,7 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 			RecipeCategory.MISC,
 			shapedBuilder -> shapedBuilder.define('A', ItemTags.STONE_CRAFTING_MATERIALS)
 				.define('B', Items.SMITHING_TABLE)
-				.define('C', ScItems.STONE_STAR.get())
+				.define('C', SaItems.STONE_STAR.get())
 				.pattern("ACA")
 				.pattern("ABA")
 				.pattern("AAA")
@@ -323,10 +331,59 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 			RecipeCategory.MISC,
 			shapedBuilder -> shapedBuilder.define('A', (ItemLike)((DeferredItem)ScItems.COMPRESSED_COBBLESTONE.get(2)).get())
 				.define('B', Items.CRAFTING_TABLE)
-				.define('C', ScItems.STONE_STAR.get())
+				.define('C', SaItems.STONE_STAR.get())
 				.pattern("ACA")
 				.pattern("ABA")
 				.pattern("AAA")
+		);
+
+		ShapedBuilder.basicBuilder(
+			output,
+			SaItems.STONE_STAR,
+			RecipeCategory.MISC,
+			shapedBuilder -> shapedBuilder.define('*', ScTags.ScItems.COMPRESSED_STONE_MATERIAL_LV5)
+				.pattern(" * ")
+				.pattern("***")
+				.pattern(" * ")
+		);
+		ShapelessBuilder.shaped(
+				getLocation("abyss_glassrock_shard"),
+				RecipeCategory.MISC,
+				new ItemStack(SaItems.ABYSS_GLASSROCK_SHARD.get())
+			)
+			.requires(SaItems.GLASSROCK_SHARD)
+			.requires(Items.ECHO_SHARD)
+			.basicUnlockedBy()
+			.save(output);
+		ShapedBuilder.basicBuilder(
+			output,
+			SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1,
+			RecipeCategory.MISC,
+			shapedBuilder -> shapedBuilder.define('*', SaItems.STONE_STAR.get())
+				.define('A', ScItems.COMPRESSED_STONE_SWORD_LV5.get())
+				.pattern(" * ")
+				.pattern("*A*")
+				.pattern(" * ")
+		);
+		ShapedBuilder.basicBuilder(
+			output,
+			SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2,
+			RecipeCategory.MISC,
+			shapedBuilder -> shapedBuilder.define('*', SaItems.STONE_STAR.get())
+				.define('A', SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get())
+				.pattern(" * ")
+				.pattern("*A*")
+				.pattern(" * ")
+		);
+		ShapedBuilder.basicBuilder(
+			output,
+			SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3,
+			RecipeCategory.MISC,
+			shapedBuilder -> shapedBuilder.define('*', SaItems.STONE_STAR.get())
+				.define('A', SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get())
+				.pattern(" * ")
+				.pattern("*A*")
+				.pattern(" * ")
 		);
 		ShapedBuilder.basicBuilder(
 			output,

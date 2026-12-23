@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:expansion_slab",
-      "text": "The slab family serves only the §bStone Smithing Table§r:$(br2)$(li)§bExpansion Slab§r: adds §b2 trait slots§r, up to three times;$(br)$(li)§bAdvanced Expansion Slab§r: used after three expansions, adds §b3 more slots§r, once only;$(br)$(li)§bSolidified Slab§r: solidifies existing traits so each occupies only §b1 slot§r, freeing space.$(br2)Slabs are not building blocks, and they cannot be used on their own."
+      "text": "The slab family serves only the §bStone Smithing Table§r:$(br2)$(li)§bExpansion Slab§r: adds §b2 trait slots§r, up to three times;$(br)$(li)§bAdvanced Expansion Slab§r: used after three expansions, adds §b3 more slots§r, once only;$(br)$(li)§bSolidified Slab§r: solidifies existing traits so each occupies only §b1 slot§r, freeing space.$(br2)Slabs are used only at the Stone Smithing Table."
     },
     {
       "type": "text",
-      "text": "A tier-four piece starts with §b3 trait slots§r.$(br2)Three expansions bring it to §b9§r, and the Advanced Expansion Slab brings it to §b12§r. Solidifying does not raise the cap; it compresses high-level traits into one slot each.$(br2)Decide which trait path you want before you spend slabs. Stacking them blindly only wastes materials."
+      "text": "A tier-four piece starts with §b3 trait slots§r.$(br2)Three expansions bring it to §b9§r, and the Advanced Expansion Slab brings it to §b12§r. Solidifying compresses high-level traits into one slot each; it does not raise the cap.$(br2)Decide the trait path before spending slabs."
     }
   ]
 }

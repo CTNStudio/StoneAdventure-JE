@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "stoneadventure:item/ultimate_compressed_stone_sword_act1"
+  }
+}

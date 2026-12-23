@@ -29,6 +29,10 @@ public class SaItemModel extends ItemModelProvider {
 	@Override
 	protected void registerModels() {
 		//region 基础物品模型
+		basicItem(SaItems.STONE_STAR.get());
+		handheldItem(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "ultimate_compressed_stone_sword_act1");
+		handheldItem(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "ultimate_compressed_stone_sword_act2");
+		handheldItem(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "ultimate_compressed_stone_sword_act3");
 		basicItem(SaItems.ABYSS_STONE_STAR.get());
 		basicItem(SaItems.END_STONE_STAR.get());
 		basicItem(SaItems.NETHER_STONE_STAR.get());
@@ -63,6 +67,9 @@ public class SaItemModel extends ItemModelProvider {
 		basicItem(SaItems.TRAIL_COMPASS.get());
 		basicItem(SaItems.STONE_ENCYCLOPEDIA.get());
 		basicItem(SaItems.SEPTEM_SEAL_STONE.get());
+		basicItem(SaItems.VOLCANIC_ASH.get());
+		basicItem(SaItems.GLASSROCK_SHARD.get());
+		basicItem(SaItems.ABYSS_GLASSROCK_SHARD.get());
 
 		basicItem(SaItems.BLOOD_BOTTLE.get());
 		basicItem(SaItems.ERSATZ_BLOOD_VIAL.get());
@@ -85,7 +92,7 @@ public class SaItemModel extends ItemModelProvider {
 		basicItem(SaItems.STONE_BLOCK_SPAWN_EGG.get());
 		basicItem(SaItems.WANDERING_COLLECTOR_SPAWN_EGG.get());
 		basicItem(SaItems.STONE_VENDOR_SPAWN_EGG.get());
-		basicItem(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get());
+		basicItem(SaItems.ABYSS_BEAST_SPAWN_EGG.get());
 		basicItem(SaItems.SNATCHER_SPAWN_EGG.get());
 		//endregion
 
@@ -294,6 +301,18 @@ public class SaItemModel extends ItemModelProvider {
 			mod.override().model(createModelFile(itemItem, value)).predicate(predicate, key).end();
 			specialItem(itemItem, value).parent(parent);
 		}
+	}
+
+	/**
+	 * 生成手持物品模型并指定纹理名。
+	 *
+	 * @param item 物品
+	 * @param name 纹理解析名
+	 * @return 物品模型构建器
+	 */
+	public ItemModelBuilder handheldItem(Item item, String name) {
+		return withExistingParent(name, ResourceLocation.withDefaultNamespace("item/handheld"))
+			.texture("layer0", ResourceLocation.fromNamespaceAndPath(SA_ID, "item/" + name));
 	}
 
 	/**

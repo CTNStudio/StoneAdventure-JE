@@ -6,11 +6,21 @@
   "pages": [
     {
       "type": "text",
-      "text": "Petrification is a hidden §b0–100§r scale.$(br2)Once it begins, it rises by 1 every §b20 ticks§r under normal conditions. The cap is maximum health ×15, with a minimum of 300 and a maximum of 3000.$(br2)For a traveler with twenty health, going from zero to full takes about §b5 minutes§r."
+      "text": "Petrification is a hidden §b0–100§r meter.$(br2)Once it starts, it rises by 1 every §b20 ticks§r under normal conditions. The cap is max health ×15, clamped between 300 and 3000.$(br2)For a traveler with 20 health, going from 0 to full takes about §b5 minutes§r."
     },
     {
       "type": "text",
-      "text": "Three things change the speed:$(br2)$(li)§bOil§r: 1 point every 8 ticks, about two minutes to full;$(br)$(li)§bPetrifying Potion§r: shortens the interval to 4 ticks, about one minute;$(br)$(li)§bPetrification Bead§r: applies progress or an acceleration effect on hit.$(br2)Leaving the hazard, entering protection, or breaking free pauses the growth. The progress you already have does not disappear."
+      "text": "Three things change the speed:$(br2)$(li)§bOil§r: 1 point every 8 ticks, about 2 minutes to full;$(br)$(li)§bPetrifying Potion§r: cuts the interval to 4 ticks, about 1 minute;$(br)$(li)§bEssence-Inlaid Bead·Petrification§r: hits apply Petrifying or push the meter upward directly.$(br2)Leaving the hazard, entering a protected state, or breaking free pauses growth; it does not erase what is already there."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:workshop/inlaid_essence_bead",
+        "stoneadventure:petrification/unpetrified",
+        "stoneadventure:petrification/struggle"
+      ],
+      "title": "Continue reading",
+      "text": "The Petrification and Unpetrified beads are now part of Essence-Inlaid Bead. For the potion, see Potion of Unpetrified; for escape, see Struggle and Escape."
     }
   ],
   "priority": true

@@ -6,11 +6,25 @@
   "pages": [
     {
       "type": "text",
-      "text": "The petrification family has three branches:$(br2)$(li)§bPetrifying Potion§r: thick potion + §bEcho Shard§r, making the target petrify five times faster;$(br)$(li)§bPotion of Unpetrified§r: water bottle + §bBudding Stone§r, suppressing petrification for one minute;$(br)$(li)§bPotion of Unpetrification§r: water bottle + §bWithered Stone§r, instantly clearing petrification."
+      "text": "The petrification family has six separate recipes:$(br2)$(li)§bPetrifying Potion§r: water bottle + §bStone Essence§r, 30 seconds, making petrification five times faster;$(br)$(li)§bPotion of Unpetrified§r: water bottle + §bEssence-Inlaid Bead·Unpetrified§r, 1 minute, suppressing petrification;$(br)$(li)§bPotion of Unpetrification§r: water bottle + §bCalcite§r, instantly clearing petrification."
     },
     {
       "type": "text",
-      "text": "Redstone extends the Petrifying and Unpetrified effects. Unpetrification is instant and cannot be extended.$(br2)Splash potions are for rescue; lingering potions are for holding a passage. A spare Unpetrification for a companion is worth more than another sword.$(br2)All of them follow the ordinary brewing rules. No special stand is required."
+      "text": "The other three:$(br2)$(li)§bPotion of Blindness§r: thick potion + §bEcho Shard§r, 20 seconds of Blindness; redstone extends it to 40 seconds;$(br)$(li)§bPotion of Growth§r: water bottle + §bBudding Stone§r, Regeneration and Absorption II for 20 seconds each;$(br)$(li)§bPotion of Corruption§r: water bottle + §bWithered Stone§r, Wither and Poison II for 20 seconds each.$(br2)Redstone only extends Blindness; Petrifying, Unpetrified, and Unpetrification have no extended forms."
+    },
+    {
+      "type": "text",
+      "text": "Splash potions are for rescue; lingering potions hold a passage. Bring a spare Unpetrification for a companion.$(br2)All of them follow ordinary brewing rules. The Blood Offering Bottle uses its own recipe."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:workshop/inlaid_essence_bead",
+        "stoneadventure:petrification/unpetrified",
+        "stoneadventure:petrification/unpetrification"
+      ],
+      "title": "Continue reading",
+      "text": "For the Unpetrified affix, see Essence-Inlaid Bead; for the suppression rules, see Potion of Unpetrified; for the instant clear, see Unpetrification."
     }
   ]
 }

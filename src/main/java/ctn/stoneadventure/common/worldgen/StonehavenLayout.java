@@ -1,6 +1,7 @@
 package ctn.stoneadventure.common.worldgen;
 
 import net.minecraft.server.MinecraftServer;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -19,6 +20,32 @@ public final class StonehavenLayout {
 	/** 边界抖动幅度（格）。 */
 	private static final double WARP = 10.0;
 	private static final double WARP_SCALE = 1.0 / 80.0;
+	/** 火山格子的占比。 */
+	public static final double VOLCANIC_CELL_CHANCE = 0.07;
+	/** 活火山占比，其余是死火山。 */
+	public static final double ACTIVE_VOLCANO_CHANCE = 0.7;
+	private static final ConcurrentHashMap<Long, Boolean> ACTIVE_VOLCANO_CACHE = new ConcurrentHashMap<>();
+
+	/** 指定火山格子是不是活火山。 */
+	public static boolean isActiveVolcano(long cellX, long cellZ) {
+		return isActiveVolcano(cellX, cellZ, seed());
+	}
+
+	/** 指定火山格子是不是活火山；seed 由调用方缓存。 */
+	public static boolean isActiveVolcano(long cellX, long cellZ, long seed) {
+		long key = mix(cellX, cellZ, seed ^ 0x6C8E9CF570932BD5L);
+		Boolean cached = ACTIVE_VOLCANO_CACHE.get(key);
+		if (cached != null) {
+			return cached;
+		}
+		boolean result = hash01(cellX, cellZ, seed ^ 0x2F1B3D5A7C9E8461L, 43) < ACTIVE_VOLCANO_CHANCE;
+		ACTIVE_VOLCANO_CACHE.put(key, result);
+		return result;
+	}
+
+	/** 火山中心离群系边界至少这么远，避免被石油河或邻格切掉半座山。 */
+	public static final double VOLCANIC_BORDER_MARGIN = 100.0;
+	private static final ConcurrentHashMap<Long, Boolean> VOLCANIC_CELL_CACHE = new ConcurrentHashMap<>();
 
 	private static volatile MinecraftServer cachedServer;
 	private static volatile long cachedSeed;
@@ -52,7 +79,11 @@ public final class StonehavenLayout {
 
 	/** 同上，复用传入的 holder，给热循环用。 */
 	public static CellSample sample(int x, int z, CellSample sample) {
-		long seed = seed();
+		return sample(x, z, sample, seed());
+	}
+
+	/** 同上，用调用方缓存的种子，避免高频取种子。 */
+	public static CellSample sample(int x, int z, CellSample sample, long seed) {
 		double wx = x + noise(x * WARP_SCALE, z * WARP_SCALE, seed, 1) * WARP;
 		double wz = z + noise(x * WARP_SCALE, z * WARP_SCALE, seed, 2) * WARP;
 
@@ -117,6 +148,50 @@ public final class StonehavenLayout {
 	public static int biomeIndex(CellSample sample, int count) {
 		long hash = mix(sample.cellX, sample.cellZ, seed() ^ 0x5DEECE66DL);
 		return (int) Math.floorMod(hash, count);
+	}
+
+	/** 这一列所属格子是不是火山格子；和群系索引无关，只由格子坐标决定。 */
+	public static boolean isVolcanicCell(CellSample sample) {
+		return isVolcanicCell(sample.cellX, sample.cellZ);
+	}
+
+	/** 指定格子是不是火山格子。 */
+	public static boolean isVolcanicCell(long cellX, long cellZ) {
+		return isVolcanicCell(cellX, cellZ, seed());
+	}
+
+	/** 指定格子是不是火山格子；seed 由调用方缓存，给热循环用。 */
+	public static boolean isVolcanicCell(long cellX, long cellZ, long seed) {
+		long key = mix(cellX, cellZ, seed ^ 0x2545F4914F6CDD1DL);
+		Boolean cached = VOLCANIC_CELL_CACHE.get(key);
+		if (cached != null) {
+			return cached;
+		}
+		boolean result = hash01(cellX, cellZ, seed ^ 0x7A3C9E1D5B2F8461L, 31) < VOLCANIC_CELL_CHANCE
+			&& centerBorderDistance(cellX, cellZ, seed) > VOLCANIC_BORDER_MARGIN;
+		VOLCANIC_CELL_CACHE.put(key, result);
+		return result;
+	}
+
+	/** 火山中心到最近群系边界的距离。 */
+	private static double centerBorderDistance(long cellX, long cellZ, long seed) {
+		double[] center = new double[2];
+		volcanoCenter(cellX, cellZ, seed, center);
+		CellSample sample = new CellSample();
+		sample((int) Math.floor(center[0]), (int) Math.floor(center[1]), sample, seed);
+		return sample.borderDistance;
+	}
+
+	/** 火山中心（格）：抖动收窄到 0.2 个格子，保证火山锥落在格子内部。 */
+	public static void volcanoCenter(long cellX, long cellZ, double[] out) {
+		volcanoCenter(cellX, cellZ, seed(), out);
+	}
+
+	/** 同上，复用调用方缓存的种子。 */
+	public static void volcanoCenter(long cellX, long cellZ, long seed, double[] out) {
+		double jitter = 0.2;
+		out[0] = (cellX + 0.5 + (hash01(cellX, cellZ, seed, 41) * 2.0 - 1.0) * jitter) * CELL;
+		out[1] = (cellZ + 0.5 + (hash01(cellX, cellZ, seed, 42) * 2.0 - 1.0) * jitter) * CELL;
 	}
 	//endregion
 

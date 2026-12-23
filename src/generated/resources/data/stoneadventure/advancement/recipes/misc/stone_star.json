@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:stone_star"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.stone_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "stonecraft:material/compressed_stone_lv5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#stonecraft:material/compressed_stone_lv5"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.stone_star",
+      "stonecraft:material/compressed_stone_lv5"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:stone_star"
+    ]
+  }
+}

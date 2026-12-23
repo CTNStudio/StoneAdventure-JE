@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "ach/baguette_ach": {
+      "conditions": {
+        "type": "use",
+        "count": 100,
+        "key": "stone_adventure/ach/baguette_ach",
+        "target": "stonecraft:stone_bread"
+      },
+      "trigger": "stoneadventure:quest_count"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/baguette_ach.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_bread"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/baguette_ach.title"
+    }
+  },
+  "requirements": [
+    [
+      "ach/baguette_ach"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

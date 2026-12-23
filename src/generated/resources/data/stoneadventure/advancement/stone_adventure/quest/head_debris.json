@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/head_debris": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:head_debris"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/head_debris.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:head_debris"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/head_debris.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/head_debris"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,16 +1,16 @@
 {
-  "name": "The Stone World",
+  "name": "The Stone-Invaded World",
   "icon": "stonecraft:compressed_cobblestone_lv3",
   "category": "stoneadventure:world",
   "sortnum": 0,
   "pages": [
     {
       "type": "text",
-      "text": "The Stone World is a dimension roofed by sky and floored by layer upon layer of stone. Far below, it sinks into the Deep Dark.$(br2)It runs from §b-64§r to §b320§r. Beds work normally, and there is none of the Nether's scorching heat, but its nights are not gentle.$(br2)It has its own day and night, its own weather, stone-born creatures in the dark, and oil rivers that cut the land into islands."
+      "text": "The Stone-Invaded World is a dimension much like the Overworld: it has sky, day and night, weather, and working beds; it runs from §b-64§r to §b320§r.$(br2)Several special forces have eroded it over time; cobblestone has become its soil, and oil has become its rivers.$(br2)Petrification starts at the fingers and climbs slowly through the body. Find a way out before the stone closes."
     },
     {
       "type": "text",
-      "text": "The depths of the Stone World are not another cave system; they are the Deep Dark.$(br2)The deeper you go, the thicker the sculk and abyssal colors become. Abyss Ore appears only in the deep, and the Abyss Eye roams there.$(br2)If all you have is a suit of stone armor, do not go down yet. Find an Ancient Stone Altar and a Stone Battle Tower on the surface first, and prepare both equipment and a way back."
+      "text": "Deep down, the Stone-Invaded World sinks into the Deep Dark.$(br2)Sculk and abyssal colors thicken with depth. Abyss Ore appears only below, and the Abyss Eye roams there.$(br2)Do not go down in a suit of stone armor alone. Find the Ancient Stone Altar and the Stone Battle Tower on the surface first, and prepare both equipment and a route back."
     }
   ],
   "priority": true

@@ -2,6 +2,12 @@
   "values": [
     "stoneadventure:stone_totem_doll",
     "stoneadventure:glassrock_block",
-    "stoneadventure:stone_summoner_activated"
+    "stoneadventure:stone_summoner_activated",
+    "stoneadventure:volcanic_rock",
+    "stoneadventure:cooled_volcanic_rock",
+    "stoneadventure:molten_volcanic_rock",
+    "stoneadventure:pumice",
+    "stoneadventure:red_scoria",
+    "stoneadventure:volcanic_vent"
   ]
 }

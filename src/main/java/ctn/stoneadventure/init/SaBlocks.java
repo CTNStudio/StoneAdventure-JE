@@ -1,6 +1,9 @@
 package ctn.stoneadventure.init;
 
 import ctn.stoneadventure.common.block.MimicStoneFlowerBlock;
+import ctn.stoneadventure.common.block.HeatConductiveVolcanicRockBlock;
+import ctn.stoneadventure.common.block.MoltenVolcanicRockBlock;
+import ctn.stoneadventure.common.block.VolcanicVentBlock;
 import ctn.stoneadventure.common.block.OilBlock;
 import ctn.stoneadventure.common.block.PetrifiedHuskBlock;
 import ctn.stoneadventure.common.block.StoneCraftingTableBlock;
@@ -9,6 +12,7 @@ import ctn.stoneadventure.common.block.StoneSummonerBlock;
 import ctn.stoneadventure.common.block.StoneTotemDollBlock;
 import ctn.stoneadventure.common.block.StonehavenPortalBlock;
 import net.minecraft.world.level.block.Block;
+import ctn.stoneadventure.common.block.VolcanicAshBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -312,6 +316,45 @@ public class SaBlocks {
 
 		return Collections.unmodifiableList(blocks);
 	}
+
+	//region 火山
+
+	public static final DeferredBlock<Block> VOLCANIC_ROCK = registerBlock(
+		"volcanic_rock",
+		HeatConductiveVolcanicRockBlock::new,
+		Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().randomTicks()
+	);
+	public static final DeferredBlock<Block> COOLED_VOLCANIC_ROCK = registerBlock(
+		"cooled_volcanic_rock",
+		HeatConductiveVolcanicRockBlock::new,
+		Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().randomTicks()
+	);
+	public static final DeferredBlock<MoltenVolcanicRockBlock> MOLTEN_VOLCANIC_ROCK = registerBlock(
+		"molten_volcanic_rock",
+		MoltenVolcanicRockBlock::new,
+		Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.6F, 3.0F).lightLevel(state -> 12).sound(SoundType.STONE).requiresCorrectToolForDrops().randomTicks()
+	);
+	public static final DeferredBlock<Block> PUMICE = registerBlock(
+		"pumice",
+		Block::new,
+		Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.8F, 0.8F).sound(SoundType.STONE).requiresCorrectToolForDrops()
+	);
+	public static final DeferredBlock<Block> RED_SCORIA = registerBlock(
+		"red_scoria",
+		Block::new,
+		Properties.of().mapColor(MapColor.COLOR_RED).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()
+	);
+	public static final DeferredBlock<VolcanicAshBlock> VOLCANIC_ASH_BLOCK = registerBlock(
+		"volcanic_ash_block",
+		VolcanicAshBlock::new,
+		Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.6F, 0.6F).sound(SoundType.SAND)
+	);
+	public static final DeferredBlock<VolcanicVentBlock> VOLCANIC_VENT = registerBlock(
+		"volcanic_vent",
+		VolcanicVentBlock::new,
+		Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()
+	);
+	//endregion
 
 	private static <B extends Block> DeferredBlock<B> registerBlock(String name, Function<Properties, ? extends B> func, Properties props) {
 		return BLOCK_REGISTER.registerBlock(name, func, props);

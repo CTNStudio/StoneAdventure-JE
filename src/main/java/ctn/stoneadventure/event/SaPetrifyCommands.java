@@ -2,6 +2,7 @@ package ctn.stoneadventure.event;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -32,7 +33,7 @@ public final class SaPetrifyCommands {
 								int changed = 0;
 								for (Entity entity : EntityArgument.getEntities(context, "targets")) {
 									if (entity instanceof LivingEntity living) {
-										SaPetrificationEvents.setPercent(living, percent);
+										SaPetrificationState.setPercent(living, percent);
 										changed++;
 									}
 								}

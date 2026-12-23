@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "ach/spire_remnant_ach": {
+      "conditions": {
+        "type": "kill",
+        "count": 10,
+        "key": "stone_adventure/ach/spire_remnant_ach",
+        "target": "stoneadventure:spire_remnant"
+      },
+      "trigger": "stoneadventure:quest_count"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/spire_remnant_ach.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:stone_heart"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/spire_remnant_ach.title"
+    }
+  },
+  "requirements": [
+    [
+      "ach/spire_remnant_ach"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

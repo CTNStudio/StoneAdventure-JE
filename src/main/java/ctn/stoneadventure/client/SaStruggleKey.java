@@ -1,6 +1,6 @@
 package ctn.stoneadventure.client;
 
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import ctn.stoneadventure.network.SaStrugglePayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -26,7 +26,7 @@ public final class SaStruggleKey {
 		LocalPlayer player = minecraft.player;
 		boolean down = player != null
 			&& minecraft.screen == null
-			&& SaPetrificationClient.getPercent(player) >= SaPetrificationEvents.LEG_PERCENT
+			&& SaPetrificationClient.getPercent(player) >= SaPetrificationState.LEG_PERCENT
 			&& SaKeyMappings.STRUGGLE.isDown();
 		if (down != wasDown) {
 			wasDown = down;

@@ -6,6 +6,7 @@ import ctn.stonecraft.init.ScItems;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -34,9 +35,22 @@ public class SaBlockLootTable extends BlockLootSubProvider {
 			SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(),
 			createOreDrop(SaBlocks.DEEPSLATE_STONE_ESSENCE_ORE.get(), SaItems.RAW_STONE_ESSENCE.get())
 		);
-		add(SaBlocks.ABYSS_ORE.get(), createOreDrop(SaBlocks.ABYSS_ORE.get(), SaItems.ABYSS_STONE_STAR.get()));
-		add(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), createOreDrop(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), SaItems.ABYSS_STONE_STAR.get()));
-		dropSelf(SaBlocks.GLASSROCK_BLOCK.get());
+		add(SaBlocks.ABYSS_ORE.get(), createOreDrop(SaBlocks.ABYSS_ORE.get(), Items.ECHO_SHARD));
+		add(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), createOreDrop(SaBlocks.DEEPSLATE_ABYSS_ORE.get(), Items.ECHO_SHARD));
+		add(SaBlocks.GLASSROCK_BLOCK.get(), createOreDrop(SaBlocks.GLASSROCK_BLOCK.get(), SaItems.GLASSROCK_SHARD.get()));
+		dropSelf(SaBlocks.VOLCANIC_ROCK.get());
+		dropSelf(SaBlocks.COOLED_VOLCANIC_ROCK.get());
+		dropSelf(SaBlocks.MOLTEN_VOLCANIC_ROCK.get());
+		dropSelf(SaBlocks.PUMICE.get());
+		dropSelf(SaBlocks.RED_SCORIA.get());
+		dropSelf(SaBlocks.VOLCANIC_VENT.get());
+		add(SaBlocks.VOLCANIC_ASH_BLOCK.get(), createSilkTouchDispatchTable(
+			SaBlocks.VOLCANIC_ASH_BLOCK.get(),
+			applyExplosionDecay(
+				SaBlocks.VOLCANIC_ASH_BLOCK.get(),
+				LootItem.lootTableItem(SaItems.VOLCANIC_ASH.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(4.0F)))
+			)
+		));
 		add(SaBlocks.STONE_SUMMONER_ACTIVATED.get(), createSingleItemTable(SaBlocks.STONE_SUMMONER_ACTIVATED.get()));
 		add(
 			SaBlocks.MIMIC_STONE_FLOWER.get(),

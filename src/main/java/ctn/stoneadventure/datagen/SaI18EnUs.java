@@ -52,6 +52,7 @@ public class SaI18EnUs extends LanguageProvider {
 		add("fluid.stoneadventure.oil", "Oil");
 		add("stoneadventure.petrified_husk.level_too_low", "Your soul is not yet attuned");
 		add("stoneadventure.petrified_husk.awaken", "The petrified husk awakens");
+		add("stoneadventure.abyss_eye.sky_gaze", "Thousand-Eyed Gaze");
 		add("stoneadventure.pale_martyr.phase2", "The Pale Martyr tears open its shell");
 		add("stoneadventure.pale_martyr.binding_hud", "Husk Resonance · Pale Martyr");
 		add("stoneadventure.pale_martyr.binding_hint", "Right-click the petrified husk again to summon");
@@ -88,9 +89,15 @@ public class SaI18EnUs extends LanguageProvider {
 		add(SaCreativeModeTabs.STONE_ADVENTURE_SPAWN_EGGS, "Stone Adventure-Spawn Eggs");
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-Petrified Blocks");
 		add(SaItems.STONE_HEART.get(), "Stone Heart");
+		add(SaItems.STONE_STAR.get(), "Stone Star");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "Ultimate Compressed Stone Sword ACT1");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "Ultimate Compressed Stone Sword ACT2");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "Ultimate Compressed Stone Sword ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "Abyssal Stone Star");
 		add(SaItems.NETHER_STONE_STAR.get(), "Nether Stone Star");
 		add(SaItems.END_STONE_STAR.get(), "End Stone Star");
+		add(SaItems.GLASSROCK_SHARD.get(), "Glassrock Shard");
+		add(SaItems.ABYSS_GLASSROCK_SHARD.get(), "Abyss Glassrock Shard");
 		add(SaItems.BUDDING_STONE.get(), "Budding Stone");
 		add(SaItems.SACRIFICIAL_BLADE.get(), "Sacrificial Dagger");
 		add(SaItems.VEILED_STONE.get(), "Veiled Stone");
@@ -132,6 +139,14 @@ public class SaI18EnUs extends LanguageProvider {
 		add(SaItems.INLAID_ESSENCE_BEAD_SUNDER.get(), "Essence-Inlaid Bead·§4Sunder§r");
 		add(SaItems.INLAID_ESSENCE_BEAD_DAZE.get(), "Essence-Inlaid Bead·§8Daze§r");
 		add(SaBlocks.STONE_TOTEM_DOLL.get(), "Stone Totem Doll");
+		add(SaBlocks.VOLCANIC_ROCK.get(), "Volcanic Rock");
+		add(SaBlocks.COOLED_VOLCANIC_ROCK.get(), "Cooled Volcanic Rock");
+		add(SaBlocks.MOLTEN_VOLCANIC_ROCK.get(), "Molten Volcanic Rock");
+		add(SaBlocks.PUMICE.get(), "Pumice");
+		add(SaBlocks.RED_SCORIA.get(), "Red Scoria");
+		add(SaBlocks.VOLCANIC_ASH_BLOCK.get(), "Volcanic Ash Block");
+		add(SaBlocks.VOLCANIC_VENT.get(), "Volcanic Vent");
+		add(SaItems.VOLCANIC_ASH.get(), "Volcanic Ash");
 		//endregion
 
 		//region 药水
@@ -169,9 +184,16 @@ public class SaI18EnUs extends LanguageProvider {
 		add("message.stoneadventure.struggle_cooldown", "The shell has not loosened yet, try again in %s s");
 		add("key.categories.stoneadventure", "Stone Adventure");
 		add("key.stoneadventure.stone_heart_rescue", "Stone Heart Resonance");
+		add("key.stoneadventure.stone_heart_hud", "Toggle Stone Heart Display");
 		add("key.stoneadventure.struggle", "Struggle (Hold)");
 		add("message.stoneadventure.stone_heart_rescue", "The stone heart resonates, the shell shatters!");
 		add("message.stoneadventure.stone_heart_missing", "No stone heart to resonate with");
+		add("message.stoneadventure.stone_heart_upgrade", "Stone Heart level: %s");
+		add("message.stoneadventure.stone_heart_max", "The Stone Heart is already at its highest level");
+		add("message.stoneadventure.stone_heart_low_level", "This Stone Heart is not above your current level");
+		add("lore.stoneadventure.stone_heart_level", "Stone Heart Level: %s");
+		add("message.stoneadventure.stone_heart_hud_heart", "Stone Heart display: Hearts");
+		add("message.stoneadventure.stone_heart_hud_bar", "Stone Heart display: Bar");
 		add("item.stoneadventure.potion_of_growth.effect.growth", "Potion of Growth");
 		add("item.minecraft.potion.effect.corruption", "Potion of Corruption");
 		add("item.minecraft.splash_potion.effect.corruption", "Splash Potion of Corruption");
@@ -203,7 +225,7 @@ public class SaI18EnUs extends LanguageProvider {
 		add(SaEntityTypes.SNATCHER.get(), "Snatcher");
 		add(SaEntityTypes.SPIRE_REMNANT.get(), "Spire Remnant");
 		add(SaEntityTypes.STONE_FISSURING_HUSK.get(), "Stone Fissuring Husk");
-		add(SaEntityTypes.ABYSSAL_SENTINEL.get(), "Abyssal Sentinel");
+		add(SaEntityTypes.ABYSS_BEAST.get(), "Abyss Beast");
 		add(SaEntityTypes.ABYSS_WORM.get(), "Abyss Worm");
 		add(SaEntityTypes.ABYSS_EYE.get(), "Abyss Eye");
 		//endregion
@@ -212,7 +234,7 @@ public class SaI18EnUs extends LanguageProvider {
 		add(SaItems.ABYSS_WORM_SPAWN_EGG.get(), "Abyss Worm Spawn Egg");
 		add(SaItems.ABYSS_EYE_SPAWN_EGG.get(), "Abyss Eye Spawn Egg");
 		add(SaItems.SPIRE_REMNANT_SPAWN_EGG.get(), "Spire Remnant Spawn Egg");
-		add(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(), "Abyssal Sentinel Spawn Egg");
+		add(SaItems.ABYSS_BEAST_SPAWN_EGG.get(), "Abyss Beast Spawn Egg");
 		add(SaItems.STONE_GUARD_SPAWN_EGG.get(), "Stone Guard Spawn Egg");
 		add(SaItems.SCULK_STATUE_SPAWN_EGG.get(), "Sculk Statue Spawn Egg");
 		add(SaItems.MOSSY_STONE_GUARD_SPAWN_EGG.get(), "Mossy Stone Guard Spawn Egg");
@@ -238,7 +260,12 @@ public class SaI18EnUs extends LanguageProvider {
 		add(SaItems.PALE_MARTYR_SPAWN_EGG.get(), "Pale Martyr Spawn Egg");
 		//endregion
 
-		//region 音效字幕
+		//region 群系
+	add("biome.stoneadventure.volcanic_fields", "Volcanic Fields");
+	add("biome.stoneadventure.deep_erosion", "Deep Erosion");
+	//endregion
+
+	//region 音效字幕
 		addEntitySubtitles("stone_guard", "Stone Guard");
 		addEntitySubtitles("mossy_stone_guard", "Mossy Stone Guard");
 		addSubtitle("stone_transform", "Stone Guard Transformation");
@@ -277,9 +304,9 @@ public class SaI18EnUs extends LanguageProvider {
 		add("item.stoneadventure.totem_of_petrification_ward.activated", "Petrification Ward activated");
 		add("item.stoneadventure.totem_of_petrification_ward.desc", "§r§7Right-click: grant a 10-minute Petrification Ward and clear petrification§r");
 		add("item.stoneadventure.totem_of_petrification_ward.desc2", "§r§8The ward fully blocks petrification at the cost of 100 durability§r");
-		add("item.stoneadventure.stone_encyclopedia", "Stone Codex");
-		add("item.stoneadventure.stone_encyclopedia.missing_patchouli", "Patchouli is required to read the Stone Codex.");
-		add("item.stoneadventure.stone_encyclopedia.received", "You received the Stone Codex.");
+		add("item.stoneadventure.stone_encyclopedia", "Stone Encyclopedia");
+		add("item.stoneadventure.stone_encyclopedia.missing_patchouli", "Patchouli is required to read the Stone Encyclopedia.");
+		add("item.stoneadventure.stone_encyclopedia.received", "You received the Stone Encyclopedia.");
 		add("item.stoneadventure.trail_compass", "Trail Compass");
 		add("stoneadventure.dash.not_ready", "Not enough charge to dash");
 		add("stoneadventure.pale_martyr.seal_claimed", "The Septem Seal Stone has acknowledged you");
@@ -309,6 +336,44 @@ public class SaI18EnUs extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.stone_sacrifice_land", "Stone Sacrifice Land");
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "Sunken Ancient Stone Altar");
 		addEntitySubtitles("pale_martyr", "Pale Martyr");
+
+		//region 进度
+		addAdvancement("stone_adventure", "Stone Adventure", "It begins with a Stone Star.");
+		addAdvancement("stone_adventure/quest/stone_crafting_table", "Stone Crafting Table", "Craft from Level 3 Compressed Cobblestone and a Stone Star.");
+		addAdvancement("stone_adventure/quest/stone_smithing_table", "Stone Smithing Table", "Inlay beads into weapons and armor.");
+		addAdvancement("stone_adventure/quest/head_debris", "Head Debris", "Dropped by the Elder Stone Guardian.");
+		addAdvancement("stone_adventure/quest/head_shard", "Head Shard", "Craft from Head Debris.");
+		addAdvancement("stone_adventure/quest/raw_stone_essence", "Raw Stone Essence", "Mine from Stone Essence Ore.");
+		addAdvancement("stone_adventure/quest/stone_essence", "Stone Essence", "Smelt Raw Stone Essence.");
+		addAdvancement("stone_adventure/quest/stone_essence_crystal", "Stone Essence Crystal", "Craft at a crafting table.");
+		addAdvancement("stone_adventure/quest/inlaid_essence_bead", "Inlaid Essence Bead", "Level 5 Compressed Stone plus a crystal.");
+		addAdvancement("stone_adventure/quest/expansion_slab", "Expansion Slab", "One more forging slot for tools.");
+		addAdvancement("stone_adventure/quest/solidified_slab", "Solidified Slab", "Compressed cobblestone, crystal and slabs.");
+		addAdvancement("stone_adventure/quest/stone_heart", "Stone Heart", "Dropped by the Spire Remnant.");
+		addAdvancement("stone_adventure/quest/stone_tear", "Stone Tear", "Dropped by the Pale Martyr and the Snatcher.");
+		addAdvancement("stone_adventure/quest/abyss_ore", "Abyss Ore", "Mine deep underground.");
+		addAdvancement("stone_adventure/quest/abyss_eye", "Abyss Eye", "Defeat the Abyss Eye.");
+		addAdvancement("stone_adventure/quest/sacrificial_blade", "Sacrificial Blade", "Found in the Ancient Stone Altar.");
+		addAdvancement("stone_adventure/quest/blood_bottle", "Blood Bottle", "Use the blade while holding a glass bottle.");
+		addAdvancement("stone_adventure/quest/ersatz_blood_vial", "Ersatz Blood Vial", "Blood Bottle plus petrified materials.");
+		addAdvancement("stone_adventure/quest/blood_offering_vial", "Blood Offering Vial", "Purify with a Stone Star in a brewing stand.");
+		addAdvancement("stone_adventure/quest/stone_summoner_activated", "Activated Blood Sacrifice Pillar", "Mine after filling it with the vial.");
+		addAdvancement("stone_adventure/quest/septem_seal_stone", "Sevenfold Seal Stone", "Dropped by the Pale Martyr.");
+		addAdvancement("stone_adventure/quest/seven_curses_seal", "Sevenfold Seal", "Use the Sevenfold Seal Stone.");
+		addAdvancement("stone_adventure/quest/kill_warden", "Warden", "Defeat the Warden while sealed.");
+		addAdvancement("stone_adventure/quest/seven_curses_unc_5", "Low-Light Blindness", "Lift the fifth curse.");
+		addAdvancement("stone_adventure/ach/stone_guard_ach", "Stone Genie", "Kill 50 Stone Guards.");
+		addAdvancement("stone_adventure/ach/stone_shooter_ach", "Stone Genie 2.0", "Kill 50 Stone Shooters.");
+		addAdvancement("stone_adventure/ach/spire_remnant_ach", "Such a Dark Heart", "Kill 10 Spire Remnants.");
+		addAdvancement("stone_adventure/ach/hit_with_arrow_ach", "Sharpshooter", "Hit entities 640 times with Stone Arrows.");
+		addAdvancement("stone_adventure/ach/stone_totem_ach", "Four Omens Undone", "Defeat the Ancient Stone Totem.");
+		addAdvancement("stone_adventure/ach/pale_martyr_ach", "Five Omens Undone", "Defeat the Pale Martyr.");
+		addAdvancement("stone_adventure/ach/seven_curses_seal_ach", "Shadow of the Sevenfold Seal", "Use the Sevenfold Seal Stone.");
+addAdvancement("stone_adventure/quest/trail_compass", "Trail Compass", "Find the road you once walked");
+addAdvancement("stone_adventure/quest/ominous_bottle", "Ominous Bottle", "Something foul stirs inside");
+addAdvancement("stone_adventure/ach/baguette_ach", "Baguette Lover", "Eat 100 Stone Breads");
+addAdvancement("stone_adventure/ach/ultimate_sword", "Ultimate Excalibur", "Obtain an Ultimate Compressed Stone Sword");
+		//endregion
 		addEntitySubtitles("pale_martyr_shard", "Martyr Shard");
 		//endregion
 

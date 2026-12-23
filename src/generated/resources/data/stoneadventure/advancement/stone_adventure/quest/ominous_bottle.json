@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/trail_compass",
+  "criteria": {
+    "stone_adventure/quest/ominous_bottle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:ominous_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/ominous_bottle.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:ominous_bottle"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/ominous_bottle.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/ominous_bottle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

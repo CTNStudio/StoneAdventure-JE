@@ -1,5 +1,5 @@
 {
-  "name": "Origin of the Codex",
+  "name": "Origin of the Stone Encyclopedia",
   "icon": "minecraft:book",
   "category": "stoneadventure:workshop",
   "sortnum": 4,
@@ -7,11 +7,11 @@
     {
       "type": "crafting",
       "recipe": "stoneadventure:stone_encyclopedia",
-      "text": "The Stone Codex is bound from an ordinary book and a portion of §bStone Essence§r.$(br2)It is never consumed. Open it with a right-click and use the category list on the left.$(br2)If you are lost in the Stone World, start with “Petrification”. If you are preparing an expedition, start with “The Stone World”."
+      "text": "The Stone Encyclopedia is bound from an ordinary book and a portion of §bStone Essence§r.$(br2)It is never consumed. Open it with a right-click and use the category list on the left.$(br2)If you are lost in the Stone-Invaded World, start with “Petrification”. If you are preparing an expedition, start with “The Stone-Invaded World”."
     },
     {
       "type": "text",
-      "text": "The oldest copy came from an old altar surrounded by oil rivers.$(br2)On the title page, the scribe left only one line: “Stone remembers everyone who walks across it.”$(br2)Later travelers kept adding notes: where to find Stone Hearts, which oil river must not be waded, which stone-born creature wakes at night.$(br2)The book in your hands is the sum of those notes."
+      "text": "The oldest copy came from an old altar surrounded by oil rivers.$(br2)On the title page, the scribe left only one line: “Stone remembers everyone who walks across it.”$(br2)Later travelers kept adding notes: where to find Stone Hearts, which oil river must not be waded, which stone-born creature wakes at night."
     }
   ]
 }

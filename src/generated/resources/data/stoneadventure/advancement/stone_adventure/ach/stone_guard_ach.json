@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "ach/stone_guard_ach": {
+      "conditions": {
+        "type": "kill",
+        "count": 50,
+        "key": "stone_adventure/ach/stone_guard_ach",
+        "target": "stoneadventure:stone_guard"
+      },
+      "trigger": "stoneadventure:quest_count"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/stone_guard_ach.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "stonecraft:stone_nugget"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/stone_guard_ach.title"
+    }
+  },
+  "requirements": [
+    [
+      "ach/stone_guard_ach"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

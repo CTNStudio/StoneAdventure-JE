@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:abyss_glassrock_shard"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.minecraft.echo_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.abyss_glassrock_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:abyss_glassrock_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.glassrock_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:glassrock_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.abyss_glassrock_shard",
+      "item.stoneadventure.glassrock_shard",
+      "item.minecraft.echo_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:abyss_glassrock_shard"
+    ]
+  }
+}

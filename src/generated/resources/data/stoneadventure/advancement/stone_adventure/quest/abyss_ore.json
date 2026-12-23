@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/abyss_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:abyss_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/abyss_ore.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:abyss_ore"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/abyss_ore.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/abyss_ore"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

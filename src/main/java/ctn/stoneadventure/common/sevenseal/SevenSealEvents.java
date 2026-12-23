@@ -1,5 +1,6 @@
 package ctn.stoneadventure.common.sevenseal;
 
+import ctn.stoneadventure.common.advancement.SaAdvancementAwards;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -182,6 +183,7 @@ public final class SevenSealEvents {
 
 			if (dead instanceof Warden && SevenSealData.hasSeal(serverPlayer) && SevenSealData.hasCurse(serverPlayer, 5)) {
 				SevenSealData.removeCurse(serverPlayer, 5);
+				SaAdvancementAwards.award(serverPlayer, "quest/seven_curses_unc_5", "code");
 				serverPlayer.displayClientMessage(Component.translatable("stoneadventure.septem.unc_5_done"), false);
 			}
 		}

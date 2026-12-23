@@ -2,9 +2,9 @@ package ctn.stoneadventure.init;
 
 import ctn.stoneadventure.common.entity.animal.StoneVendorEntity;
 import ctn.stoneadventure.common.entity.animal.WanderingCollectorEntity;
+import ctn.stoneadventure.common.entity.monster.AbyssBeastEntity;
 import ctn.stoneadventure.common.entity.monster.AbyssEyeEntity;
 import ctn.stoneadventure.common.entity.monster.AbyssWormEntity;
-import ctn.stoneadventure.common.entity.monster.AbyssalSentinelEntity;
 import ctn.stoneadventure.common.entity.monster.AncientStoneTotemEntity;
 import ctn.stoneadventure.common.entity.monster.DeepslateStoneGuardEntity;
 import ctn.stoneadventure.common.entity.monster.DeepslateStoneShooterEntity;
@@ -52,9 +52,9 @@ public class SaEntityTypes {
 	public static final Supplier<EntityType<BurstingCoreEntity>> BURSTING_CORE = registerEntity(
 		"bursting_core", Builder.<BurstingCoreEntity>of(BurstingCoreEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10)
 	);
-	public static final Supplier<EntityType<AbyssalSentinelEntity>> ABYSSAL_SENTINEL = registerEntity(
-		"abyssal_sentinel",
-		Builder.of(AbyssalSentinelEntity::new, MobCategory.MONSTER).sized(1.5F, 3.5F).eyeHeight(3.0F).clientTrackingRange(10).updateInterval(3).fireImmune()
+	public static final Supplier<EntityType<AbyssBeastEntity>> ABYSS_BEAST = registerEntity(
+		"abyss_beast",
+		Builder.of(AbyssBeastEntity::new, MobCategory.MONSTER).sized(1.5F, 3.5F).eyeHeight(3.0F).clientTrackingRange(10).updateInterval(3).fireImmune()
 	);
 	public static final Supplier<EntityType<SpireRemnantEntity>> SPIRE_REMNANT = registerEntity(
 		"spire_remnant", Builder.of(SpireRemnantEntity::new, MobCategory.MONSTER).sized(0.72F, 2.16F).clientTrackingRange(12)

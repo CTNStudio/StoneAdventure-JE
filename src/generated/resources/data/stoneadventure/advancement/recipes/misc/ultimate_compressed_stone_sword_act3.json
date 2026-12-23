@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "stoneadventure:ultimate_compressed_stone_sword_act3"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "item.stoneadventure.stone_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.ultimate_compressed_stone_sword_act2": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:ultimate_compressed_stone_sword_act2"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "item.stoneadventure.ultimate_compressed_stone_sword_act3": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:ultimate_compressed_stone_sword_act3"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "item.stoneadventure.ultimate_compressed_stone_sword_act3",
+      "item.stoneadventure.stone_star",
+      "item.stoneadventure.ultimate_compressed_stone_sword_act2"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneadventure:ultimate_compressed_stone_sword_act3"
+    ]
+  }
+}

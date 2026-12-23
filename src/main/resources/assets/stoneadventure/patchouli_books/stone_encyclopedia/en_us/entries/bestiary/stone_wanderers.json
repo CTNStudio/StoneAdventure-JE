@@ -1,0 +1,21 @@
+{
+  "name": "Stone Wanderers",
+  "icon": "stoneadventure:stone_vagabond_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_vagabond_spawn_egg",
+      "text": "The §bStone Vagabond§r has §b36 health§r and §b6 attack§r, and moves fast. It avoids travelers at first. If you linger within §b7–12 blocks§r for §b5–12 seconds§r, it turns and attacks.$(br2)It breaks doors and becomes molten in fire. It only calms down once you leave its §b11–18 block§r range."
+    },
+    {
+      "type": "text",
+      "text": "The §bStone Vendor§r has §b36 health§r and §b5 attack§r. It trades while calm and draws its sword only when provoked. It takes §bstone coins§r for iron, gold, emeralds, diamonds, netherite, lapis, coal, redstone, stone bread, and compressed stone pickaxes; if left calm, it leaves after about §b2–3 minutes§r.$(br2)The §bWandering Collector§r has §b20 health§r and §b4 attack§r. This wandering buyer takes head debris, head shards, Budding Stone, Veiled Stone, Withered Stone, withered remains, Stone Tear, and Bursting Core, and sells stone arrows, stone nuggets, and compressed stone pickaxes."
+    },
+    {
+      "type": "text",
+      "text": "The §bSnatcher§r is a raider swordsman. It breaks doors and hunts travelers, villagers, and iron golems. §bEssence-Inlaid Bead·Petrification§r does not affect it.$(br2)You can trade with the vendor and collector; do not draw a weapon in front of them. The vagabond attacks on sight: keep your distance or strike first.$(br2)These four wanderers stay out of the Stone Tide."
+    }
+  ]
+}

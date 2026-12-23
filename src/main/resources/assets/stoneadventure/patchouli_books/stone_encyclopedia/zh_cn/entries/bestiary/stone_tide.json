@@ -1,17 +1,17 @@
 {
   "name": "石潮",
-  "icon": "stoneadventure:stone_block_spawn_egg",
+  "icon": "stoneadventure:stone_guard_spawn_egg",
   "category": "stoneadventure:bestiary",
-  "sortnum": 5,
+  "sortnum": 8,
   "pages": [
     {
       "type": "spotlight",
-      "item": "stoneadventure:stone_block_spawn_egg",
+      "item": "stoneadventure:stone_guard_spawn_egg",
       "text": "石潮是击败§b石之图腾§r后解锁的夜间事件。$(br2)只有在每个七天周期的最后两晚，才有 §b30%§r 概率爆发；爆发期间每 §b5 秒§r 在每名旅者周围 §b16–32 格§r 刷新石造生物，每名旅者 3 只。$(br2)石潮期间无法入睡。"
     },
     {
       "type": "text",
-      "text": "石潮不是一次性袭击，而是一段持续到天亮的压力。$(br2)它会召来石头守卫、石头射手与迸裂石壳；提前准备照明、范围武器、治疗与撤退路线。$(br2)如果你不想打，躲进封闭安全屋，等天亮后再出来清理残留。"
+      "text": "石潮会持续到天亮。$(br2)它会召来§b石头守卫§r、§b石头射手§r与§b迸裂石壳§r；提前准备照明、范围武器、治疗与撤退路线。$(br2)如果你不想打，躲进封闭安全屋，等天亮后再出来清理残留。"
     }
   ]
 }

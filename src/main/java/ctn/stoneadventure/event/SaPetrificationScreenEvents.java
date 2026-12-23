@@ -1,6 +1,7 @@
 package ctn.stoneadventure.event;
 
 import ctn.stoneadventure.client.SaPetrificationClient;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.DeathScreen;
@@ -42,11 +43,11 @@ public final class SaPetrificationScreenEvents {
 		}
 
 		int percent = SaPetrificationClient.getPercent(minecraft.player);
-		if (percent >= SaPetrificationEvents.FULL_PERCENT) {
+		if (percent >= SaPetrificationState.FULL_PERCENT) {
 			event.setCanceled(true);
 			return;
 		}
-		if (percent >= SaPetrificationEvents.HAND_PERCENT
+		if (percent >= SaPetrificationState.HAND_PERCENT
 			&& (event.getNewScreen() instanceof InventoryScreen || event.getNewScreen() instanceof CreativeModeInventoryScreen)) {
 			event.setCanceled(true);
 		}

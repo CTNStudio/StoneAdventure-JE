@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/ersatz_blood_vial",
+  "criteria": {
+    "stone_adventure/quest/blood_offering_vial": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:blood_offering_vial"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/blood_offering_vial.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:blood_offering_vial"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/blood_offering_vial.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/blood_offering_vial"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

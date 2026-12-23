@@ -1,17 +1,26 @@
 {
-  "name": "Opening the Gate",
-  "icon": "stonecraft:stone_star",
+  "name": "The Gate of Life",
+  "icon": "stoneadventure:stone_star",
   "category": "stoneadventure:intro",
   "sortnum": 1,
   "pages": [
     {
       "type": "text",
-      "text": "The gate to the Stone World is not lit with flint and steel.$(br2)Build a frame of §btier-three compressed cobblestone§r at least 2×3 in size, then right-click inside it with a §bStone Star§r.$(br2)The frame can be as large as 21×21. The inside must be empty, and every corner must be closed."
+      "text": "To the natives of the Stone-Invaded World, this is the §bGate of Life§r: they spent generations searching for and stabilizing this passage to the Overworld, a way out of a home being swallowed by petrification and stone-born creatures.$(br2)Travelers can still copy their frame: build at least a 2×3 frame from §btier-three compressed cobblestone§r, then light it with a §bStone Star§r."
     },
     {
       "type": "spotlight",
-      "item": "stonecraft:stone_star",
-      "text": "The §bStone Star§r is both the key to the gate and a core material of every stone workshop.$(br2)Right-click inside the frame to light the portal. If nothing happens, check that the frame is closed and that every block is the correct compressed cobblestone.$(br2)Beyond the gate waits a world of stone, stone pillars, and rivers of oil."
+      "item": "stoneadventure:stone_star",
+      "text": "The §bStone Star§r is the key to the Gate of Life and a core material of stone workshops.$(br2)Right-click inside the frame to light the portal. If nothing happens, check that the frame is closed and that every block is the correct compressed cobblestone.$(br2)The frame can be up to 21×21. The inside must be air, and all four corners must be filled."
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:intro/start",
+        "stoneadventure:world/stonehaven"
+      ],
+      "title": "Continue reading",
+      "text": "The road back and the opening steps are in The First Four Steps; the world beyond the gate is in The Stone-Invaded World."
     }
   ]
 }

@@ -4,9 +4,12 @@ import ctn.stoneadventure.common.component.BeadInfo;
 import ctn.stoneadventure.common.component.ForgeData;
 import ctn.stoneadventure.common.component.SaBeadRegistry;
 import ctn.stoneadventure.common.entity.block.StoneSmithingTableBlockEntity;
+import ctn.stoneadventure.common.item.StoneHeartItem;
+import ctn.stoneadventure.common.stone_heart.StoneHeartData;
 import ctn.stoneadventure.datagen.SaTags;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaDataComponents;
+import ctn.stoneadventure.init.SaItems;
 import ctn.stoneadventure.init.SaMenuTypes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.FriendlyByteBuf;
@@ -19,6 +22,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -43,7 +47,9 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 		addSlot(new SlotItemHandler(inventory, 0, 29, 44) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
-				return stack.is(SaTags.ScItems.FORGE_WEAPON_LV4) || stack.is(SaTags.ScItems.FORGE_ARMOR_LV4);
+				return stack.is(SaItems.STONE_HEART.get())
+					|| stack.is(SaTags.ScItems.FORGE_WEAPON_LV4)
+					|| stack.is(SaTags.ScItems.FORGE_ARMOR_LV4);
 			}
 
 			@Override
@@ -56,7 +62,8 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 			new SlotItemHandler(inventory, 1, 73, 44) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
-					return SaBeadRegistry.isBead(stack)
+					return isStoneHeartUpgradeMaterial(stack)
+						|| SaBeadRegistry.isBead(stack)
 						|| SaBeadRegistry.isExpansionSlab(stack)
 						|| SaBeadRegistry.isSolidifiedSlab(stack)
 						|| SaBeadRegistry.isAdvancedExpansionSlab(stack);
@@ -112,6 +119,10 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 	private ItemStack computeResult(ItemStack weapon, ItemStack addition) {
 		if (weapon.isEmpty() || addition.isEmpty()) {
 			return ItemStack.EMPTY;
+		}
+
+		if (weapon.is(SaItems.STONE_HEART.get())) {
+			return computeStoneHeartResult(weapon, addition);
 		}
 
 		boolean isWeapon = weapon.is(SaTags.ScItems.FORGE_WEAPON_LV4);
@@ -186,6 +197,56 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 		return result;
 	}
 
+	/** 石心在锻造台上提升一级，等级写入物品组件并同步 Lore。 */
+	private ItemStack computeStoneHeartResult(ItemStack heart, ItemStack addition) {
+		int currentLevel = StoneHeartItem.getLevel(heart);
+		if (currentLevel >= StoneHeartData.MAX_LEVEL) {
+			return ItemStack.EMPTY;
+		}
+
+		int nextLevel = currentLevel + 1;
+		if (!isStoneHeartUpgradeMaterial(nextLevel, addition)) {
+			return ItemStack.EMPTY;
+		}
+
+		ItemStack result = heart.copy();
+		result.set(SaDataComponents.STONE_HEART_LEVEL.get(), nextLevel);
+		updateStoneHeartLore(result, nextLevel);
+		return result;
+	}
+
+	private static boolean isStoneHeartUpgradeMaterial(ItemStack stack) {
+		return stack.is(SaItems.STONE_ESSENCE_CRYSTAL.get())
+			|| stack.is(Items.DIAMOND)
+			|| stack.is(Items.NETHERITE_INGOT);
+	}
+
+	/** 1 级 4 晶石髓，2 级 3 钻石，3 级 2 下界合金锭。 */
+	private static boolean isStoneHeartUpgradeMaterial(int targetLevel, ItemStack stack) {
+		return switch (targetLevel) {
+			case 1 -> stack.is(SaItems.STONE_ESSENCE_CRYSTAL.get()) && stack.getCount() >= 4;
+			case 2 -> stack.is(Items.DIAMOND) && stack.getCount() >= 3;
+			case 3 -> stack.is(Items.NETHERITE_INGOT) && stack.getCount() >= 2;
+			default -> false;
+		};
+	}
+
+	private static int stoneHeartUpgradeCost(int targetLevel) {
+		return switch (targetLevel) {
+			case 1 -> 4;
+			case 2 -> 3;
+			case 3 -> 2;
+			default -> 1;
+		};
+	}
+
+	private static void updateStoneHeartLore(ItemStack stack, int level) {
+		stack.set(
+			DataComponents.LORE,
+			new ItemLore(List.of(Component.translatable("lore.stoneadventure.stone_heart_level", level)))
+		);
+	}
+
 	/** 珠子的作用域是否覆盖这把武器。 */
 	private boolean isScopeMatch(ItemStack stack, String scope) {
 		return switch (scope) {
@@ -227,8 +288,14 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 
 	//region 容器交互
 	private void consumeInputs() {
+		ItemStack base = this.inventory.getStackInSlot(0);
+		int cost = 1;
+		if (base.is(SaItems.STONE_HEART.get())) {
+			cost = stoneHeartUpgradeCost(StoneHeartItem.getLevel(base) + 1);
+		}
+
 		ItemStack addition = this.inventory.getStackInSlot(1);
-		addition.shrink(1);
+		addition.shrink(cost);
 		this.inventory.setStackInSlot(1, addition);
 		this.inventory.setStackInSlot(0, ItemStack.EMPTY);
 		this.inventory.setStackInSlot(2, ItemStack.EMPTY);

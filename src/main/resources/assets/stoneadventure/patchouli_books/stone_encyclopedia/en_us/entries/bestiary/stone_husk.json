@@ -1,0 +1,21 @@
+{
+  "name": "Shells and Statues",
+  "icon": "stoneadventure:stone_fissuring_husk_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "stoneadventure:stone_fissuring_husk_spawn_egg",
+      "text": "The §bStone Fissuring Husk§r has §b24 health§r and §b5 attack§r; its hits apply Slowness. It closes in, lights its fuse at about §b1 block§r from a traveler, and explodes after §b1.4–3 seconds§r. The blast grows with difficulty.$(br2)Water suppresses the fuse for a while. When hurt or killed, it leaves behind a §bStone Block§r."
+    },
+    {
+      "type": "text",
+      "text": "A §bStone Block§r has only §b6 health§r and §b1 attack§r. It is a short-lived leftover that shuffles toward you, hits weakly, and periodically freezes up.$(br2)The §bSculk Statue§r has §b20 health§r. It cannot move and cannot be pushed. When a traveler enters §b12–20 blocks§r and has line of sight, it wakes and summons §b1–2 Stone Puppets§r every §b8–15 seconds§r."
+    },
+    {
+      "type": "text",
+      "text": "A Sculk Statue goes dormant when line of sight breaks or the traveler retreats beyond §b14–22 blocks§r.$(br2)If two or more puppets are already out, fall back behind cover, clear the puppets, then return for the statue; otherwise it keeps replacing them.$(br2)The husk fears water; the statue fears ranged fire."
+    }
+  ]
+}

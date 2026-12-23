@@ -1,6 +1,6 @@
 package ctn.stoneadventure.common.effect;
 
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -19,7 +19,7 @@ public class SaUnpetrificationEffect extends MobEffect {
 
 	@Override
 	public void applyInstantenousEffect(Entity source, Entity indirectSource, LivingEntity entity, int amplifier, double health) {
-		SaPetrificationEvents.cureWithPotion(entity);
+		SaPetrificationState.cureWithPotion(entity);
 	}
 
 	@Override
@@ -29,7 +29,7 @@ public class SaUnpetrificationEffect extends MobEffect {
 
 	@Override
 	public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-		SaPetrificationEvents.cureWithPotion(entity);
+		SaPetrificationState.cureWithPotion(entity);
 		return true;
 	}
 }

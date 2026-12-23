@@ -1,0 +1,16 @@
+{
+  "name": "Creatures of the Stone-Invaded World",
+  "icon": "stoneadventure:stone_guard_spawn_egg",
+  "category": "stoneadventure:bestiary",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "The living things of the Stone-Invaded World fall into five branches:$(br2)$(li)§bStone-born hosts§r: Stone Guard, Mossy Stone Guard, Sandstone Guard, Deepslate Guard, Elder Stone Guard, Molten Stone Guard, Molten Elder Stone Guard; Stone Shooter, Mossy Stone Shooter, Sandstone Shooter, Deepslate Shooter, Molten Stone Shooter; Stone Puppet, Molten Stone Puppet.$(br)$(li)§bShells and statues§r: Stone Fissuring Husk, Stone Block, Sculk Statue.$(br2)Most are made of stone and immune to petrification. Do not waste §bEssence-Inlaid Bead·Petrification§r or petrifying potions on them."
+    },
+    {
+      "type": "text",
+      "text": "$(li)§bAbyss visitors§r: Abyss Eye, Abyss Worm, Abyss Beast.$(br)$(li)§bStone wanderers§r: Stone Vagabond, Stone Vendor, Wandering Collector, Snatcher.$(br)$(li)§bBosses and fragments§r: Stone Totem, Pale Martyr, Spire Remnant; the Martyr Shard is a piece of the Pale Martyr's shell.$(br2)The following entries record their habits, weak points, and counters by family."
+    }
+  ]
+}

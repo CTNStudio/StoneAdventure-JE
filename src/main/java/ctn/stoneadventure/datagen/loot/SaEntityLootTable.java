@@ -734,7 +734,7 @@ public class SaEntityLootTable extends EntityLootSubProvider {
 					LootPool.lootPool()
 						.setRolls(ConstantValue.exactly(1.0F))
 						.add(
-							LootItem.lootTableItem(ScItems.STONE_STAR.get())
+							LootItem.lootTableItem(SaItems.STONE_STAR.get())
 								.setWeight(1)
 								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
 								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
@@ -914,7 +914,7 @@ public class SaEntityLootTable extends EntityLootSubProvider {
 					LootPool.lootPool()
 						.setRolls(ConstantValue.exactly(1.0F))
 						.add(
-							LootItem.lootTableItem(ScItems.STONE_STAR.get())
+							LootItem.lootTableItem(SaItems.STONE_STAR.get())
 								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
 								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
 						)

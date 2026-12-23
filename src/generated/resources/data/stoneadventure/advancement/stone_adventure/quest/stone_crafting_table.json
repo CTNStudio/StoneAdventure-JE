@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/stone_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_crafting_table.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:stone_crafting_table"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_crafting_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/stone_crafting_table"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,17 +1,26 @@
 {
-  "name": "开启石界之门",
-  "icon": "stonecraft:stone_star",
+  "name": "生命之门",
+  "icon": "stoneadventure:stone_star",
   "category": "stoneadventure:intro",
   "sortnum": 1,
   "pages": [
     {
       "type": "text",
-      "text": "石界之门不是用打火石点开的。$(br2)用§b三级压缩圆石§r围出至少 2×3 的框，手持§b石之星§r右击框内。$(br2)门框最大可做到 21×21；框内必须是空气，四角也要补齐。"
+      "text": "对石侵之界的原住民来说，这是§b生命之门§r：他们花了很久才找到并稳定这条通往主世界的路，用来逃离被石化与石造生物吞噬的家园。$(br2)旅者仍可仿照他们的框架：用§b三级压缩圆石§r围出至少 2×3 的门框，再以§b石之星§r点亮。"
     },
     {
       "type": "spotlight",
-      "item": "stonecraft:stone_star",
-      "text": "§b石之星§r是开启石门的钥匙，也是石界工坊的核心材料。$(br2)右击框内会点燃传送门；若没有反应，先检查框架是否闭合、是否用了正确的压缩圆石。$(br2)穿过门后，你会抵达一片由石头、石柱与石油河组成的世界。"
+      "item": "stoneadventure:stone_star",
+      "text": "§b石之星§r是开启生命之门的钥匙，也是石侵之界工坊的核心材料。$(br2)右击框内会点燃传送门；若没有反应，先检查框架是否闭合、是否用了正确的压缩圆石。$(br2)门框最大 21×21；框内必须是空气，四角也要补齐。"
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:intro/start",
+        "stoneadventure:world/stonehaven"
+      ],
+      "title": "继续阅读",
+      "text": "返回主世界的路与开局流程见「开局四步」；门后的世界见「石侵之界」。"
     }
   ]
 }

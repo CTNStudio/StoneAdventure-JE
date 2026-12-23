@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import ctn.stoneadventure.client.renderer.SaPetrificationShaders;
 import ctn.stoneadventure.common.petrification.SaPetrificationProtection;
-import ctn.stoneadventure.event.SaPetrificationEvents;
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import ctn.stoneadventure.init.SaMobEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -56,10 +56,10 @@ public final class SaPetrificationClient {
 		}
 		int percent = SaPetrifyVisualData.getPercent(player);
 		// 50% 只是腿锁死，不能因为残留的 1 级 buff 继续按完全石化处理。
-		if (percent > 0 && percent < SaPetrificationEvents.FULL_PERCENT) {
+		if (percent > 0 && percent < SaPetrificationState.FULL_PERCENT) {
 			return false;
 		}
-		return SaPetrificationEvents.isFullyPetrified(player);
+		return SaPetrificationState.isFullyPetrified(player);
 	}
 
 	/** 只在游戏内锁鼠标，ESC 菜单/死亡界面里放行 */
@@ -99,7 +99,7 @@ public final class SaPetrificationClient {
 		if (player == null) {
 			return;
 		}
-		if (getPercent(player) >= SaPetrificationEvents.LEG_PERCENT) {
+		if (getPercent(player) >= SaPetrificationState.LEG_PERCENT) {
 			clearMovementInput(player);
 		}
 		if (isFullyPetrified(player)) {
@@ -123,7 +123,7 @@ public final class SaPetrificationClient {
 		if (percent <= 0) {
 			return;
 		}
-		float ratio = Mth.clamp(percent / (float) SaPetrificationEvents.FULL_PERCENT, 0.0F, 1.0F);
+		float ratio = Mth.clamp(percent / (float) SaPetrificationState.FULL_PERCENT, 0.0F, 1.0F);
 		// inner 从 1.60（四角都碰不到）收到 0.32（只剩中间一小块），strength 逐渐拉满
 		float inner = 1.60F - ratio * 1.28F;
 		float strength = 0.10F + ratio * 0.88F;

@@ -1,6 +1,8 @@
 package ctn.stoneadventure.datagen.tag;
 
 import ctn.stoneadventure.datagen.SaTags;
+import ctn.stoneadventure.init.SaItems;
+import ctn.stonecraft.datagen.ScTags;
 import ctn.stonecraft.init.ScItems;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -64,9 +66,9 @@ public class SaItemTags extends ItemTagsProvider {
 			.add(ScItems.COMPRESSED_STONE_HOE_LV5.get())
 			.add(ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV4.get())
 			.add(ScItems.VERSATILE_COMPRESSED_STONE_TOOL_LV5.get())
-			.add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get())
-			.add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get())
-			.add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
 		tag(SaTags.ScItems.FORGE_ARMOR_LV4)
 			.add(ScItems.COMPRESSED_STONE_HELMET_LV4.get())
 			.add(ScItems.COMPRESSED_STONE_HELMET_LV5.get())
@@ -81,12 +83,20 @@ public class SaItemTags extends ItemTagsProvider {
 		tag(SaTags.ScItems.FORGE_SWORD_LV4)
 			.add(ScItems.COMPRESSED_STONE_SWORD_LV4.get())
 			.add(ScItems.COMPRESSED_STONE_SWORD_LV5.get())
-			.add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get())
-			.add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get())
-			.add(ScItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
 		tag(SaTags.ScItems.FORGE_CHESTPLATE_LV4)
 			.add(ScItems.COMPRESSED_STONE_CHESTPLATE_LV4.get())
 			.add(ScItems.COMPRESSED_STONE_CHESTPLATE_LV5.get());
 		tag(SaTags.ScItems.FORGE_AXE_LV4).add(ScItems.COMPRESSED_STONE_AXE_LV4.get()).add(ScItems.COMPRESSED_STONE_AXE_LV5.get());
+		tag(ScTags.ScItems.COMPRESSED_SWORD_TOOL)
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
+		tag(ScTags.ScItems.COMPRESSED_STONE_TOOL_LV5)
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get())
+			.add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
 	}
 }

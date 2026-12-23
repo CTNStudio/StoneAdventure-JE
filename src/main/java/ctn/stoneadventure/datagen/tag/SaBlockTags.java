@@ -38,6 +38,15 @@ public class SaBlockTags extends BlockTagsProvider {
 		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SaBlocks.PETRIFIED_OAK_LOG.get()).add(SaBlocks.PETRIFIED_OAK_LEAVES.get());
 		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(SaBlocks.PETRIFIED_HUSK.get());
 		tag(BlockTags.NEEDS_DIAMOND_TOOL).add(SaBlocks.PETRIFIED_HUSK.get());
+		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+			SaBlocks.VOLCANIC_ROCK.get(), SaBlocks.COOLED_VOLCANIC_ROCK.get(), SaBlocks.MOLTEN_VOLCANIC_ROCK.get(),
+			SaBlocks.PUMICE.get(), SaBlocks.RED_SCORIA.get(), SaBlocks.VOLCANIC_VENT.get()
+		);
+		tag(BlockTags.NEEDS_STONE_TOOL).add(
+			SaBlocks.VOLCANIC_ROCK.get(), SaBlocks.COOLED_VOLCANIC_ROCK.get(), SaBlocks.MOLTEN_VOLCANIC_ROCK.get(),
+			SaBlocks.PUMICE.get(), SaBlocks.RED_SCORIA.get(), SaBlocks.VOLCANIC_VENT.get()
+		);
+		tag(BlockTags.MINEABLE_WITH_SHOVEL).add(SaBlocks.VOLCANIC_ASH_BLOCK.get());
 	}
 
 	/**

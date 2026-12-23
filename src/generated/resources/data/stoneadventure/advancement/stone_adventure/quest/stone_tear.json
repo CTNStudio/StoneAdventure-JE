@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/stone_heart",
+  "criteria": {
+    "stone_adventure/quest/stone_tear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_tear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_tear.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:stone_tear"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_tear.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/stone_tear"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

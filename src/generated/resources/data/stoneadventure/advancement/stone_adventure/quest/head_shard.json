@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure/quest/head_debris",
+  "criteria": {
+    "stone_adventure/quest/head_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:head_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/head_shard.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:head_shard"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/head_shard.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/head_shard"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

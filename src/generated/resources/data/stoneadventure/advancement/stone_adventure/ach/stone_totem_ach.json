@@ -1,0 +1,38 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "ach/stone_totem_ach": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "stoneadventure:ancient_stone_totem"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/stone_totem_ach.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/ach/stone_totem_ach.title"
+    }
+  },
+  "requirements": [
+    [
+      "ach/stone_totem_ach"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

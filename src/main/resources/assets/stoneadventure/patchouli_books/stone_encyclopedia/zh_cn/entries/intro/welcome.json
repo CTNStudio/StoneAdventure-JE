@@ -1,22 +1,23 @@
 {
-  "name": "欢迎来到磐石之旅",
+  "name": "阅读说明",
   "icon": "minecraft:book",
   "category": "stoneadventure:intro",
   "sortnum": 0,
   "pages": [
     {
       "type": "text",
-      "text": "§l石界不是遗迹，而是一块仍在呼吸的石头。§r$(br2)在这里，圆石是土壤，石油是河流；石化不是传说，而是会沿着手指慢慢爬上来的重量。$(br2)这本《磐石大典》记下旅人最常问的路：从哪里开始，如何穿过石门，怎样在石头合拢之前挣脱。"
+      "text": "《磐石大典》是一本教程书。$(br2)它按游戏进度整理开局、前往石侵之界、石化与抵抗、石头锻造、生物与首领。$(br2)不需要从头读到尾；卡住时按左侧分类查对应章节。"
     },
     {
       "type": "relations",
       "entries": [
         "stoneadventure:intro/start",
         "stoneadventure:world/stonehaven",
-        "stoneadventure:petrification/overview"
+        "stoneadventure:petrification/overview",
+        "stoneadventure:chronicle/chapter_1"
       ],
       "title": "推荐阅读",
-      "text": "第一次踏入石界，先读「开局四步」，再读「石界」与「石化」。$(br2)若你已经在石界深处，直接翻到「石心与奇物」和「石界生灵」。$(br2)别急着把整本书读完；石界会用它自己的方式，替你翻到该看的那一页。"
+      "text": "第一次游玩，先读「开局四步」，再读「石侵之界」和「石化进度」。$(br2)准备远征时，读「生命之门」「石头锻造台」和「石侵之界生灵总览」。$(br2)想读旧文明的记述，翻到「石之纪事」。"
     }
   ],
   "priority": true

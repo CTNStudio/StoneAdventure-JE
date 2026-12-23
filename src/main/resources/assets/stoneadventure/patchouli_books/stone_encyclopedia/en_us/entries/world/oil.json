@@ -7,11 +7,11 @@
     {
       "type": "spotlight",
       "item": "stoneadventure:oil_bucket",
-      "text": "Oil is the Stone World's water, and the catalyst of its curse.$(br2)While standing in oil, petrification rises once every §b8 ticks§r, about 2.5 times faster than normal. A traveler with twenty health can go from zero to full in roughly two minutes.$(br2)An Oil Bucket can scoop it up, and the oil is also a crafting material."
+      "text": "Oil is deeply eroded water.$(br2)It still flows and can be scooped into a bucket, but it can no longer be drunk or used for irrigation. Touching it accelerates petrification.$(br2)While standing in oil, petrification rises once every §b8 ticks§r, about 2.5 times faster than normal. A traveler with twenty health can reach full petrification in roughly two minutes."
     },
     {
       "type": "text",
-      "text": "Oil is not drinking water, and it is not fuel.$(br2)It can be collected in a bucket and used to craft a §bPetrification Bead§r. The bead's recipe uses the Oil Bucket directly.$(br2)When you build a workshop beside an oil river, keep the furnace, the chests, and your way out above the oil line. One slip can cost you a Totem of the Unpetrified."
+      "text": "An Oil Bucket can be used to craft an §bEssence-Inlaid Bead·Petrification§r; the recipe uses the bucket directly.$(br2)When you build beside an oil river, keep the furnace, chests, and your way out above the oil line. A fall into oil builds petrification quickly."
     }
   ]
 }

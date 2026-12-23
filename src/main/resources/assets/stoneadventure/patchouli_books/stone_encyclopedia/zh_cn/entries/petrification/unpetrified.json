@@ -1,17 +1,27 @@
 {
-  "name": "不石：免疫与暂停",
-  "icon": "stoneadventure:inlaid_essence_bead_unpetrified",
+  "name": "不石药水",
+  "icon": "minecraft:potion",
   "category": "stoneadventure:petrification",
   "sortnum": 3,
   "pages": [
     {
       "type": "spotlight",
-      "item": "stoneadventure:inlaid_essence_bead_unpetrified",
-      "text": "§b不石药水§r与§b不石珠§r提供的是“压制”，不是永久免疫。$(br2)石化值在 §b50% 以下§r时，它们会完全阻止增长，并逐步清空；超过 50% 后，只能让增长暂停，不能把石壳推回去。$(br2)不石药水持续 §b1 分钟§r；不石珠只要装备在身上就一直生效。"
+      "item": "minecraft:potion",
+      "text": "§b不石药水§r是石化系的防护药水，持续 §b1 分钟§r。$(br2)石化值在 §b50% 以下§r时，它完全阻止增长并逐步清空；超过 50% 后只暂停增长。$(br2)十分钟护盾用§b不石图腾§r；护甲上的持续压制用§b镶髓石珠·不石§r。"
     },
     {
       "type": "text",
-      "text": "不石珠只有装在护甲槽才生效。$(br2)石化值超过 50% 后，它每 §b3 秒§r 消耗 1 点耐久，替你压住继续上涨的进度；50% 以下不耗耐久。$(br2)它适合常驻，但别把最后一点耐久带进深渊；图腾、药水与石心要留一套备用。"
+      "text": "酿造时，以§b镶髓石珠·不石§r为材料，把普通药水酿成不石药水。$(br2)出门前喝一瓶，适合短途探索；长时间待在石油河或深渊，带图腾与不石词条更稳。$(br2)§b去石药水§r是另一条线：它负责瞬间清空，不石药水负责压制增长。"
+    },
+    {
+      "type": "relations",
+      "entries": [
+        "stoneadventure:workshop/inlaid_essence_bead",
+        "stoneadventure:petrification/unpetrification",
+        "stoneadventure:petrification/totem"
+      ],
+      "title": "继续阅读",
+      "text": "不石词条的镶嵌与耐久消耗见「镶髓石珠」；瞬间清空见「去石」；完整护盾见「不石图腾」。"
     }
   ]
 }

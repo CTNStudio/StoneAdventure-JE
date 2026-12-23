@@ -22,6 +22,13 @@ public final class SaKeyMappings {
 		GLFW.GLFW_KEY_G,
 		CATEGORY
 	);
+	public static final KeyMapping STONE_HEART_HUD = new KeyMapping(
+		"key.stoneadventure.stone_heart_hud",
+		KeyConflictContext.IN_GAME,
+		InputConstants.Type.KEYSYM,
+		GLFW.GLFW_KEY_H,
+		CATEGORY
+	);
 	public static final KeyMapping STRUGGLE = new KeyMapping(
 		"key.stoneadventure.struggle",
 		KeyConflictContext.IN_GAME,
@@ -36,6 +43,7 @@ public final class SaKeyMappings {
 	@SubscribeEvent
 	public static void register(RegisterKeyMappingsEvent event) {
 		event.register(STONE_HEART_RESCUE);
+		event.register(STONE_HEART_HUD);
 		event.register(STRUGGLE);
 	}
 }

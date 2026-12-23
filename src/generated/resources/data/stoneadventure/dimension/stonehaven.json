@@ -26,12 +26,14 @@
         "stoneadventure:stone_hoodoo_fields",
         "stoneadventure:stone_hoodoo_fields",
         "stoneadventure:stone_hoodoo_fields",
+        "stoneadventure:deep_erosion",
+        "stoneadventure:deep_erosion",
         "minecraft:plains",
         "minecraft:forest",
         "minecraft:desert"
       ],
-      "deep_biome": "minecraft:deep_dark",
-      "river_biome": "stoneadventure:oil_river"
+      "river_biome": "stoneadventure:oil_river",
+      "volcanic_biome": "stoneadventure:volcanic_fields"
     },
     "settings": "stoneadventure:stonehaven"
   }

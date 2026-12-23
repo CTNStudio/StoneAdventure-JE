@@ -6,16 +6,16 @@
   "pages": [
     {
       "type": "text",
-      "text": "The early game fits into four steps:$(br2)$(li)§lBegin§r: quarry, compress, and make your first set of stone tools.$(br)$(li)§lOpen§r: build a frame of tier-three compressed cobblestone and light it with a Stone Star.$(br)$(li)§lAdapt§r: once inside, stay away from oil. It is this world's water, and its quickest source of petrification.$(br)$(li)§lDescend§r: find an Ancient Stone Altar, take the Sacrificial Blade, and wake the Stone Totem through the blood rite."
+      "text": "The early game fits into four steps:$(br2)$(li)§lBegin§r: quarry, compress, and make your first set of stone tools.$(br)$(li)§lOpen§r: build a frame of tier-three compressed cobblestone and light the Gate of Life with a Stone Star.$(br)$(li)§lAdapt§r: once inside, stay away from oil. It is deeply eroded water, and the quickest source of petrification.$(br)$(li)§lDescend§r: find an Ancient Stone Altar, take the Sacrificial Blade, and wake the Stone Totem through the blood rite."
     },
     {
       "type": "spotlight",
       "item": "stonecraft:compressed_cobblestone_lv3",
-      "text": "The frame accepts only §btier-three compressed cobblestone§r. Push the compression chain to tier three before you plan an expedition.$(br2)Leave an opening of at least §b2×3§r inside the frame, then right-click the opening with a §bStone Star§r. A larger frame makes a larger gate, but you do not need a monument on your first night."
+      "text": "The frame accepts only §btier-three compressed cobblestone§r. Push the compression chain to tier three before you plan an expedition.$(br2)Leave an opening of at least §b2×3§r inside the frame, then right-click the opening with a §bStone Star§r. A larger frame makes a larger gate."
     },
     {
       "type": "text",
-      "text": "Do not rush into a mine on the first night. Bring stone, torches, food, and at least one weapon that can handle stone-born creatures.$(br2)If you plan to stay, carry a §bTotem of the Unpetrified§r or a §bPotion of Unpetrification§r. They will not make you immortal, but they can give you one more chance when the shell closes."
+      "text": "Do not rush into a mine on the first night. Bring stone, torches, food, and at least one weapon that can handle stone-born creatures.$(br2)If you plan to stay, carry a §bUnpetrified Totem§r or a §bPotion of Unpetrification§r. They can give you one more chance when the shell closes."
     }
   ]
 }

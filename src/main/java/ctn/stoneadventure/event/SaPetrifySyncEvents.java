@@ -1,5 +1,6 @@
 package ctn.stoneadventure.event;
 
+import ctn.stoneadventure.common.petrification.SaPetrificationState;
 import ctn.stoneadventure.common.petrification.SaPetrificationSync;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +22,7 @@ public final class SaPetrifySyncEvents {
 			return;
 		}
 		if (event.getTarget() instanceof LivingEntity target) {
-			SaPetrificationSync.syncTo(player, target, SaPetrificationEvents.getPercent(target));
+			SaPetrificationSync.syncTo(player, target, SaPetrificationState.getPercent(target));
 		}
 	}
 }

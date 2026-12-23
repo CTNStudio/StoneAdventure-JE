@@ -1,0 +1,33 @@
+{
+  "parent": "stoneadventure:stone_adventure",
+  "criteria": {
+    "stone_adventure/quest/stone_heart": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneadventure:stone_heart"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_heart.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stoneadventure:stone_heart"
+    },
+    "title": {
+      "translate": "advancements.stoneadventure.stone_adventure/quest/stone_heart.title"
+    }
+  },
+  "requirements": [
+    [
+      "stone_adventure/quest/stone_heart"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -56,7 +56,7 @@
               "function": "minecraft:enchanted_count_increase"
             }
           ],
-          "name": "stonecraft:stone_star"
+          "name": "stoneadventure:stone_star"
         }
       ],
       "rolls": 1.0

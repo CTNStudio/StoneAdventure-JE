@@ -78,9 +78,16 @@ public class SaI18JaJp extends LanguageProvider {
 		add(SaCreativeModeTabs.STONE_ADVENTURE, "Stone Adventure");
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-石化ブロック");
 		add(SaItems.STONE_HEART.get(), "石の心");
+		add("lore.stoneadventure.stone_heart_level", "石の心の等級：%s");
+		add(SaItems.STONE_STAR.get(), "石の星");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "究極圧縮石の剣 ACT1");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "究極圧縮石の剣 ACT2");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "究極圧縮石の剣 ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "深淵の石の星");
 		add(SaItems.NETHER_STONE_STAR.get(), "ネザー石の星");
 		add(SaItems.END_STONE_STAR.get(), "エンド石の星");
+		add(SaItems.GLASSROCK_SHARD.get(), "瑠璃岩の欠片");
+		add(SaItems.ABYSS_GLASSROCK_SHARD.get(), "深淵の瑠璃の欠片");
 		add(SaItems.BUDDING_STONE.get(), "芽吹きの石");
 		add(SaItems.SACRIFICIAL_BLADE.get(), "生贄の短刀");
 		add(SaItems.VEILED_STONE.get(), "隠生の石");
@@ -122,6 +129,14 @@ public class SaI18JaJp extends LanguageProvider {
 		add(SaItems.INLAID_ESSENCE_BEAD_SUNDER.get(), "石髄はめ込み玉·§4破甲§r");
 		add(SaItems.INLAID_ESSENCE_BEAD_DAZE.get(), "石髄はめ込み玉·§8眩暈§r");
 		add(SaBlocks.STONE_TOTEM_DOLL.get(), "石のトーテム人形");
+		add(SaBlocks.VOLCANIC_ROCK.get(), "火山岩");
+		add(SaBlocks.COOLED_VOLCANIC_ROCK.get(), "冷却火山岩");
+		add(SaBlocks.MOLTEN_VOLCANIC_ROCK.get(), "溶融火山岩");
+		add(SaBlocks.PUMICE.get(), "軽石");
+		add(SaBlocks.RED_SCORIA.get(), "赤スコリア");
+		add(SaBlocks.VOLCANIC_ASH_BLOCK.get(), "火山灰ブロック");
+		add(SaBlocks.VOLCANIC_VENT.get(), "火口");
+		add(SaItems.VOLCANIC_ASH.get(), "火山灰");
 		//endregion
 
 		//region 药水
@@ -167,7 +182,7 @@ public class SaI18JaJp extends LanguageProvider {
 		add(SaEntityTypes.SNATCHER.get(), "略奪者");
 		add(SaEntityTypes.SPIRE_REMNANT.get(), "高塔の残裔");
 		add(SaEntityTypes.STONE_FISSURING_HUSK.get(), "裂け石殻");
-		add(SaEntityTypes.ABYSSAL_SENTINEL.get(), "深淵の衛士");
+		add(SaEntityTypes.ABYSS_BEAST.get(), "深淵の獣");
 		add(SaEntityTypes.ABYSS_WORM.get(), "深淵の蠕虫");
 		add(SaEntityTypes.ABYSS_EYE.get(), "深淵の眼");
 		//endregion
@@ -176,7 +191,7 @@ public class SaI18JaJp extends LanguageProvider {
 		add(SaItems.ABYSS_WORM_SPAWN_EGG.get(), "深淵の蠕虫のスポーンエッグ");
 		add(SaItems.ABYSS_EYE_SPAWN_EGG.get(), "深淵の眼のスポーンエッグ");
 		add(SaItems.SPIRE_REMNANT_SPAWN_EGG.get(), "高塔の残裔のスポーンエッグ");
-		add(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(), "深淵の衛士のスポーンエッグ");
+		add(SaItems.ABYSS_BEAST_SPAWN_EGG.get(), "深淵の獣のスポーンエッグ");
 		add(SaItems.STONE_GUARD_SPAWN_EGG.get(), "石のガードのスポーンエッグ");
 		add(SaItems.SCULK_STATUE_SPAWN_EGG.get(), "スカルク石像のスポーンエッグ");
 		add(SaItems.MOSSY_STONE_GUARD_SPAWN_EGG.get(), "苔石ガードのスポーンエッグ");
@@ -202,7 +217,12 @@ public class SaI18JaJp extends LanguageProvider {
 		add(SaItems.PALE_MARTYR_SPAWN_EGG.get(), "白衣の殉教者のスポーンエッグ");
 		//endregion
 
-		//region 音效字幕
+		//region 群系
+	add("biome.stoneadventure.volcanic_fields", "火山原野");
+	add("biome.stoneadventure.deep_erosion", "深部侵食");
+	//endregion
+
+	//region 音效字幕
 		addEntitySubtitles("stone_guard", "石のガード");
 		addEntitySubtitles("mossy_stone_guard", "苔石ガード");
 		addSubtitle("stone_transform", "石ガードの変貌");
@@ -255,6 +275,7 @@ public class SaI18JaJp extends LanguageProvider {
 		add("stoneadventure.pale_martyr.binding_hint_low", "レベル 55 に達してから、もう一度石化した遺骸を右クリックする");
 		add("stoneadventure.pale_martyr.binding_hud", "遺骸の共鳴 · 白衣の殉教者");
 		add("stoneadventure.pale_martyr.binding_started", "石化した遺骸があなたと共鳴した。もう一度右クリックで召喚できる");
+		add("stoneadventure.abyss_eye.sky_gaze", "千眼の凝視");
 		add("stoneadventure.pale_martyr.phase2", "白衣の殉教者が自らの殻を引き裂いた");
 		add("stoneadventure.pale_martyr.seal_claimed", "七兆の印石があなたを主と認めた");
 		add("stoneadventure.petrified_husk.awaken", "石化した遺骸が目覚めた");
@@ -286,6 +307,7 @@ public class SaI18JaJp extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "沈んだ古の石の祭壇");
 		addEntitySubtitles("pale_martyr", "白衣の殉教者");
 		addEntitySubtitles("pale_martyr_shard", "殉教者の欠片");
+		addAdvancement("stone_adventure/ach/ultimate_sword", "究極のエクスカリバー", "究極の圧縮石の剣を入手する");
 		//endregion
 
 	}

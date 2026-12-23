@@ -2,16 +2,24 @@
   "name": "Stone Guard",
   "icon": "stoneadventure:stone_guard_spawn_egg",
   "category": "stoneadventure:bestiary",
-  "sortnum": 0,
+  "sortnum": 1,
   "pages": [
     {
       "type": "spotlight",
       "item": "stoneadventure:stone_guard_spawn_egg",
-      "text": "The Stone Guard is the most common melee stone-born creature, and its attacks carry §bSlowness§r.$(br2)Its variants include mossy, sandstone, deepslate, molten, and elder guards. Each variant has its own armor, damage, and transformation.$(br2)A guard that stands in water long enough turns mossy. One that falls into lava may turn molten."
+      "text": "The §bStone Guard§r is the most common melee stone-born creature. A base individual has §b36 health§r and §b7 attack§r, and its hits apply Slowness. It breaks doors, ignores sunlight, and does not turn into a drowned in water.$(br2)It only attacks non-stone targets. Stone and stone-born creatures do not fight each other."
     },
     {
       "type": "text",
-      "text": "Stone Guards are immune to petrification. Do not waste a Petrification Bead or a petrifying potion on them.$(br2)They are called by the Stone Tide, and they guard Ancient Stone Altars, stone rooms, and several other structures.$(br2)A pickaxe deals extra damage to fully petrified creatures, but not to Stone Guards. They were stone from the beginning."
+      "text": "§bMossy Stone Guard§r: 30 health, hits apply Poison; it swims, and a Stone Guard that stays in rain or water long enough becomes one.$(br2)§bSandstone Guard§r: 40 health, hits apply Hunger; common in dry sandstone country.$(br2)§bDeepslate Guard§r: 46 health, spawns deep underground, hits apply Slowness; it can also transform when wet or hot."
+    },
+    {
+      "type": "text",
+      "text": "§bElder Stone Guard§r: 40 health, guards ancient places such as the Ancient Stone Altar, hits apply Slowness; it can turn mossy in rain or molten in fire.$(br2)§bMolten Elder Stone Guard§r: 24 health, fire immune, hits apply Slowness; born when an Elder Stone Guard burns.$(br2)§bMolten Stone Guard§r: 20 health and 8 attack, hits apply Weakness, fire immune; a Stone Guard that stays in lava or fire becomes one."
+    },
+    {
+      "type": "text",
+      "text": "Guard strength scales with difficulty and nearby players.$(br2)Keep your distance and break them one at a time; their hits slow you, and a surrounded traveler rarely gets away.$(br2)Stone Guards are immune to petrification, but the §bUnpetrified Totem§r and the Potion of Unpetrified still protect you. Do not waste §bEssence-Inlaid Bead·Petrification§r."
     }
   ]
 }

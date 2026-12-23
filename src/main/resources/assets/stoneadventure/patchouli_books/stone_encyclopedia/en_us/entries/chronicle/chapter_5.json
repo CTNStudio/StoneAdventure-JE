@@ -1,0 +1,36 @@
+{
+  "name": "Chapter 3 · Truth Enters Play",
+  "icon": "stoneadventure:stone_heart",
+  "category": "stoneadventure:chronicle",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "text",
+      "text": "§lStone Heart§r$(br2)Defeat the Spire Remnant to obtain a Stone Heart. Consume it to gain 4 points of Stone Heart health, which can absorb damage."
+    },
+    {
+      "type": "text",
+      "text": "The shadow of calamity fell upon the spire. At last, the King understood, he was as foolish as his father. How could that towering and sturdy tower hold back the coming of doom? Like his father did back then, he raised his blade and paid for his sins with his life."
+    },
+    {
+      "type": "text",
+      "text": "§lSacrificial Blade§r$(br2)Find the Sacrificial Blade within the Ancient Stone Altar.$(br2)\"This sacred vessel has proven its worth in your hands. Sacrius, ascend.\""
+    },
+    {
+      "type": "text",
+      "text": "§lBlood Bottle§r$(br2)While holding a glass bottle, use the Sacrificial Blade to obtain a Blood Bottle.$(br2)\"Behold, citizens! This is the sacred blood spoken of by Falsus Magus, flowing within such a lowly being!\""
+    },
+    {
+      "type": "text",
+      "text": "§lErsatz Blood Vial§r$(br2)Craft an Ersatz Blood Vial from a Blood Bottle in a crafting table.$(br2)\"Falsus Magus! You promised me! Then why is this blood impure?!\""
+    },
+    {
+      "type": "text",
+      "text": "§lBlood Offering Vial§r$(br2)Place the Ersatz Blood Vial in a brewing stand and purify it using a Stone Star.$(br2)No one answered. Sacrius swayed in the wind, as destiny pointed toward a clear and terrifying path."
+    },
+    {
+      "type": "text",
+      "text": "§lActivated Blood Sacrifice Pillar§r$(br2)Pour the Blood Offering Vial into the Blood Sacrifice Pillar at the center of the Ancient Stone Altar, then mine it.$(br2)\"Falsus Magus has deceived us! This is no herald of salvation, it is the prologue of calamity!\""
+    }
+  ]
+}

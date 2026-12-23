@@ -78,9 +78,16 @@ public class SaI18RuRu extends LanguageProvider {
 		add(SaCreativeModeTabs.STONE_ADVENTURE, "Stone Adventure");
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-Окаменевшие блоки");
 		add(SaItems.STONE_HEART.get(), "Каменное сердце");
+		add("lore.stoneadventure.stone_heart_level", "Уровень Каменного сердца: %s");
+		add(SaItems.STONE_STAR.get(), "Каменная звезда");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "Конечный прессованный каменный меч, акт 1");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "Конечный прессованный каменный меч, акт 2");
+		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "Конечный прессованный каменный меч, акт 3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "Звезда бездны");
 		add(SaItems.NETHER_STONE_STAR.get(), "Звезда нижнего мира");
 		add(SaItems.END_STONE_STAR.get(), "Звезда Энда");
+		add(SaItems.GLASSROCK_SHARD.get(), "Осколок стеклянной породы");
+		add(SaItems.ABYSS_GLASSROCK_SHARD.get(), "Осколок абиссального стекла");
 		add(SaItems.BUDDING_STONE.get(), "Пробуждающийся камень");
 		add(SaItems.SACRIFICIAL_BLADE.get(), "Жертвенный клинок");
 		add(SaItems.VEILED_STONE.get(), "Сокрытый камень");
@@ -122,6 +129,14 @@ public class SaI18RuRu extends LanguageProvider {
 		add(SaItems.INLAID_ESSENCE_BEAD_SUNDER.get(), "Бусина эссенции·§4Бронебой§r");
 		add(SaItems.INLAID_ESSENCE_BEAD_DAZE.get(), "Бусина эссенции·§8Дурман§r");
 		add(SaBlocks.STONE_TOTEM_DOLL.get(), "Каменная фигурка тотема");
+		add(SaBlocks.VOLCANIC_ROCK.get(), "Вулканическая порода");
+		add(SaBlocks.COOLED_VOLCANIC_ROCK.get(), "Остывшая вулканическая порода");
+		add(SaBlocks.MOLTEN_VOLCANIC_ROCK.get(), "Расплавленная вулканическая порода");
+		add(SaBlocks.PUMICE.get(), "Пемза");
+		add(SaBlocks.RED_SCORIA.get(), "Красный вулканический шлак");
+		add(SaBlocks.VOLCANIC_ASH_BLOCK.get(), "Блок вулканического пепла");
+		add(SaBlocks.VOLCANIC_VENT.get(), "Вулканическое жерло");
+		add(SaItems.VOLCANIC_ASH.get(), "Вулканический пепел");
 		//endregion
 
 		//region 药水
@@ -167,7 +182,7 @@ public class SaI18RuRu extends LanguageProvider {
 		add(SaEntityTypes.SNATCHER.get(), "Хищник");
 		add(SaEntityTypes.SPIRE_REMNANT.get(), "Остаток шпиля");
 		add(SaEntityTypes.STONE_FISSURING_HUSK.get(), "Расколотая каменная оболочка");
-		add(SaEntityTypes.ABYSSAL_SENTINEL.get(), "Страж бездны");
+		add(SaEntityTypes.ABYSS_BEAST.get(), "Зверь бездны");
 		add(SaEntityTypes.ABYSS_WORM.get(), "Червь бездны");
 		add(SaEntityTypes.ABYSS_EYE.get(), "Око бездны");
 		//endregion
@@ -176,7 +191,7 @@ public class SaI18RuRu extends LanguageProvider {
 		add(SaItems.ABYSS_WORM_SPAWN_EGG.get(), "Яйцо призыва: Червь бездны");
 		add(SaItems.ABYSS_EYE_SPAWN_EGG.get(), "Яйцо призыва: Око бездны");
 		add(SaItems.SPIRE_REMNANT_SPAWN_EGG.get(), "Яйцо призыва: Остаток шпиля");
-		add(SaItems.ABYSSAL_SENTINEL_SPAWN_EGG.get(), "Яйцо призыва: Страж бездны");
+		add(SaItems.ABYSS_BEAST_SPAWN_EGG.get(), "Яйцо призыва: Зверь бездны");
 		add(SaItems.STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Каменный страж");
 		add(SaItems.SCULK_STATUE_SPAWN_EGG.get(), "Яйцо призыва: Скулковая статуя");
 		add(SaItems.MOSSY_STONE_GUARD_SPAWN_EGG.get(), "Яйцо призыва: Замшелый страж");
@@ -202,7 +217,12 @@ public class SaI18RuRu extends LanguageProvider {
 		add(SaItems.PALE_MARTYR_SPAWN_EGG.get(), "Яйцо призыва: Белый мученик");
 		//endregion
 
-		//region 音效字幕
+		//region 群系
+	add("biome.stoneadventure.volcanic_fields", "Вулканические поля");
+	add("biome.stoneadventure.deep_erosion", "Глубокая эрозия");
+	//endregion
+
+	//region 音效字幕
 		addEntitySubtitles("stone_guard", "Каменный страж");
 		addEntitySubtitles("mossy_stone_guard", "Замшелый каменный страж");
 		addSubtitle("stone_transform", "Превращение каменного стража");
@@ -255,6 +275,7 @@ public class SaI18RuRu extends LanguageProvider {
 		add("stoneadventure.pale_martyr.binding_hint_low", "Достигните 55 уровня и снова нажмите ПКМ по окаменевшим останкам");
 		add("stoneadventure.pale_martyr.binding_hud", "Резонанс останков · Бледный мученик");
 		add("stoneadventure.pale_martyr.binding_started", "Останки вступили с вами в резонанс; нажмите ПКМ ещё раз, чтобы призвать");
+		add("stoneadventure.abyss_eye.sky_gaze", "Взор тысячи очей");
 		add("stoneadventure.pale_martyr.phase2", "Бледный мученик разрывает собственную оболочку");
 		add("stoneadventure.pale_martyr.seal_claimed", "Камень семи печатей признал вас своим хозяином");
 		add("stoneadventure.petrified_husk.awaken", "Окаменевшие останки пробудились");
@@ -286,6 +307,7 @@ public class SaI18RuRu extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "Затонувший древний каменный алтарь");
 		addEntitySubtitles("pale_martyr", "Бледный мученик");
 		addEntitySubtitles("pale_martyr_shard", "Осколок мученика");
+		addAdvancement("stone_adventure/ach/ultimate_sword", "Абсолютный Экскалибур", "Получите абсолютный сжатый каменный меч");
 		//endregion
 
 	}

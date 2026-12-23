@@ -12,8 +12,8 @@
     "stonecraft:compressed_stone_hoe_lv5",
     "stonecraft:versatile_compressed_stone_tool_lv4",
     "stonecraft:versatile_compressed_stone_tool_lv5",
-    "stonecraft:ultimate_compressed_stone_sword_act1",
-    "stonecraft:ultimate_compressed_stone_sword_act2",
-    "stonecraft:ultimate_compressed_stone_sword_act3"
+    "stoneadventure:ultimate_compressed_stone_sword_act1",
+    "stoneadventure:ultimate_compressed_stone_sword_act2",
+    "stoneadventure:ultimate_compressed_stone_sword_act3"
   ]
 }

@@ -40,7 +40,7 @@
                   "function": "minecraft:explosion_decay"
                 }
               ],
-              "name": "stoneadventure:abyss_stone_star"
+              "name": "minecraft:echo_shard"
             }
           ]
         }
