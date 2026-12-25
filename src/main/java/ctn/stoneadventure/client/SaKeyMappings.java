@@ -11,7 +11,6 @@ import org.lwjgl.glfw.GLFW;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 自定义按键：石心共鸣（默认 G）。 */
 @EventBusSubscriber(modid = SA_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class SaKeyMappings {
 	public static final String CATEGORY = "key.categories.stoneadventure";

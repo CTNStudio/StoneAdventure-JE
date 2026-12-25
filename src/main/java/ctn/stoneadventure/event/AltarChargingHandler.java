@@ -28,7 +28,6 @@ import java.util.UUID;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 石召唤祭坛：灌血后计时充能，充满时图腾从地下升起并强制附近玩家换位。 */
 @EventBusSubscriber(
 	modid = SA_ID
 )
@@ -42,7 +41,6 @@ public class AltarChargingHandler {
 
 	//region 事件入口
 
-	/** 每 tick 推进充能、升腾、临时无敌三条计时。 */
 	@SubscribeEvent
 	public static void onServerTick(Post event) {
 		tickCharging();
@@ -54,14 +52,12 @@ public class AltarChargingHandler {
 
 	//region 祭坛充能
 
-	/** 让某个祭坛方块开始充能。 */
 	public static void startCharging(ServerLevel level, BlockPos pos) {
 		BlockPos p = pos.immutable();
 		CHARGING.put(p, 100);
 		LEVELS.put(p, level);
 	}
 
-	/** 推进所有祭坛的充能计时，归零时召唤升腾中的石图腾。 */
 	private static void tickCharging() {
 		if (CHARGING.isEmpty()) {
 			return;
@@ -100,7 +96,6 @@ public class AltarChargingHandler {
 
 	//region 图腾升腾
 
-	/** 在祭坛上方生成石图腾，先埋在地下，再交给升腾计时抬上来。 */
 	private static void summonRisingTotem(ServerLevel level, BlockPos pos) {
 		AncientStoneTotemEntity totem = (AncientStoneTotemEntity)SaEntityTypes.ANCIENT_STONE_TOTEM.get().create(level);
 		if (totem == null) {
@@ -131,7 +126,6 @@ public class AltarChargingHandler {
 		level.playSound(null, pos, SaSoundEvents.SACRIFICIAL_BLOOD_INFUSION.get(), SoundSource.BLOCKS, 1.5F, 0.5F);
 	}
 
-	/** 推进所有图腾的升腾动画，到位后解重力并把图腾和附近玩家传送到安全点。 */
 	private static void tickRising(Post event) {
 		if (RISING.isEmpty()) {
 			return;
@@ -163,7 +157,6 @@ public class AltarChargingHandler {
 				continue;
 			}
 
-			// 三次方缓出，越接近终点越慢。
 			float t = (float)elapsed / data.total();
 			float eased = 1.0F - (1.0F - t) * (1.0F - t) * (1.0F - t);
 			Vec3 p = data.from().lerp(data.to(), eased);
@@ -180,7 +173,6 @@ public class AltarChargingHandler {
 
 	//region 临时无敌
 
-	/** 图腾刚生成时的无敌计时，归零后关掉无敌。 */
 	private static void tickInvulnerable(Post event) {
 		if (INVULN_TIMERS.isEmpty()) {
 			return;
@@ -211,7 +203,6 @@ public class AltarChargingHandler {
 
 	//region 落点搜索
 
-	/** 把图腾和附近的玩家各自扔到 12-18 格外的安全落点。 */
 	private static void randomTeleportNearby(ServerLevel level, BlockPos origin, AncientStoneTotemEntity totem) {
 		Random rand = new Random();
 		BlockPos totemTarget = findSafeSpot(level, origin, rand, 12, 18);
@@ -229,7 +220,6 @@ public class AltarChargingHandler {
 		}
 	}
 
-	/** 在半径区间内随机找一格「脚下实心、上方两格空」的位置，30 次都失败返回 null。 */
 	private static BlockPos findSafeSpot(ServerLevel level, BlockPos origin, Random rand, int minR, int maxR) {
 		for (int attempt = 0; attempt < 30; attempt++) {
 			int dx = rand.nextInt(maxR * 2 + 1) - maxR;
@@ -249,7 +239,6 @@ public class AltarChargingHandler {
 
 	//endregion
 
-	/** 单只图腾的升腾进度：起点、终点、总 tick 数与已过 tick 数。 */
 	private record RiseData(AncientStoneTotemEntity entity, Vec3 from, Vec3 to, int total, int elapsed) {
 	}
 }

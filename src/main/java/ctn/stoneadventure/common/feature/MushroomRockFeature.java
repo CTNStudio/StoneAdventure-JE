@@ -20,7 +20,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 public class MushroomRockFeature extends Feature<NoneFeatureConfiguration> {
-	/** 允许的最大地面落差（整个占地范围内）。 */
 	private static final int MAX_SLOPE = 3;
 
 	private final ResourceLocation templateId;
@@ -54,7 +53,6 @@ public class MushroomRockFeature extends Feature<NoneFeatureConfiguration> {
 		int minX = origin.getX() - size.getX() / 2;
 		int minZ = origin.getZ() - size.getZ() / 2;
 
-		// 模板是完整体积，按整个占地取最高地面；放在最高处并补平下坡侧，角落才不会悬空。
 		int highest = Integer.MIN_VALUE;
 		int lowest = Integer.MAX_VALUE;
 		for (int x = 0; x < size.getX(); x++) {
@@ -65,7 +63,6 @@ public class MushroomRockFeature extends Feature<NoneFeatureConfiguration> {
 			}
 		}
 		if (highest - lowest > MAX_SLOPE) {
-			// 悬崖或洞口直接跳过，别把石头架成柱子。
 			return false;
 		}
 

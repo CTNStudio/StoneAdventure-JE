@@ -10,7 +10,7 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
 public class SaTriggerTypes {
 	public static final DeferredRegister<CriterionTrigger<?>> TRIGGER_TYPES = DeferredRegister.create(Registries.TRIGGER_TYPE, SA_ID);
-	
+
 	public static final DeferredHolder<CriterionTrigger<?>, SaCountTrigger> QUEST_COUNT_TRIGGER =
 		TRIGGER_TYPES.register("quest_count", SaCountTrigger::new);
 }

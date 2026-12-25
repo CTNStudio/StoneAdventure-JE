@@ -6,7 +6,6 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
-/** 去石药水：瞬间清空石化值。 */
 public class SaUnpetrificationEffect extends MobEffect {
 	public SaUnpetrificationEffect() {
 		super(MobEffectCategory.BENEFICIAL, 0xF2F2F2);

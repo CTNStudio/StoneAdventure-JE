@@ -19,10 +19,10 @@ repositories {
     maven { url = uri("https://neoforged.forgecdn.net/mojang-meta") }
     // 原版库
     maven { url = uri("https://libraries.minecraft.net/") }
-    // 常用公共库（gson、slf4j、asm 等）
+    // 常用公共库
     maven { url = uri("https://maven.aliyun.com/repository/public") }
 
-    // Modrinth（磐石大典 Patchouli 从这里拿）
+    // Modrinth
     maven {
         url = uri("https://api.modrinth.com/maven")
         content {
@@ -30,7 +30,7 @@ repositories {
         }
     }
 
-    // Curse Maven (用于 CurseForge 模组)
+    // Curse Maven
     maven {
         url = uri("https://www.cursemaven.com")
         content {
@@ -38,7 +38,7 @@ repositories {
         }
     }
 
-    // BlameJared 的 Forge 相关仓库（JEI 等）
+    // BlameJared的Forge相关仓库
     maven {
         url = uri("https://maven.blamejared.com/")
     }
@@ -57,7 +57,6 @@ java {
 neoForge {
     version = project.neo_version
 
-    // 反编译产物里用到的 AT（Entity.random / Vindicator.isJohnny / SpawnEggItem.BY_ID）
     accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
 
     parchment {
@@ -105,8 +104,6 @@ neoForge {
     }
 }
 
-// StoneCraft 直接引用 libs/ 下的本地构建产物，
-// 所以不再需要把前置的源码编进本工程（src/stonecraft 仅保留作参考，不参与构建）。
 sourceSets {
     main {
         resources {
@@ -121,14 +118,14 @@ configurations {
 
 dependencies {
 
-    // 前置 StoneCraft（本地构建，放在 libs/ 下；需要更新时直接替换该 jar）
+    // 前置 StoneCraft
     implementation files("libs/stonecraft-1.0.7_part2.jar")
 
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    // 磐石大典（Patchouli）开发运行时；只用于 runClient 验证手册，不参与编译。
+
     localRuntime "maven.modrinth:nU0bVIaL:BIogJv2D"
 }
 
@@ -167,7 +164,7 @@ publishing {
     }
 }
 
-// main / generated / modMetadata 三个资源目录可能撞名字，以先出现的（main）为准
+
 tasks.named('processResources', ProcessResources).configure {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

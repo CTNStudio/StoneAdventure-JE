@@ -9,7 +9,6 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 把某个生物的石化百分比推送给正在追踪它的客户端（包含本人）。 */
 public record SaPetrifySyncPayload(int entityId, int percent) implements CustomPacketPayload {
 	public static final Type<SaPetrifySyncPayload> TYPE =
 		new Type<>(path("petrify_sync"));

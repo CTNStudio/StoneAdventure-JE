@@ -10,7 +10,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 完全石化时按 G 发送石心共鸣请求。 */
 @EventBusSubscriber(modid = SA_ID, value = Dist.CLIENT)
 public final class SaStoneHeartRescueKey {
 	private SaStoneHeartRescueKey() {

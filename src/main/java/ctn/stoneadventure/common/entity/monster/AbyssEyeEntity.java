@@ -2,10 +2,12 @@ package ctn.stoneadventure.common.entity.monster;
 
 import ctn.stoneadventure.common.petrification.SaPetrificationProtection;
 import ctn.stoneadventure.common.petrification.SaPetrificationState;
+import ctn.stoneadventure.init.SaSoundEvents;
 import ctn.stoneadventure.init.SaEntityTypes;
 import ctn.stoneadventure.network.SaSkyGazePayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
@@ -17,7 +19,6 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent.BossBarColor;
@@ -25,6 +26,7 @@ import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -54,12 +56,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * 深渊之眼：深暗之域的巨眼 Boss。一阶段技能表（按冷却轮转，施法时定身）：
- * 千目悬空·双瞳 / 石化凝视 / 碎瞳弹幕 / 暗潮冲击 / 瞳影置换 / 幽匿呼唤 / 终幕·千目合璧。
- * 生命降到狂暴血线后进入第二形态：上限 +400 并立刻回满，切换二阶段模型与技能表：
- * 千目轮转·三叠 / 裂界十字 / 归墟奇点 / 瞳光轮转 / 深渊兽潮 / 终焉·千目风暴。
- */
 public class AbyssEyeEntity extends Monster {
 	private static final float ENRAGE_RATIO = 0.33F;
 	private static final EntityDataAccessor<Boolean> DATA_PHASE_TWO = SynchedEntityData.defineId(AbyssEyeEntity.class, EntityDataSerializers.BOOLEAN);
@@ -79,8 +75,8 @@ public class AbyssEyeEntity extends Monster {
 	private static final int SKILL_P2_BEAMS = 11;
 	private static final int SKILL_P2_SWARM = 12;
 	private static final int SKILL_P2_STORM = 13;
-	/** 一个技能结束后到下一个技能开始之间的停顿。 */
 	private static final int CAST_GAP_TICKS = 24;
+	private static final float SKILL_DEBUFF_CHANCE = 0.35F;
 
 	private int activeSkill = SKILL_NONE;
 	private int skillElapsed;
@@ -92,9 +88,7 @@ public class AbyssEyeEntity extends Monster {
 	//endregion
 
 	//region 千目悬空·双瞳
-	/** 单轮特效 6.4 秒（128 tick）的 V2 像素风时间轴：2.35s 发射、2.70s 命中、5.45s 收束。 */
 	private static final int GAZE_TICKS = 128;
-	/** 第二轮巨眼比第一轮晚 1.4 秒出现并错开 22.5°。 */
 	private static final int GAZE_VOLLEY_GAP = 28;
 	private static final int GAZE_TOTAL = GAZE_VOLLEY_GAP + GAZE_TICKS;
 	private static final int GAZE_FIRE_TICK = 47;
@@ -106,7 +100,6 @@ public class AbyssEyeEntity extends Monster {
 	private static final double GAZE_HIT_RADIUS = 4.0;
 	private static final double GAZE_HIT_HEIGHT = 4.5;
 	private static final float GAZE_SECOND_ANGLE = (float) Math.toRadians(22.5);
-	/** 巨眼仰角范围与头顶净空换算（对应客户端 V2 眼球 + EYE_SCALE 0.55：命中点→前脸 7.96 格，眼顶再高约 1.3 格）。 */
 	private static final double GAZE_MIN_ELEVATION = Math.toRadians(12.0);
 	private static final double GAZE_MAX_ELEVATION = Math.toRadians(30.0);
 	private static final double GAZE_CLEARANCE_BASE = 1.5, GAZE_CLEARANCE_RISE = 9.544, GAZE_TRACE = 10.0;
@@ -144,6 +137,7 @@ public class AbyssEyeEntity extends Monster {
 	private final double[] orbVx = new double[MAX_ORBS], orbVy = new double[MAX_ORBS], orbVz = new double[MAX_ORBS];
 	private final int[] orbAge = new int[MAX_ORBS];
 	private int orbCount;
+	private int orbSoundTick = -1, orbSounds;
 	//endregion
 
 	//region 暗潮冲击
@@ -209,7 +203,8 @@ public class AbyssEyeEntity extends Monster {
 	//region 第二形态与技能表
 	private static final double BASE_MAX_HEALTH = 320.0;
 	private static final double PHASE_TWO_MAX_HEALTH_BONUS = 400.0;
-	private static final int PHASE_TWO_INTRO_TICKS = 40;
+	public static final int PHASE_TWO_INTRO_TICKS = 72;
+	private static final EntityDataAccessor<Integer> DATA_INTRO_LEFT = SynchedEntityData.defineId(AbyssEyeEntity.class, EntityDataSerializers.INT);
 	//endregion
 
 	//region 千目轮转·三叠
@@ -325,19 +320,26 @@ public class AbyssEyeEntity extends Monster {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(DATA_PHASE_TWO, false);
+		builder.define(DATA_INTRO_LEFT, 0);
 	}
 
 	@Override
 	public void addAdditionalSaveData(CompoundTag tag) {
 		super.addAdditionalSaveData(tag);
 		tag.putBoolean("SecondPhase", isSecondPhase());
+		tag.putInt("PhaseTwoIntroLeft", getPhaseIntroLeft());
 	}
 
 	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
 		super.readAdditionalSaveData(tag);
-		if (tag.getBoolean("SecondPhase")) {
-			this.entityData.set(DATA_PHASE_TWO, true);
+		this.entityData.set(DATA_PHASE_TWO, tag.getBoolean("SecondPhase"));
+		int left = isSecondPhase() && isAlive() ? Mth.clamp(tag.getInt("PhaseTwoIntroLeft"), 0, PHASE_TWO_INTRO_TICKS) : 0;
+		this.entityData.set(DATA_INTRO_LEFT, left);
+		if (left > 0) {
+			initPhaseTwoCooldowns(PHASE_TWO_INTRO_TICKS - left);
+		}
+		if (isSecondPhase()) {
 			AttributeInstance maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
 			if (maxHealth != null) {
 				maxHealth.setBaseValue(BASE_MAX_HEALTH + PHASE_TWO_MAX_HEALTH_BONUS);
@@ -345,12 +347,24 @@ public class AbyssEyeEntity extends Monster {
 		}
 	}
 
-	/** 是否已进入第二形态：一旦跨过狂暴血线就保持，避免死亡动画时切回一阶段模型。 */
 	public boolean isSecondPhase() {
 		return this.entityData.get(DATA_PHASE_TWO);
 	}
 
-	/** 进入第二形态：生命上限 +400 并立刻回满，中断当前技能，切到二阶段技能表。 */
+	public int getPhaseIntroLeft() {
+		return this.entityData.get(DATA_INTRO_LEFT);
+	}
+
+	private void initPhaseTwoCooldowns(int elapsed) {
+		this.p2StormCooldown = 0;
+		this.p2GazeCooldown = Math.max(0, 60 - elapsed);
+		this.p2RiftCooldown = Math.max(0, 100 - elapsed);
+		this.p2SingularityCooldown = Math.max(0, 140 - elapsed);
+		this.p2BeamsCooldown = Math.max(0, 80 - elapsed);
+		this.p2SwarmCooldown = Math.max(0, 240 - elapsed);
+		this.petrifyCooldown = Math.max(0, 120 - elapsed);
+	}
+
 	private void enterSecondPhase() {
 		if (isSecondPhase()) {
 			return;
@@ -366,19 +380,15 @@ public class AbyssEyeEntity extends Monster {
 		getNavigation().stop();
 		this.activeSkill = SKILL_NONE;
 		this.skillElapsed = 0;
-		this.castGap = PHASE_TWO_INTRO_TICKS;
+		this.castGap = 0;
+		this.entityData.set(DATA_INTRO_LEFT, PHASE_TWO_INTRO_TICKS);
 		this.orbCount = 0;
 		this.decoyTicks = 0;
 		this.strikeCount = 0;
 		this.tideHit.clear();
 		this.lastStandUsed = true;
-		this.p2StormCooldown = 0;
-		this.p2GazeCooldown = 60;
-		this.p2RiftCooldown = 100;
-		this.p2SingularityCooldown = 140;
-		this.p2BeamsCooldown = 80;
-		this.p2SwarmCooldown = 240;
-		playSound(SoundEvents.WARDEN_ROAR, 3.0F, 0.55F);
+		initPhaseTwoCooldowns(0);
+		playSound(SaSoundEvents.ABYSS_EYE_PHASE_TRANSITION.get(), 3.0F, 1.0F);
 		if (level() instanceof ServerLevel server) {
 			server.sendParticles(ParticleTypes.SCULK_SOUL, getX(), getY() + 1.2, getZ(), 120, 3.2, 2.0, 3.2, 0.08);
 			server.sendParticles(ParticleTypes.SONIC_BOOM, getX(), getY() + 1.0, getZ(), 3, 1.5, 0.8, 1.5, 0.0);
@@ -401,7 +411,6 @@ public class AbyssEyeEntity extends Monster {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(1, new FloatGoal(this));
-		// 施法期间定身：追击与闲逛都暂停，施法结束后自动恢复。
 		this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 0.9, true) {
 			@Override
 			public boolean canUse() {
@@ -443,9 +452,27 @@ public class AbyssEyeEntity extends Monster {
 	}
 
 	@Override
+	public void travel(Vec3 input) {
+		if (getPhaseIntroLeft() > 0) {
+			setDeltaMovement(0.0, 0.0, 0.0);
+			return;
+		}
+		super.travel(input);
+	}
+
+	@Override
+	public boolean doHurtTarget(Entity target) {
+		return getPhaseIntroLeft() == 0 && super.doHurtTarget(target);
+	}
+
+	@Override
 	public void aiStep() {
+		int left = getPhaseIntroLeft();
 		super.aiStep();
 		if (!level().isClientSide) {
+			if (left > 0 && getPhaseIntroLeft() == left) {
+				this.entityData.set(DATA_INTRO_LEFT, left - 1);
+			}
 			if (!isSecondPhase() && getHealth() > 0.0F && getHealth() <= getMaxHealth() * ENRAGE_RATIO) {
 				enterSecondPhase();
 			}
@@ -469,9 +496,7 @@ public class AbyssEyeEntity extends Monster {
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		// 幽匿呼唤召来的小怪还活着时，本体受到的伤害降低 20%。
 		float adjusted = addsAlive() > 0 ? amount * CALL_ADD_DAMAGE_REDUCTION : amount;
-		// 一阶段被一次打空血时锁在 1 点生命，让 aiStep 正常触发第二形态而不是直接死亡。
 		if (!level().isClientSide && !isSecondPhase() && adjusted >= getHealth()) {
 			adjusted = Math.max(0.0F, Math.min(adjusted, getHealth() - 1.0F));
 		}
@@ -490,6 +515,7 @@ public class AbyssEyeEntity extends Monster {
 
 	@Override
 	public void die(DamageSource source) {
+		if (!level().isClientSide) this.entityData.set(DATA_INTRO_LEFT, 0);
 		this.orbCount = 0;
 		this.decoyTicks = 0;
 		this.strikeCount = 0;
@@ -525,6 +551,11 @@ public class AbyssEyeEntity extends Monster {
 	@Override
 	protected void customServerAiStep() {
 		tickCooldowns();
+		if (getPhaseIntroLeft() > 0) {
+			getNavigation().stop();
+			setDeltaMovement(0.0, 0.0, 0.0);
+			return;
+		}
 		ServerLevel server = level() instanceof ServerLevel s ? s : null;
 		if (server != null) {
 			tickOrbs(server);
@@ -564,7 +595,6 @@ public class AbyssEyeEntity extends Monster {
 			startFinale();
 			return;
 		}
-		// 残血时保底放一次终幕，不管冷却。
 		if (!this.lastStandUsed && getHealth() <= getMaxHealth() * LAST_STAND_RATIO && distSqr <= FINALE_RANGE * FINALE_RANGE) {
 			this.lastStandUsed = true;
 			startFinale();
@@ -573,10 +603,6 @@ public class AbyssEyeEntity extends Monster {
 		if (this.gazeCooldown <= 0 && distSqr <= GAZE_RANGE * GAZE_RANGE && hasLineOfSight(target)
 			&& gazeClearance(target) >= GAZE_MIN_CLEARANCE) {
 			startGaze(target);
-			return;
-		}
-		if (this.petrifyCooldown <= 0 && distSqr <= PETRIFY_RANGE * PETRIFY_RANGE && hasLineOfSight(target)) {
-			startPetrify();
 			return;
 		}
 		if (this.tideCooldown <= 0 && distSqr <= 16.0 * 16.0) {
@@ -622,10 +648,9 @@ public class AbyssEyeEntity extends Monster {
 	}
 
 	private boolean isCasting() {
-		return this.activeSkill != SKILL_NONE;
+		return getPhaseIntroLeft() > 0 || this.activeSkill != SKILL_NONE;
 	}
 
-	/** 除本体与本体召来的深渊蠕虫/深渊兽外的存活生物，才算技能的攻击对象。 */
 	private boolean isHostileTarget(LivingEntity e) {
 		return e != this && e.isAlive()
 			&& !(e instanceof AbyssEyeEntity) && !(e instanceof AbyssBeastEntity) && !(e instanceof AbyssWormEntity);
@@ -642,7 +667,6 @@ public class AbyssEyeEntity extends Monster {
 		return level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(64.0), this::isAdd).size();
 	}
 
-	/** 把本体朝向以每 tick 最多 maxDeg 度的速度转向目标。 */
 	private void faceToward(LivingEntity target, float maxDeg) {
 		double dx = target.getX() - getX();
 		double dz = target.getZ() - getZ();
@@ -655,7 +679,6 @@ public class AbyssEyeEntity extends Monster {
 		setXRot(Mth.approachDegrees(getXRot(), pitch, maxDeg));
 	}
 
-	/** 从参考高度附近向下找脚下的实地表面（返回表面上方一点的高度）；找不到就返回参考高度。 */
 	private double surfaceY(double x, double z, double refY) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (int by = Mth.floor(refY + 1.0); by >= Mth.floor(refY - 5.0); by--) {
@@ -667,7 +690,6 @@ public class AbyssEyeEntity extends Monster {
 		return refY + 0.15;
 	}
 
-	/** 找 (x, z) 处可站立的地面高度：脚下有碰撞方块，上面两格空；找不到返回 NaN。 */
 	private double findStandY(double x, double z, double refY) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (int by = Mth.floor(refY + 3.0); by >= Mth.floor(refY - 6.0); by--) {
@@ -688,6 +710,16 @@ public class AbyssEyeEntity extends Monster {
 		return Double.NaN;
 	}
 
+	private static void sendFxParticle(ServerLevel server, ParticleOptions type, double x, double y, double z,
+									   int count, double dx, double dy, double dz, double speed) {
+		double maxSqr = 64.0 * 64.0;
+		for (ServerPlayer player : server.players()) {
+			if (player.distanceToSqr(x, y, z) <= maxSqr) {
+				server.sendParticles(player, type, true, x, y, z, count, dx, dy, dz, speed);
+			}
+		}
+	}
+
 	private static void drawParticleLine(ServerLevel server, double x0, double y0, double z0, double x1, double y1, double z1,
 										 int steps, SimpleParticleType particle) {
 		for (int i = 1; i <= steps; i++) {
@@ -696,13 +728,18 @@ public class AbyssEyeEntity extends Monster {
 		}
 	}
 
-	/** 以 (cx, cz) 为圆心在地表画一圈示警尘环。 */
 	private void drawGroundRing(ServerLevel server, double cx, double cz, double refY, double radius, DustParticleOptions dust, int points) {
-		for (int k = 0; k < points; k++) {
-			double a = 2.0 * Math.PI * k / points;
-			double px = cx + Math.cos(a) * radius;
-			double pz = cz + Math.sin(a) * radius;
-			server.sendParticles(dust, px, surfaceY(px, pz, refY), pz, 1, 0.0, 0.0, 0.0, 0.0);
+		int segs = Math.min(12, Math.max(3, points / 5));
+		int perSeg = Math.max(1, points / segs);
+		double spread = radius * Math.sin(Math.PI / segs);
+		for (int s = 0; s < segs; s++) {
+			double a = 2.0 * Math.PI * (s + 0.5) / segs;
+			double ca = Math.cos(a), sa = Math.sin(a);
+			double px = cx + ca * radius;
+			double pz = cz + sa * radius;
+			double xOff = spread * Math.abs(sa) + 0.2 * Math.abs(ca);
+			double zOff = spread * Math.abs(ca) + 0.2 * Math.abs(sa);
+			sendFxParticle(server, dust, px, surfaceY(px, pz, refY), pz, perSeg, xOff, 0.1, zOff, 0.0);
 		}
 	}
 
@@ -717,7 +754,6 @@ public class AbyssEyeEntity extends Monster {
 		lockGazeVolley(target, 0);
 	}
 
-	/** 锁定一轮千目悬空的汇聚点：取目标当前胸口位置与头顶净空换算的仰角，并通知客户端摆出一圈巨眼。 */
 	private void lockGazeVolley(LivingEntity target, int volley) {
 		double x, y, z;
 		float elevation;
@@ -747,7 +783,7 @@ public class AbyssEyeEntity extends Monster {
 			this.gaze2Y = y;
 			this.gaze2Z = z;
 		}
-		playSound(SoundEvents.WARDEN_SONIC_CHARGE, 2.2F, 0.55F);
+		playSound(SaSoundEvents.ABYSS_EYE_GAZE_CHARGE.get(), 2.2F, 1.0F);
 		if (level() instanceof ServerLevel server) {
 			SaSkyGazePayload payload = new SaSkyGazePayload(x, y, z, elevation, volley == 1 ? GAZE_SECOND_ANGLE : 0.0F);
 			for (ServerPlayer player : server.getPlayers(p -> p.distanceToSqr(x, y, z) <= 64.0 * 64.0)) {
@@ -768,7 +804,7 @@ public class AbyssEyeEntity extends Monster {
 			LivingEntity target = getTarget();
 			lockGazeVolley(target != null && target.isAlive() ? target : null, 1);
 		}
-		// 两轮各自跑 128 tick 的时间轴：第一轮在 [0, 128)，第二轮在 [28, 156)。
+		// 第一轮 [0, 128) tick，第二轮 [28, 156) tick
 		if (elapsed < GAZE_TICKS) {
 			tickGazeVolley(server, elapsed, this.gazeX, this.gazeY, this.gazeZ);
 		}
@@ -783,10 +819,13 @@ public class AbyssEyeEntity extends Monster {
 
 	private void tickGazeVolley(ServerLevel server, int local, double cx, double cy, double cz) {
 		if (local == GAZE_FIRE_TICK) {
-			playSound(SoundEvents.WARDEN_SONIC_BOOM, 2.4F, 0.65F);
+			playSound(SaSoundEvents.ABYSS_EYE_GAZE_FIRE.get(), 2.4F, 1.0F);
 		}
 		if (server != null && local >= GAZE_IMPACT_TICK && local < GAZE_BURST_TICK
 			&& (local - GAZE_IMPACT_TICK) % GAZE_PULSE_INTERVAL == 0) {
+			boolean impact = local == GAZE_IMPACT_TICK;
+			SoundEvent pulse = impact ? SaSoundEvents.ABYSS_EYE_GAZE_HIT.get() : SaSoundEvents.ABYSS_EYE_GAZE_PULSE.get();
+			server.playSound(null, cx, cy, cz, pulse, SoundSource.HOSTILE, impact ? 1.65F : 0.78F, 1.0F);
 			gazePulse(server, cx, cy, cz);
 		}
 		if (server != null && local == GAZE_BURST_TICK) {
@@ -794,27 +833,28 @@ public class AbyssEyeEntity extends Monster {
 		}
 	}
 
-	/** 激光驻留期间：每 0.6 秒对中心柱状范围内的目标造成一次魔法伤害与黑暗。 */
 	private void gazePulse(ServerLevel server, double cx, double cy, double cz) {
 		for (LivingEntity victim : gazeVictims(server, cx, cy, cz)) {
 			victim.hurt(damageSources().magic(), 4.0F);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
+			}
 			victim.hurtMarked = true;
 		}
 	}
 
-	/** 激光收束：最后一击并施加缓慢。 */
 	private void gazeBurst(ServerLevel server, double cx, double cy, double cz) {
 		for (LivingEntity victim : gazeVictims(server, cx, cy, cz)) {
 			victim.hurt(damageSources().magic(), 5.0F);
-			victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), this);
+			}
 			victim.hurtMarked = true;
 		}
 		server.sendParticles(ParticleTypes.SCULK_SOUL, cx, cy, cz, 40, 2.2, 1.2, 2.2, 0.04);
-		server.playSound(null, cx, cy, cz, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2.0F, 0.5F);
+		server.playSound(null, cx, cy, cz, SaSoundEvents.ABYSS_EYE_GAZE_BURST.get(), SoundSource.HOSTILE, 2.0F, 1.0F);
 	}
 
-	/** 激光汇聚点周围的柱状命中范围：水平半径 4 格、上下 4.5 格。 */
 	private List<LivingEntity> gazeVictims(ServerLevel server, double cx, double cy, double cz) {
 		AABB box = new AABB(cx - GAZE_HIT_RADIUS, cy - GAZE_HIT_HEIGHT, cz - GAZE_HIT_RADIUS,
 			cx + GAZE_HIT_RADIUS, cy + GAZE_HIT_HEIGHT, cz + GAZE_HIT_RADIUS);
@@ -831,7 +871,6 @@ public class AbyssEyeEntity extends Monster {
 		});
 	}
 
-	/** 目标胸口正上方的净空高度（最多量到 10 格，露天即是满值）。 */
 	private double gazeClearance(LivingEntity target) {
 		double y = target.getY() + target.getBbHeight() * 0.55;
 		Vec3 from = new Vec3(target.getX(), y, target.getZ());
@@ -848,7 +887,7 @@ public class AbyssEyeEntity extends Monster {
 		this.activeSkill = SKILL_PETRIFY;
 		this.skillElapsed = 0;
 		this.petrifyCooldown = PETRIFY_COOLDOWN_TICKS;
-		playSound(SoundEvents.WARDEN_SONIC_CHARGE, 1.8F, 0.7F);
+		playSound(SaSoundEvents.ABYSS_EYE_PETRIFY_CHARGE.get(), 1.8F, 1.0F);
 	}
 
 	private void tickPetrify(ServerLevel server) {
@@ -910,7 +949,7 @@ public class AbyssEyeEntity extends Monster {
 			}
 		}
 		if (apply) {
-			playSound(SoundEvents.SCULK_CLICKING, 1.4F, 0.55F);
+			playSound(SaSoundEvents.ABYSS_EYE_PETRIFY_SCAN.get(), 1.45F, 1.0F);
 		}
 	}
 
@@ -922,7 +961,7 @@ public class AbyssEyeEntity extends Monster {
 		this.activeSkill = SKILL_VOLLEY;
 		this.skillElapsed = 0;
 		this.volleyCooldown = VOLLEY_COOLDOWN_TICKS;
-		playSound(SoundEvents.WARDEN_SONIC_CHARGE, 1.8F, 0.9F);
+		playSound(SaSoundEvents.ABYSS_EYE_VOLLEY_CHARGE.get(), 1.8F, 1.0F);
 	}
 
 	private void tickVolley(ServerLevel server) {
@@ -952,7 +991,7 @@ public class AbyssEyeEntity extends Monster {
 			this.orbVz[i] = dz * VOLLEY_ORB_SPEED;
 			this.orbAge[i] = 0;
 		}
-		playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 1.6F, 0.9F);
+		playSound(SaSoundEvents.ABYSS_EYE_VOLLEY.get(), 1.8F, 1.0F);
 	}
 
 	private void tickOrbs(ServerLevel server) {
@@ -965,7 +1004,7 @@ public class AbyssEyeEntity extends Monster {
 			Vec3 to = from.add(this.orbVx[i], this.orbVy[i], this.orbVz[i]);
 			this.orbAge[i]++;
 			server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, this.orbX[i], this.orbY[i], this.orbZ[i], 1, 0.0, 0.0, 0.0, 0.0);
-			if (this.orbAge[i] % 2 == 0) {
+			if (this.orbAge[i] % 4 == 0) {
 				server.sendParticles(ParticleTypes.SCULK_SOUL, this.orbX[i], this.orbY[i], this.orbZ[i], 1, 0.05, 0.05, 0.05, 0.0);
 			}
 			BlockHitResult hit = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
@@ -1022,12 +1061,21 @@ public class AbyssEyeEntity extends Monster {
 				continue;
 			}
 			victim.hurt(damageSources().magic(), damage);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, darkness, 0), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, darkness, 0), this);
+			}
 			victim.hurtMarked = true;
 		}
 		server.sendParticles(ParticleTypes.SCULK_SOUL, x, y, z, 18, 0.5, 0.5, 0.5, 0.04);
 		server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, 8, 0.3, 0.3, 0.3, 0.02);
-		server.playSound(null, x, y, z, SoundEvents.SCULK_CLICKING, SoundSource.HOSTILE, 1.4F, 0.6F);
+		if (this.orbSoundTick != this.tickCount) {
+			this.orbSoundTick = this.tickCount;
+			this.orbSounds = 0;
+		}
+		if (this.orbSounds < 3) {
+			this.orbSounds++;
+			server.playSound(null, x, y, z, SaSoundEvents.ABYSS_EYE_ORB_POP.get(), SoundSource.HOSTILE, 0.62F, 1.0F);
+		}
 	}
 
 	//endregion
@@ -1040,7 +1088,7 @@ public class AbyssEyeEntity extends Monster {
 		this.tideCooldown = TIDE_COOLDOWN_TICKS;
 		this.tideRadius = TIDE_INNER;
 		this.tideHit.clear();
-		playSound(SoundEvents.WARDEN_ROAR, 1.8F, 0.7F);
+		playSound(SaSoundEvents.ABYSS_EYE_TIDE_CHARGE.get(), 1.8F, 1.0F);
 	}
 
 	private void tickTide(ServerLevel server) {
@@ -1050,10 +1098,8 @@ public class AbyssEyeEntity extends Monster {
 			return;
 		}
 		if (elapsed < TIDE_WINDUP) {
-			if (elapsed % 2 == 0) {
+			if (elapsed % 5 == 0) {
 				drawGroundRing(server, getX(), getZ(), getY(), TIDE_RADIUS, WARN_DUST, 56);
-			}
-			if (elapsed % 4 == 0) {
 				drawGroundRing(server, getX(), getZ(), getY(), TIDE_INNER, SAFE_DUST, 20);
 			}
 			return;
@@ -1062,7 +1108,7 @@ public class AbyssEyeEntity extends Monster {
 		double next = Math.min(TIDE_RADIUS, prev + TIDE_SPEED);
 		this.tideRadius = next;
 		if (prev <= TIDE_INNER) {
-			playSound(SoundEvents.WARDEN_SONIC_BOOM, 2.0F, 0.5F);
+			playSound(SaSoundEvents.ABYSS_EYE_TIDE.get(), 2.0F, 1.0F);
 		}
 		drawWaveRing(server, next);
 		for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(TIDE_RADIUS + 1.0), this::isHostileTarget)) {
@@ -1076,7 +1122,9 @@ public class AbyssEyeEntity extends Monster {
 				continue;
 			}
 			victim.hurt(damageSources().magic(), TIDE_DAMAGE);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, TIDE_DARKNESS_TICKS, 0), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, TIDE_DARKNESS_TICKS, 0), this);
+			}
 			victim.push(dx / dist * 1.2, 0.35, dz / dist * 1.2);
 			victim.hurtMarked = true;
 		}
@@ -1125,7 +1173,7 @@ public class AbyssEyeEntity extends Monster {
 		this.shiftX = destX;
 		this.shiftY = destY;
 		this.shiftZ = destZ;
-		playSound(SoundEvents.SCULK_CATALYST_BLOOM, 1.6F, 0.7F);
+		playSound(SaSoundEvents.ABYSS_EYE_SHIFT.get(), 1.8F, 1.0F);
 	}
 
 	private void tickShift(ServerLevel server) {
@@ -1145,6 +1193,7 @@ public class AbyssEyeEntity extends Monster {
 			moveTo(this.shiftX, this.shiftY, this.shiftZ, getYRot(), getXRot());
 		}
 		if (server != null) {
+			playSound(SaSoundEvents.ABYSS_EYE_SHIFT_ARRIVE.get(), 1.55F, 1.0F);
 			server.sendParticles(ParticleTypes.SCULK_SOUL, this.shiftX, this.shiftY + 1.0, this.shiftZ, 24, 0.6, 0.6, 0.6, 0.04);
 			server.sendParticles(ParticleTypes.SCULK_SOUL, this.decoyX, this.decoyY + 1.0, this.decoyZ, 24, 0.6, 0.6, 0.6, 0.04);
 		}
@@ -1156,14 +1205,13 @@ public class AbyssEyeEntity extends Monster {
 		endSkill();
 	}
 
-	/** 瞳影置换留下的残瞳：1 秒后炸开。 */
 	private void tickDecoy(ServerLevel server) {
 		if (this.decoyTicks <= 0) {
 			return;
 		}
 		this.decoyTicks--;
 		if (this.decoyTicks > 0) {
-			if (this.decoyTicks % 2 == 0) {
+			if (this.decoyTicks % 4 == 0 || this.decoyTicks == SHIFT_DECOY_TICKS - 1) {
 				server.sendParticles(ParticleTypes.SCULK_SOUL, this.decoyX, this.decoyY + 1.0, this.decoyZ, 2, 0.3, 0.4, 0.3, 0.01);
 				drawGroundRing(server, this.decoyX, this.decoyZ, this.decoyY, SHIFT_DECOY_RADIUS, WARN_DUST, 32);
 			}
@@ -1178,12 +1226,14 @@ public class AbyssEyeEntity extends Monster {
 				continue;
 			}
 			victim.hurt(damageSources().magic(), SHIFT_DECOY_DAMAGE);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), this);
+			}
 			victim.hurtMarked = true;
 		}
 		server.sendParticles(ParticleTypes.SCULK_SOUL, this.decoyX, this.decoyY + 1.0, this.decoyZ, 50, 1.8, 1.0, 1.8, 0.03);
 		server.sendParticles(ParticleTypes.EXPLOSION, this.decoyX, this.decoyY + 0.8, this.decoyZ, 2, 1.0, 0.2, 1.0, 0.0);
-		server.playSound(null, this.decoyX, this.decoyY, this.decoyZ, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.8F, 0.55F);
+		server.playSound(null, this.decoyX, this.decoyY, this.decoyZ, SaSoundEvents.ABYSS_EYE_DECOY.get(), SoundSource.HOSTILE, 1.8F, 1.0F);
 	}
 
 	//endregion
@@ -1194,12 +1244,12 @@ public class AbyssEyeEntity extends Monster {
 		this.activeSkill = SKILL_CALL;
 		this.skillElapsed = 0;
 		this.callCooldown = CALL_COOLDOWN_TICKS;
-		playSound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 1.8F, 0.7F);
+		playSound(SaSoundEvents.ABYSS_EYE_CALL.get(), 1.8F, 1.0F);
 	}
 
 	private void tickCall(ServerLevel server) {
 		int elapsed = this.skillElapsed++;
-		if (server != null && elapsed % 2 == 0) {
+		if (server != null && (elapsed % 5 == 0 || elapsed == CALL_WINDUP - 1)) {
 			drawGroundRing(server, getX(), getZ(), getY(), 3.5, SAFE_DUST, 24);
 			server.sendParticles(ParticleTypes.SCULK_SOUL, getX(), getY() + 1.2, getZ(), 8, 1.4, 0.8, 1.4, 0.02);
 		}
@@ -1221,7 +1271,7 @@ public class AbyssEyeEntity extends Monster {
 				summonAdd(server, type, px, py, pz, target);
 			}
 		}
-		playSound(SoundEvents.WARDEN_ROAR, 1.6F, 0.8F);
+		playSound(SaSoundEvents.ABYSS_EYE_CALL_SPAWN.get(), 1.6F, 1.0F);
 		endSkill();
 	}
 
@@ -1255,7 +1305,7 @@ public class AbyssEyeEntity extends Monster {
 		setNoGravity(true);
 		setDeltaMovement(0.0, 0.0, 0.0);
 		getNavigation().stop();
-		playSound(SoundEvents.WARDEN_ROAR, 2.0F, 0.6F);
+		playSound(SaSoundEvents.ABYSS_EYE_ROAR.get(), 2.2F, 1.0F);
 	}
 
 	private void tickFinale(ServerLevel server) {
@@ -1308,6 +1358,7 @@ public class AbyssEyeEntity extends Monster {
 			this.strikeY[i] = player.getY();
 			this.strikeZ[i] = player.getZ();
 			this.strikeTimer[i] = FINALE_STRIKE_DELAY;
+			player.playNotifySound(SaSoundEvents.ABYSS_EYE_FINALE_LOCK.get(), SoundSource.HOSTILE, 0.8F, 1.0F);
 			this.strikeEye[i] = this.strikeSerial++ % FINALE_EYE_COUNT;
 		}
 	}
@@ -1319,7 +1370,7 @@ public class AbyssEyeEntity extends Monster {
 		for (int i = 0; i < this.strikeCount; i++) {
 			int t = --this.strikeTimer[i];
 			if (t > 0) {
-				if (t % 2 == 0) {
+				if (t % 4 == 0 || t <= 3) {
 					drawGroundRing(server, this.strikeX[i], this.strikeZ[i], this.strikeY[i], FINALE_STRIKE_RADIUS, WARN_DUST, 16);
 				}
 				continue;
@@ -1334,14 +1385,16 @@ public class AbyssEyeEntity extends Monster {
 					continue;
 				}
 				victim.hurt(damageSources().magic(), FINALE_DAMAGE);
-				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, FINALE_DARKNESS_TICKS, 0), this);
+				if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+					victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, FINALE_DARKNESS_TICKS, 0), this);
+				}
 				victim.hurtMarked = true;
 			}
 			server.sendParticles(ParticleTypes.SCULK_SOUL, sx, sy + 0.8, sz, 26, 0.25, 2.6, 0.25, 0.02);
 			server.sendParticles(ParticleTypes.SONIC_BOOM, sx, sy + 0.6, sz, 1, 0.0, 0.0, 0.0, 0.0);
 			double[] eye = finaleEyePos(this.strikeEye[i]);
 			drawParticleLine(server, eye[0], eye[1], eye[2], sx, sy + 0.5, sz, 14, ParticleTypes.SONIC_BOOM);
-			server.playSound(null, sx, sy, sz, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.4F, 0.9F);
+			server.playSound(null, sx, sy, sz, SaSoundEvents.ABYSS_EYE_FINALE_STRIKE.get(), SoundSource.HOSTILE, 1.1F, 1.0F);
 			removeStrike(i--);
 		}
 	}
@@ -1369,6 +1422,10 @@ public class AbyssEyeEntity extends Monster {
 		if (this.p2GazeCooldown <= 0 && distSqr <= 30.0 * 30.0 && hasLineOfSight(target)
 			&& gazeClearance(target) >= GAZE_MIN_CLEARANCE) {
 			startP2Gaze(target);
+			return;
+		}
+		if (this.petrifyCooldown <= 0 && distSqr <= PETRIFY_RANGE * PETRIFY_RANGE && hasLineOfSight(target)) {
+			startPetrify();
 			return;
 		}
 		if (this.p2SingularityCooldown <= 0 && distSqr <= 28.0 * 28.0) {
@@ -1399,7 +1456,6 @@ public class AbyssEyeEntity extends Monster {
 		lockP2GazeWave(target, 0);
 	}
 
-	/** 锁定新一轮巨眼：目标当前胸口位置与净空换算仰角，三波依次错开角度并追加到客户端天幕。 */
 	private void lockP2GazeWave(LivingEntity target, int wave) {
 		double x, y, z;
 		float elevation;
@@ -1423,7 +1479,7 @@ public class AbyssEyeEntity extends Monster {
 		this.p2GazeY[wave] = y;
 		this.p2GazeZ[wave] = z;
 		this.p2GazeElevation[wave] = elevation;
-		playSound(SoundEvents.WARDEN_SONIC_CHARGE, 2.2F, 0.55F);
+		playSound(SaSoundEvents.ABYSS_EYE_TRIPLE_CHARGE.get(), 2.2F, 1.0F);
 		if (level() instanceof ServerLevel server) {
 			SaSkyGazePayload payload = new SaSkyGazePayload(x, y, z, elevation, wave * P2_GAZE_WAVE_ANGLE);
 			for (ServerPlayer player : server.getPlayers(p -> p.distanceToSqr(x, y, z) <= 64.0 * 64.0)) {
@@ -1446,13 +1502,16 @@ public class AbyssEyeEntity extends Monster {
 				continue;
 			}
 			if (local == GAZE_FIRE_TICK) {
-				playSound(SoundEvents.WARDEN_SONIC_BOOM, 2.4F, 0.65F);
+				playSound(SaSoundEvents.ABYSS_EYE_TRIPLE_FIRE.get(), 2.4F, 1.0F);
 			}
 			if (server == null) {
 				continue;
 			}
 			if (local >= GAZE_IMPACT_TICK && local < GAZE_BURST_TICK
 				&& (local - GAZE_IMPACT_TICK) % GAZE_PULSE_INTERVAL == 0) {
+				boolean impact = local == GAZE_IMPACT_TICK;
+				SoundEvent pulse = impact ? SaSoundEvents.ABYSS_EYE_TRIPLE_HIT.get() : SaSoundEvents.ABYSS_EYE_TRIPLE_PULSE.get();
+				server.playSound(null, this.p2GazeX[w], this.p2GazeY[w], this.p2GazeZ[w], pulse, SoundSource.HOSTILE, impact ? 1.65F : 0.78F, 1.0F);
 				p2GazePulse(server, this.p2GazeX[w], this.p2GazeY[w], this.p2GazeZ[w]);
 			}
 			if (local == GAZE_BURST_TICK) {
@@ -1467,7 +1526,9 @@ public class AbyssEyeEntity extends Monster {
 	private void p2GazePulse(ServerLevel server, double cx, double cy, double cz) {
 		for (LivingEntity victim : p2GazeVictims(server, cx, cy, cz)) {
 			victim.hurt(damageSources().magic(), P2_GAZE_PULSE_DAMAGE);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
+			}
 			victim.hurtMarked = true;
 		}
 	}
@@ -1475,12 +1536,14 @@ public class AbyssEyeEntity extends Monster {
 	private void p2GazeBurst(ServerLevel server, double cx, double cy, double cz) {
 		for (LivingEntity victim : p2GazeVictims(server, cx, cy, cz)) {
 			victim.hurt(damageSources().magic(), P2_GAZE_BURST_DAMAGE);
-			victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2), this);
+			}
 			victim.hurtMarked = true;
 		}
 		server.sendParticles(ParticleTypes.SCULK_SOUL, cx, cy, cz, 48, 2.4, 1.4, 2.4, 0.04);
 		server.sendParticles(ParticleTypes.SONIC_BOOM, cx, cy, cz, 1, 0.0, 0.0, 0.0, 0.0);
-		server.playSound(null, cx, cy, cz, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2.2F, 0.5F);
+		server.playSound(null, cx, cy, cz, SaSoundEvents.ABYSS_EYE_TRIPLE_BURST.get(), SoundSource.HOSTILE, 2.2F, 1.0F);
 	}
 
 	private List<LivingEntity> p2GazeVictims(ServerLevel server, double cx, double cy, double cz) {
@@ -1529,7 +1592,7 @@ public class AbyssEyeEntity extends Monster {
 		this.p2RiftZ[wave] = z;
 		this.p2RiftTimer[wave] = P2_RIFT_WINDUP;
 		this.p2RiftArmed[wave] = true;
-		playSound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 2.0F, 0.65F);
+		level().playSound(null, x, y + 0.5, z, SaSoundEvents.ABYSS_EYE_RIFT_LOCK.get(), SoundSource.HOSTILE, 1.8F, 1.0F);
 	}
 
 	private void tickP2Rift(ServerLevel server) {
@@ -1544,7 +1607,7 @@ public class AbyssEyeEntity extends Monster {
 			}
 			int t = --this.p2RiftTimer[w];
 			if (t > 0) {
-				if (server != null && (t % 2 == 0 || t <= 4)) {
+				if (server != null && (t % 4 == 0 || t <= 4)) {
 					drawP2RiftTelegraph(server, this.p2RiftX[w], this.p2RiftY[w], this.p2RiftZ[w], t <= 4);
 				}
 				continue;
@@ -1559,31 +1622,34 @@ public class AbyssEyeEntity extends Monster {
 		}
 	}
 
-	/** 在地表画出十字形裂缝预警：横竖两条长度 22 格、半宽 1.35 格的走廊。 */
 	private void drawP2RiftTelegraph(ServerLevel server, double cx, double cy, double cz, boolean finalWarn) {
 		DustParticleOptions dust = finalWarn ? VOID_DUST : WARN_DUST;
-		int steps = 22;
-		for (int i = 0; i <= steps; i++) {
-			double d = -P2_RIFT_HALF_LENGTH + 2.0 * P2_RIFT_HALF_LENGTH * i / steps;
+		int segs = 4;
+		double segLen = 2.0 * P2_RIFT_HALF_LENGTH / segs;
+		double half = segLen * 0.5;
+		for (int s = 0; s < segs; s++) {
+			double d = -P2_RIFT_HALF_LENGTH + (s + 0.5) * segLen;
 			double yx = surfaceY(cx + d, cz, cy);
 			double yz = surfaceY(cx, cz + d, cy);
-			server.sendParticles(dust, cx + d, yx + 0.05, cz, 1, 0.0, 0.0, 0.0, 0.0);
-			server.sendParticles(dust, cx, yz + 0.05, cz + d, 1, 0.0, 0.0, 0.0, 0.0);
+			sendFxParticle(server, dust, cx + d, yx + 0.05, cz, 6, half, 0.12, 0.03, 0.0);
+			sendFxParticle(server, dust, cx, yz + 0.05, cz + d, 6, 0.03, 0.12, half, 0.0);
 		}
 		server.sendParticles(SAFE_DUST, cx, cy + 0.2, cz, 3, 0.15, 0.1, 0.15, 0.0);
 	}
 
 	private void triggerP2Rift(ServerLevel server, int wave) {
 		double cx = this.p2RiftX[wave], cy = this.p2RiftY[wave], cz = this.p2RiftZ[wave];
-		int steps = 22;
-		for (int i = 0; i <= steps; i++) {
-			double d = -P2_RIFT_HALF_LENGTH + 2.0 * P2_RIFT_HALF_LENGTH * i / steps;
+		int segs = 4;
+		double segLen = 2.0 * P2_RIFT_HALF_LENGTH / segs;
+		double half = segLen * 0.5;
+		for (int s = 0; s < segs; s++) {
+			double d = -P2_RIFT_HALF_LENGTH + (s + 0.5) * segLen;
 			double yx = surfaceY(cx + d, cz, cy);
 			double yz = surfaceY(cx, cz + d, cy);
-			server.sendParticles(ParticleTypes.SCULK_SOUL, cx + d, yx + 0.4, cz, 1, 0.0, 0.0, 0.0, 0.0);
-			server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, cx + d, yx + 0.2, cz, 1, 0.0, 0.0, 0.0, 0.0);
-			server.sendParticles(ParticleTypes.SCULK_SOUL, cx, yz + 0.4, cz + d, 1, 0.0, 0.0, 0.0, 0.0);
-			server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, cx, yz + 0.2, cz + d, 1, 0.0, 0.0, 0.0, 0.0);
+			sendFxParticle(server, ParticleTypes.SCULK_SOUL, cx + d, yx + 0.4, cz, 4, half, 0.25, 0.4, 0.0);
+			sendFxParticle(server, ParticleTypes.SOUL_FIRE_FLAME, cx + d, yx + 0.2, cz, 3, half, 0.15, 0.4, 0.0);
+			sendFxParticle(server, ParticleTypes.SCULK_SOUL, cx, yz + 0.4, cz + d, 4, 0.4, 0.25, half, 0.0);
+			sendFxParticle(server, ParticleTypes.SOUL_FIRE_FLAME, cx, yz + 0.2, cz + d, 3, 0.4, 0.15, half, 0.0);
 		}
 		AABB area = new AABB(cx - P2_RIFT_HALF_LENGTH, cy - 3.5, cz - P2_RIFT_HALF_LENGTH,
 			cx + P2_RIFT_HALF_LENGTH, cy + 4.5, cz + P2_RIFT_HALF_LENGTH);
@@ -1599,13 +1665,15 @@ public class AbyssEyeEntity extends Monster {
 				continue;
 			}
 			victim.hurt(damageSources().magic(), P2_RIFT_DAMAGE);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
-			victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
+				victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1), this);
+			}
 			victim.hurtMarked = true;
 		}
 		server.sendParticles(ParticleTypes.SONIC_BOOM, cx, cy + 1.0, cz, 1, 0.0, 0.0, 0.0, 0.0);
 		server.sendParticles(ParticleTypes.EXPLOSION, cx, cy + 0.5, cz, 1, 0.0, 0.0, 0.0, 0.0);
-		server.playSound(null, cx, cy, cz, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2.4F, 0.7F);
+		server.playSound(null, cx, cy, cz, SaSoundEvents.ABYSS_EYE_RIFT_CUT.get(), SoundSource.HOSTILE, 2.4F, 1.0F);
 	}
 
 	//endregion
@@ -1623,7 +1691,7 @@ public class AbyssEyeEntity extends Monster {
 		this.p2SingX = sx;
 		this.p2SingZ = sz;
 		this.p2SingY = surfaceY(sx, sz, refY);
-		playSound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 2.4F, 0.5F);
+		level().playSound(null, this.p2SingX, this.p2SingY + 1.0, this.p2SingZ, SaSoundEvents.ABYSS_EYE_SINGULARITY_PULL.get(), SoundSource.HOSTILE, 2.4F, 1.0F);
 	}
 
 	private void tickP2Singularity(ServerLevel server) {
@@ -1633,8 +1701,10 @@ public class AbyssEyeEntity extends Monster {
 			return;
 		}
 		if (elapsed < P2_SING_IMPLODE_TICK) {
-			if (elapsed % 2 == 0) {
+			if (elapsed % 3 == 0) {
 				drawP2Singularity(server, elapsed);
+			}
+			if (elapsed % 5 == 0) {
 				drawGroundRing(server, this.p2SingX, this.p2SingZ, this.p2SingY, P2_SING_RADIUS, ABYSS_DUST, 48);
 			}
 			AABB pullArea = new AABB(this.p2SingX - P2_SING_RADIUS, this.p2SingY - 8.0, this.p2SingZ - P2_SING_RADIUS,
@@ -1646,16 +1716,15 @@ public class AbyssEyeEntity extends Monster {
 				if (dist > P2_SING_RADIUS || dist < 0.3) {
 					continue;
 				}
-				// 越靠近奇点吸力越强；持续朝外移动/疾跑可以挣脱
 				double pull = P2_SING_PULL_STRENGTH * (0.5 + (1.0 - dist / P2_SING_RADIUS));
 				victim.push(dx / dist * pull, 0.0, dz / dist * pull);
 				victim.hurtMarked = true;
-				if (elapsed % 10 == 0) {
+				if (elapsed % 10 == 0 && this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
 					victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 50, 0, false, false), this);
 				}
 			}
 			if (elapsed % 20 == 0) {
-				playSound(SoundEvents.SCULK_CLICKING, 2.0F, 0.4F);
+				server.playSound(null, this.p2SingX, this.p2SingY + 1.0, this.p2SingZ, SaSoundEvents.ABYSS_EYE_SINGULARITY_BEAT.get(), SoundSource.HOSTILE, 1.5F, 0.9F + elapsed * 0.004F);
 			}
 			return;
 		}
@@ -1695,14 +1764,16 @@ public class AbyssEyeEntity extends Monster {
 				continue;
 			}
 			victim.hurt(damageSources().magic(), P2_SING_DAMAGE);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120, 0), this);
-			victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120, 0), this);
+				victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1), this);
+			}
 			victim.hurtMarked = true;
 		}
 		server.sendParticles(ParticleTypes.SCULK_SOUL, this.p2SingX, this.p2SingY + 1.0, this.p2SingZ, 90, 2.2, 1.2, 2.2, 0.06);
 		server.sendParticles(ParticleTypes.REVERSE_PORTAL, this.p2SingX, this.p2SingY + 1.0, this.p2SingZ, 60, 2.0, 1.0, 2.0, 0.08);
 		server.sendParticles(ParticleTypes.EXPLOSION, this.p2SingX, this.p2SingY + 0.8, this.p2SingZ, 4, 1.2, 0.4, 1.2, 0.0);
-		server.playSound(null, this.p2SingX, this.p2SingY, this.p2SingZ, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2.6F, 0.45F);
+		server.playSound(null, this.p2SingX, this.p2SingY + 1.0, this.p2SingZ, SaSoundEvents.ABYSS_EYE_SINGULARITY.get(), SoundSource.HOSTILE, 2.6F, 1.0F);
 		drawGroundRing(server, this.p2SingX, this.p2SingZ, this.p2SingY, P2_SING_DAMAGE_RADIUS, VOID_DUST, 48);
 	}
 
@@ -1716,7 +1787,7 @@ public class AbyssEyeEntity extends Monster {
 		this.p2BeamsCooldown = P2_BEAMS_COOLDOWN_TICKS;
 		double aim = Math.atan2(target.getZ() - getZ(), target.getX() - getX());
 		this.p2BeamAngle = aim + Math.PI * 0.25;
-		playSound(SoundEvents.WARDEN_SONIC_CHARGE, 2.4F, 0.6F);
+		playSound(SaSoundEvents.ABYSS_EYE_BEAMS_CHARGE.get(), 2.4F, 1.0F);
 	}
 
 	private void tickP2Beams(ServerLevel server) {
@@ -1732,15 +1803,16 @@ public class AbyssEyeEntity extends Monster {
 			this.p2BeamAngle += P2_BEAMS_SPIN;
 		}
 		if (elapsed == P2_BEAMS_WINDUP) {
-			playSound(SoundEvents.WARDEN_SONIC_BOOM, 2.2F, 0.85F);
+			playSound(SaSoundEvents.ABYSS_EYE_BEAMS_OPEN.get(), 2.2F, 1.0F);
 		}
-		if (elapsed % 2 == 0 || elapsed == P2_BEAMS_WINDUP) {
+		if (elapsed % 3 == 0 || elapsed == P2_BEAMS_WINDUP) {
 			drawP2Beams(server, active);
 		}
 		if (!active && elapsed % 8 == 0) {
 			drawGroundRing(server, getX(), getZ(), getY(), P2_BEAMS_LENGTH, WARN_DUST, 56);
 		}
 		if (active && (elapsed - P2_BEAMS_WINDUP) % P2_BEAMS_PULSE_INTERVAL == 0) {
+			playSound(SaSoundEvents.ABYSS_EYE_BEAMS_SWEEP.get(), 1.55F, 1.0F);
 			pulseP2Beams(server);
 		}
 		if (elapsed + 1 >= P2_BEAMS_TOTAL) {
@@ -1748,37 +1820,54 @@ public class AbyssEyeEntity extends Monster {
 		}
 	}
 
-	private double p2BeamReach(double angle) {
-		Vec3 from = new Vec3(getX(), getY() + 1.0, getZ());
-		Vec3 to = from.add(Math.cos(angle) * P2_BEAMS_LENGTH, 0.0, Math.sin(angle) * P2_BEAMS_LENGTH);
-		BlockHitResult hit = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-		return hit.getType() == HitResult.Type.MISS ? P2_BEAMS_LENGTH : from.distanceTo(hit.getLocation());
+	private final double[] beamReachCache = new double[P2_BEAMS_COUNT];
+	private int beamReachTick = -1;
+	private double beamReachAngle = Double.NaN;
+
+	private void updateBeamReachCache() {
+		if (this.beamReachTick == this.tickCount && this.beamReachAngle == this.p2BeamAngle) {
+			return;
+		}
+		this.beamReachTick = this.tickCount;
+		this.beamReachAngle = this.p2BeamAngle;
+		for (int arm = 0; arm < P2_BEAMS_COUNT; arm++) {
+			double angle = this.p2BeamAngle + arm * Math.PI * 0.5;
+			Vec3 from = new Vec3(getX(), getY() + 1.0, getZ());
+			Vec3 to = from.add(Math.cos(angle) * P2_BEAMS_LENGTH, 0.0, Math.sin(angle) * P2_BEAMS_LENGTH);
+			BlockHitResult hit = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+			this.beamReachCache[arm] = hit.getType() == HitResult.Type.MISS ? P2_BEAMS_LENGTH : from.distanceTo(hit.getLocation());
+		}
 	}
 
 	private void drawP2Beams(ServerLevel server, boolean active) {
+		updateBeamReachCache();
 		double ox = getX(), oy = getY() + 1.0, oz = getZ();
+		DustParticleOptions dust = active ? ABYSS_DUST : WARN_DUST;
 		for (int arm = 0; arm < P2_BEAMS_COUNT; arm++) {
 			double a = this.p2BeamAngle + arm * Math.PI * 0.5;
-			double reach = p2BeamReach(a);
-			int steps = Math.max(1, (int) Math.floor(reach / 0.8));
-			for (int i = 1; i <= steps; i++) {
-				double d = reach * i / steps;
-				double px = ox + Math.cos(a) * d;
-				double pz = oz + Math.sin(a) * d;
-				server.sendParticles(active ? ABYSS_DUST : WARN_DUST, px, oy, pz, 1, 0.0, 0.0, 0.0, 0.0);
-				if (active && i % 3 == 0) {
-					server.sendParticles(ParticleTypes.SCULK_SOUL, px, oy, pz, 1, 0.0, 0.0, 0.0, 0.0);
-				}
+			double ux = Math.cos(a), uz = Math.sin(a);
+			double reach = this.beamReachCache[arm];
+			int segs = 3;
+			double segLen = reach / segs;
+			double half = segLen * 0.5;
+			for (int s = 0; s < segs; s++) {
+				double d = (s + 0.5) * segLen;
+				double px = ox + ux * d, pz = oz + uz * d;
+				double xOff = half * Math.abs(ux) + 0.2 * Math.abs(uz);
+				double zOff = half * Math.abs(uz) + 0.2 * Math.abs(ux);
+				sendFxParticle(server, dust, px, oy, pz, 5, xOff, 0.05, zOff, 0.0);
+			}
+			if (active && reach > 1.0) {
+				sendFxParticle(server, ParticleTypes.SCULK_SOUL, ox + ux * reach * 0.5, oy, oz + uz * reach * 0.5,
+					3, reach * 0.5 * Math.abs(ux), 0.05, reach * 0.5 * Math.abs(uz), 0.0);
 			}
 		}
 	}
 
 	private void pulseP2Beams(ServerLevel server) {
+		updateBeamReachCache();
 		double beamY = getY() + 1.0;
-		double[] reach = new double[P2_BEAMS_COUNT];
-		for (int arm = 0; arm < P2_BEAMS_COUNT; arm++) {
-			reach[arm] = p2BeamReach(this.p2BeamAngle + arm * Math.PI * 0.5);
-		}
+		double[] reach = this.beamReachCache;
 		for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(P2_BEAMS_LENGTH + 1.0), this::isHostileTarget)) {
 			double centerY = victim.getY() + victim.getBbHeight() * 0.5;
 			if (Math.abs(centerY - (beamY + 0.2)) > 2.4) {
@@ -1804,8 +1893,10 @@ public class AbyssEyeEntity extends Monster {
 				continue;
 			}
 			victim.hurt(damageSources().magic(), P2_BEAMS_DAMAGE);
-			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0), this);
-			victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0), this);
+			if (this.random.nextFloat() < SKILL_DEBUFF_CHANCE) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0), this);
+				victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0), this);
+			}
 			victim.hurtMarked = true;
 		}
 	}
@@ -1818,7 +1909,7 @@ public class AbyssEyeEntity extends Monster {
 		this.activeSkill = SKILL_P2_SWARM;
 		this.skillElapsed = 0;
 		this.p2SwarmCooldown = P2_SWARM_COOLDOWN_TICKS;
-		playSound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 2.4F, 0.55F);
+		playSound(SaSoundEvents.ABYSS_EYE_SWARM.get(), 2.4F, 1.0F);
 	}
 
 	private void tickP2Swarm(ServerLevel server) {
@@ -1828,7 +1919,7 @@ public class AbyssEyeEntity extends Monster {
 			return;
 		}
 		if (elapsed < P2_SWARM_WINDUP) {
-			if (elapsed % 2 == 0) {
+			if (elapsed % 5 == 0) {
 				drawGroundRing(server, getX(), getZ(), getY(), P2_SWARM_RADIUS, ABYSS_DUST, 32);
 			}
 			return;
@@ -1848,7 +1939,7 @@ public class AbyssEyeEntity extends Monster {
 			summonAdd(server, type, px, py, pz, target);
 		}
 		server.sendParticles(ParticleTypes.SCULK_SOUL, getX(), getY() + 1.0, getZ(), 60, 3.0, 1.0, 3.0, 0.05);
-		playSound(SoundEvents.WARDEN_ROAR, 2.4F, 0.6F);
+		playSound(SaSoundEvents.ABYSS_EYE_SWARM_SPAWN.get(), 2.4F, 1.0F);
 		endSkill();
 	}
 
@@ -1865,7 +1956,7 @@ public class AbyssEyeEntity extends Monster {
 		setNoGravity(true);
 		setDeltaMovement(0.0, 0.0, 0.0);
 		getNavigation().stop();
-		playSound(SoundEvents.WARDEN_ROAR, 2.6F, 0.55F);
+		playSound(SaSoundEvents.ABYSS_EYE_STORM_CHARGE.get(), 2.6F, 1.0F);
 	}
 
 	private void tickP2Storm(ServerLevel server) {
@@ -1880,7 +1971,7 @@ public class AbyssEyeEntity extends Monster {
 				drawStormCharge(server, elapsed);
 			}
 			if (elapsed + 1 == P2_STORM_WINDUP) {
-				playSound(SoundEvents.WARDEN_SONIC_CHARGE, 2.6F, 0.5F);
+				playSound(SaSoundEvents.ABYSS_EYE_STORM_OPEN.get(), 1.7F, 1.0F);
 			}
 			return;
 		}
@@ -1908,19 +1999,18 @@ public class AbyssEyeEntity extends Monster {
 	private void drawStormCharge(ServerLevel server, int elapsed) {
 		double cx = getX(), cy = getY() + 0.9, cz = getZ();
 		double rOuter = 8.0 - (elapsed % 40) * 0.16;
-		int points = 24;
+		int points = 16;
 		for (int k = 0; k < points; k++) {
 			double a = 2.0 * Math.PI * k / points + elapsed * 0.18;
 			server.sendParticles(VOID_DUST, cx + Math.cos(a) * rOuter, cy, cz + Math.sin(a) * rOuter, 1, 0.0, 0.0, 0.0, 0.0);
 		}
-		for (int k = 0; k < 6; k++) {
-			double a = elapsed * 0.25 + k * Math.PI / 3.0;
+		for (int k = 0; k < 4; k++) {
+			double a = elapsed * 0.25 + k * Math.PI * 0.5;
 			double r = 4.0 + Math.sin(elapsed * 0.3 + k) * 1.2;
 			server.sendParticles(ParticleTypes.SCULK_SOUL, cx + Math.cos(a) * r, cy + 0.6, cz + Math.sin(a) * r, 1, 0.0, 0.0, 0.0, 0.0);
 		}
 	}
 
-	/** 从悬浮点下方的地面高度水平喷出一圈 10 颗瞳弹，五波依次旋转，形成可穿缝躲避的弹幕。 */
 	private void spawnP2StormWave(ServerLevel server, int wave) {
 		double originX = getX();
 		double originY = this.p2StormBaseY + 1.2;
@@ -1938,7 +2028,8 @@ public class AbyssEyeEntity extends Monster {
 			this.orbVz[i] = dz * P2_STORM_ORB_SPEED;
 			this.orbAge[i] = 0;
 		}
-		playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 2.0F, 0.7F);
+		SoundEvent waveSound = wave == P2_STORM_WAVES - 1 ? SaSoundEvents.ABYSS_EYE_STORM_LAST.get() : SaSoundEvents.ABYSS_EYE_STORM_WAVE.get();
+		server.playSound(null, originX, originY, originZ, waveSound, SoundSource.HOSTILE, 2.4F, 1.0F);
 		server.sendParticles(ParticleTypes.SCULK_SOUL, originX, originY, originZ, 16, 0.5, 0.5, 0.5, 0.04);
 	}
 
@@ -1946,17 +2037,17 @@ public class AbyssEyeEntity extends Monster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.WARDEN_AMBIENT;
+		return SaSoundEvents.ABYSS_EYE_AMBIENT.get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.WARDEN_HURT;
+		return SaSoundEvents.ABYSS_EYE_HURT.get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.WARDEN_DEATH;
+		return SaSoundEvents.ABYSS_EYE_DEATH.get();
 	}
 
 	@Override

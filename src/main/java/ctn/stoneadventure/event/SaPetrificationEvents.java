@@ -35,12 +35,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/**
- * 石化事件入口。
- *
- * <p>进度读写与来源在 {@link SaPetrificationState}，阶段属性与完全冻结在 {@link SaPetrificationStage}，
- * 挣扎在 {@link SaPetrificationStruggle}，完全石化后的倒计时在 {@link SaPetrificationDoom}。</p>
- */
 @EventBusSubscriber(modid = SA_ID)
 public final class SaPetrificationEvents {
 	private static final ResourceLocation ADV_STONE_MAN = path("stone_man");
@@ -81,20 +75,16 @@ public final class SaPetrificationEvents {
 			return;
 		}
 
-		// 深度侵蚀群系会主动唤起石化；已石化时这里负责补效果和对齐等级，一 tick 一次即可。
 		SaPetrificationState.ensureEffect(entity);
-		// 只有 buff 没有进度时（石珠）从 1 起步。
 		if (SaPetrificationState.getProgress(entity) <= 0) {
 			SaPetrificationState.writeProgress(entity, 1);
 		}
 
-		// 环境 20 tick +1（约 5 分钟），泡在石油里 8 tick +1（约 2 分钟），石化药水再快 5 倍。
+		// 环境 20 tick +1，石油里 8 tick +1，石化药水再快 5 倍
 		int interval = SaPetrificationState.isInOil(entity) ? 8 : (deepErosion ? 12 : 20);
 		if (entity.hasEffect(SaMobEffects.PETRIFYING)) {
 			interval = Math.min(interval, 4);
 		}
-		// 石化值已超过 50% 时，不石只能暂停增长，不能清空。
-		// 挣扎后的冷却内暂停增长；再额外留出第二次挣脱的 5 秒，避免刚按下去又涨回 50% 以上。
 		if (protection != SaPetrificationProtection.Protection.PAUSE
 			&& !SaPetrificationStruggle.isGrace(entity)
 			&& entity.tickCount % interval == 0) {
@@ -137,7 +127,6 @@ public final class SaPetrificationEvents {
 		if (percent <= 0) {
 			return;
 		}
-		// 创造/旁观：石化解除后把飞行能力还回去
 		if (percent < SaPetrificationState.FULL_PERCENT && (player.isCreative() || player.isSpectator())
 			&& !player.getAbilities().mayfly) {
 			player.getAbilities().mayfly = true;
@@ -154,14 +143,12 @@ public final class SaPetrificationEvents {
 		}
 
 		if (percent >= SaPetrificationState.LEG_PERCENT) {
-			// 腿锁死：不能移动、起跳、上飞。
 			double y = player.getDeltaMovement().y;
 			player.setDeltaMovement(0.0, Math.min(y, 0.0), 0.0);
 			player.setSprinting(false);
 			if (player.isFallFlying()) {
 				player.stopFallFlying();
 			}
-			// 石化过半后可以长按潜行挣扎，把石化值一点点撑裂。
 			SaPetrificationStruggle.tick(player);
 		} else {
 			SaPetrificationStruggle.clearHold(player);
@@ -180,7 +167,6 @@ public final class SaPetrificationEvents {
 				player.getAbilities().mayfly = false;
 				abilityChanged = true;
 			}
-			// 能力真的被改掉时才发包，避免完全石化期间每 tick 都同步一次能力。
 			if (abilityChanged) {
 				player.onUpdateAbilities();
 			}
@@ -191,7 +177,6 @@ public final class SaPetrificationEvents {
 
 	//region 交互拦截、伤害与技能
 
-	/** 手部石化后拦截左键攻击。 */
 	@SubscribeEvent
 	public static void onAttack(AttackEntityEvent event) {
 		if (SaPetrificationState.getPercent(event.getEntity()) >= SaPetrificationState.HAND_PERCENT) {
@@ -227,7 +212,6 @@ public final class SaPetrificationEvents {
 		}
 	}
 
-	/** 完全石化的非石质目标受到镐类武器 3 倍伤害；挣扎时受击会被打断。 */
 	@SubscribeEvent
 	public static void onLivingHurt(LivingIncomingDamageEvent event) {
 		LivingEntity target = event.getEntity();
@@ -246,7 +230,6 @@ public final class SaPetrificationEvents {
 		}
 	}
 
-	/** 完全石化后禁用瞬移类技能（末影人受击/凝视瞬移） */
 	@SubscribeEvent
 	public static void onEnderTeleport(EntityTeleportEvent.EnderEntity event) {
 		if (event.getEntity() instanceof LivingEntity living && SaPetrificationState.isFullyPetrified(living)) {
@@ -254,7 +237,6 @@ public final class SaPetrificationEvents {
 		}
 	}
 
-	/** 完全石化后禁用爆炸类技能（苦力怕引爆） */
 	@SubscribeEvent
 	public static void onExplosionStart(ExplosionEvent.Start event) {
 		if (event.getExplosion().getDirectSourceEntity() instanceof LivingEntity living
@@ -272,7 +254,6 @@ public final class SaPetrificationEvents {
 
 	//region 登录、死亡与重生
 
-	/** 上线补发一次自己的进度 */
 	@SubscribeEvent
 	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
@@ -280,7 +261,6 @@ public final class SaPetrificationEvents {
 		}
 	}
 
-	/** 死亡时立刻清空，石化数据不会跨死亡保留 */
 	@SubscribeEvent
 	public static void onPlayerDeath(LivingDeathEvent event) {
 		if (event.getEntity() instanceof Player player) {
@@ -288,7 +268,6 @@ public final class SaPetrificationEvents {
 		}
 	}
 
-	/** 重生后再兜底清一次，防止旧数据被复制到新角色 */
 	@SubscribeEvent
 	public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
 		if (!event.isEndConquered()) {

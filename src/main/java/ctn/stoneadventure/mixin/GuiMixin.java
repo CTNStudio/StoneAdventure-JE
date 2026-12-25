@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({Gui.class})
 public class GuiMixin {
-	/** 石化暗角：在 HUD 绘制之前铺满整屏，只压暗世界，物品栏保持原亮度 */
 	@Inject(
 		method = {"render"},
 		at = {@At("HEAD")}
@@ -30,9 +29,6 @@ public class GuiMixin {
 		SaClientFluidExtensions.renderShaderCompatOil(guiGraphics);
 	}
 
-	/**
-	 * 在血量条绘制之后补画石心 HUD，并把占用的高度累加进 leftHeight。
-	 */
 	@Inject(
 		method = {"renderHealthLevel"},
 		at = {@At("RETURN")}
@@ -52,9 +48,6 @@ public class GuiMixin {
 		}
 	}
 
-	/**
-	 * 绑定状态下在左上角绘制“白衣的殉道者”标题与等级提示。
-	 */
 	@Inject(
 		method = {"render"},
 		at = {@At("TAIL")}

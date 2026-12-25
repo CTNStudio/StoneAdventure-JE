@@ -9,7 +9,6 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 同步石心的当前值与上限。 */
 public record StoneHeartSyncPayload(float value, float max) implements CustomPacketPayload {
 	public static final Type<StoneHeartSyncPayload> TYPE = new Type(path("stone_heart_sync"));
 	public static final StreamCodec<FriendlyByteBuf, StoneHeartSyncPayload> STREAM_CODEC = StreamCodec.of((buf, payload) -> {

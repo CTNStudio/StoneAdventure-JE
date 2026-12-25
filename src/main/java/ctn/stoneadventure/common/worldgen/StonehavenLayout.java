@@ -6,32 +6,22 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
-/** 世界布局：抖动 Voronoi 网格，一个格子一个群系，格子边界就是石油河。 */
 public final class StonehavenLayout {
 	//region 常量与字段
-	/** 一个群系格子的平均边长（格）。 */
 	public static final int CELL = 256;
-	/** 格子中心的最大偏移，按格子边长的比例。 */
 	private static final double JITTER = 0.4;
-	/** 河谷开挖半宽（格）。 */
 	public static final double RIVER_CARVE_WIDTH = 12.0;
-	/** 河流群系半宽（格），略宽于河谷，让河岸归属河流。 */
 	public static final double RIVER_BIOME_WIDTH = 14.0;
-	/** 边界抖动幅度（格）。 */
 	private static final double WARP = 10.0;
 	private static final double WARP_SCALE = 1.0 / 80.0;
-	/** 火山格子的占比。 */
 	public static final double VOLCANIC_CELL_CHANCE = 0.07;
-	/** 活火山占比，其余是死火山。 */
 	public static final double ACTIVE_VOLCANO_CHANCE = 0.7;
 	private static final ConcurrentHashMap<Long, Boolean> ACTIVE_VOLCANO_CACHE = new ConcurrentHashMap<>();
 
-	/** 指定火山格子是不是活火山。 */
 	public static boolean isActiveVolcano(long cellX, long cellZ) {
 		return isActiveVolcano(cellX, cellZ, seed());
 	}
 
-	/** 指定火山格子是不是活火山；seed 由调用方缓存。 */
 	public static boolean isActiveVolcano(long cellX, long cellZ, long seed) {
 		long key = mix(cellX, cellZ, seed ^ 0x6C8E9CF570932BD5L);
 		Boolean cached = ACTIVE_VOLCANO_CACHE.get(key);
@@ -43,7 +33,6 @@ public final class StonehavenLayout {
 		return result;
 	}
 
-	/** 火山中心离群系边界至少这么远，避免被石油河或邻格切掉半座山。 */
 	public static final double VOLCANIC_BORDER_MARGIN = 100.0;
 	private static final ConcurrentHashMap<Long, Boolean> VOLCANIC_CELL_CACHE = new ConcurrentHashMap<>();
 
@@ -55,7 +44,6 @@ public final class StonehavenLayout {
 	//endregion
 
 	//region 种子与网格采样
-	/** 当前世界的种子，保证客户端与服务端布局一致。 */
 	public static long seed() {
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server == null) {
@@ -72,17 +60,14 @@ public final class StonehavenLayout {
 		return cachedSeed;
 	}
 
-	/** 采样布局：这一列属于哪个格子，以及离格子边界的距离（格）。 */
 	public static CellSample sample(int x, int z) {
 		return sample(x, z, new CellSample());
 	}
 
-	/** 同上，复用传入的 holder，给热循环用。 */
 	public static CellSample sample(int x, int z, CellSample sample) {
 		return sample(x, z, sample, seed());
 	}
 
-	/** 同上，用调用方缓存的种子，避免高频取种子。 */
 	public static CellSample sample(int x, int z, CellSample sample, long seed) {
 		double wx = x + noise(x * WARP_SCALE, z * WARP_SCALE, seed, 1) * WARP;
 		double wz = z + noise(x * WARP_SCALE, z * WARP_SCALE, seed, 2) * WARP;
@@ -136,7 +121,6 @@ public final class StonehavenLayout {
 			return result;
 		}
 
-		// 到最近两个格子中垂线的精确距离。
 		double span = Math.sqrt((secondX - firstX) * (secondX - firstX) + (secondZ - firstZ) * (secondZ - firstZ));
 		result.borderDistance = span < 1.0E-4
 			? Double.MAX_VALUE
@@ -144,23 +128,19 @@ public final class StonehavenLayout {
 		return result;
 	}
 
-	/** 这一列所属格子的加权群系索引。 */
 	public static int biomeIndex(CellSample sample, int count) {
 		long hash = mix(sample.cellX, sample.cellZ, seed() ^ 0x5DEECE66DL);
 		return (int) Math.floorMod(hash, count);
 	}
 
-	/** 这一列所属格子是不是火山格子；和群系索引无关，只由格子坐标决定。 */
 	public static boolean isVolcanicCell(CellSample sample) {
 		return isVolcanicCell(sample.cellX, sample.cellZ);
 	}
 
-	/** 指定格子是不是火山格子。 */
 	public static boolean isVolcanicCell(long cellX, long cellZ) {
 		return isVolcanicCell(cellX, cellZ, seed());
 	}
 
-	/** 指定格子是不是火山格子；seed 由调用方缓存，给热循环用。 */
 	public static boolean isVolcanicCell(long cellX, long cellZ, long seed) {
 		long key = mix(cellX, cellZ, seed ^ 0x2545F4914F6CDD1DL);
 		Boolean cached = VOLCANIC_CELL_CACHE.get(key);
@@ -173,7 +153,6 @@ public final class StonehavenLayout {
 		return result;
 	}
 
-	/** 火山中心到最近群系边界的距离。 */
 	private static double centerBorderDistance(long cellX, long cellZ, long seed) {
 		double[] center = new double[2];
 		volcanoCenter(cellX, cellZ, seed, center);
@@ -182,12 +161,10 @@ public final class StonehavenLayout {
 		return sample.borderDistance;
 	}
 
-	/** 火山中心（格）：抖动收窄到 0.2 个格子，保证火山锥落在格子内部。 */
 	public static void volcanoCenter(long cellX, long cellZ, double[] out) {
 		volcanoCenter(cellX, cellZ, seed(), out);
 	}
 
-	/** 同上，复用调用方缓存的种子。 */
 	public static void volcanoCenter(long cellX, long cellZ, long seed, double[] out) {
 		double jitter = 0.2;
 		out[0] = (cellX + 0.5 + (hash01(cellX, cellZ, seed, 41) * 2.0 - 1.0) * jitter) * CELL;
@@ -196,11 +173,9 @@ public final class StonehavenLayout {
 	//endregion
 
 	//region 采样结果与噪声工具
-	/** sample 的返回值。 */
 	public static final class CellSample {
 		public long cellX;
 		public long cellZ;
-		/** 到最近格子边界的距离（格）。 */
 		public double borderDistance;
 	}
 
@@ -219,7 +194,6 @@ public final class StonehavenLayout {
 		return (h >>> 11) * 0x1.0P-53;
 	}
 
-	/** 平滑值噪声，范围 [-1, 1]。 */
 	private static double noise(double x, double z, long seed, int salt) {
 		int xi = Mth.floor(x);
 		int zi = Mth.floor(z);

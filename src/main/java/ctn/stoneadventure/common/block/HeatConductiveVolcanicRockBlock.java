@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** 普通/冷却火山岩贴到岩浆会慢慢烧成激活的熔融火山岩。 */
 public class HeatConductiveVolcanicRockBlock extends Block {
 	public HeatConductiveVolcanicRockBlock(Properties properties) {
 		super(properties);

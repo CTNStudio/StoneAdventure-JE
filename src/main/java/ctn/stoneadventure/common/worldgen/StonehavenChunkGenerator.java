@@ -30,7 +30,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** Stonehaven 地形：沿群系区域边界挖出河谷并灌油，水面全维度统一。 */
 public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 	//region 常量与字段
 	public static final MapCodec<StonehavenChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(
@@ -40,20 +39,13 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		).apply(instance, instance.stable(StonehavenChunkGenerator::new))
 	);
 
-	/** 水位在地形 5% 分位之下的格数。 */
 	private static final int WATER_LIFT = -2;
-	/** 河道中心的水深。 */
 	private static final int CHANNEL_DEPTH = 3;
-	/** 水面半宽（格）。 */
 	private static final double WATER_HALF = 6.0;
-	/** 水边到自然地面之间的阶梯岸宽度（格）。 */
 	private static final double BANK_WIDTH = 14.0;
-	/** 采样密度用的高度，本地形大致在 y=63。 */
 	private static final int PROBE_Y = 63;
-	/** 选取全维度水位时采样方块的半边长。 */
 	private static final int LEVEL_SAMPLE_RADIUS = 480;
 	private static final int LEVEL_SAMPLE_STEP = 24;
-	/** 火山灰覆盖半径（格）。 */
 	private static final double ASH_APRON = 90.0;
 
 	private static final BlockState AIR = Blocks.AIR.defaultBlockState();
@@ -63,7 +55,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		ResourceKey.create(Registries.BIOME, path("volcanic_fields"));
 	private static final BlockState LAVA = Blocks.LAVA.defaultBlockState();
 
-	/** 每个火山格子的基准地表高度和岩浆面高度，按火山中心地形算一次。 */
 	private final ConcurrentHashMap<Long, Integer> volcanoBases = new ConcurrentHashMap<>();
 	private final ConcurrentHashMap<Long, Integer> volcanoLavaLevels = new ConcurrentHashMap<>();
 
@@ -117,11 +108,9 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 				int surface = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, dx, dz);
 				int target;
 				if (distance <= WATER_HALF) {
-					// 河道：中间最深，到水边渐浅。
 					double t = distance / WATER_HALF;
 					target = bedY + (int) Math.round((waterLevel - bedY) * t * t);
 				} else {
-					// 河岸：从水边一格一级爬到自然地面。
 					double t = (distance - WATER_HALF) / BANK_WIDTH;
 					target = (int) Math.round(waterLevel + (surface - waterLevel) * t);
 				}
@@ -142,7 +131,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		}
 	}
 
-	/** 火山格子：铺火山地表，并在格子中心堆出带火山口、溢流冲沟和层状岩带的火山锥。 */
 	private void applyVolcanicSurface(WorldGenRegion level, RandomState random, ChunkAccess chunk) {
 		BlockState cooled = SaBlocks.COOLED_VOLCANIC_ROCK.get().defaultBlockState();
 		BlockState rock = SaBlocks.VOLCANIC_ROCK.get().defaultBlockState();
@@ -206,7 +194,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 				long hash = surfaceHash(x, z);
 				boolean volcanicBiome = level.getBiome(cursor).is(VOLCANIC_FIELDS);
 
-				// 火山锥几何：同一座火山的所有列都按火山中心的基准面起坡
 				int baseY = Integer.MIN_VALUE;
 				int coneTop = topY;
 				int lavaLevel = Integer.MIN_VALUE;
@@ -225,7 +212,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 						int rawRise = VolcanoShape.baseRise(coneDistance);
 						int rise = rawRise - cut;
 						if (coneDistance < VolcanoShape.CRATER_RADIUS && cut > 0 && rise < VolcanoShape.SPILLWAY_HEIGHT) {
-							// 火山口内壁的冲沟只切到溢流口高度：平时比湖面高 1 格挡住岩浆，喷发时湖面涨上来才溢出。
 							rise = Math.min(rawRise, VolcanoShape.SPILLWAY_HEIGHT);
 						}
 						rise = Mth.clamp(rise, 0, Math.max(0, maxY - baseY));
@@ -239,7 +225,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 				}
 
 				if (volcanicBiome) {
-					// 原群系地表换掉：锥体统一托底冷却火山岩，山脚越近火山灰越多。
 					BlockState surface;
 					if (baseY != Integer.MIN_VALUE) {
 						surface = cooled;
@@ -263,7 +248,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 						level.setBlock(cursor, fill, 2);
 					}
 					if ((hash & 127L) == 0L) {
-						// 深处的小琉璃岩脉，按矿石的密度埋。
 						int depth = 6 + (int) ((hash >>> 9) & 15L);
 						BlockPos deepPos = new BlockPos(x, topY - depth, z);
 						BlockState deepState = level.getBlockState(deepPos);
@@ -277,7 +261,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 				}
 
 				if (coneTop > topY) {
-					// 先填实锥体内部：渣层与岩层交替
 					for (int y = topY + 1; y <= coneTop; y++) {
 						BlockState layer;
 						if (baseY != Integer.MIN_VALUE) {
@@ -292,14 +275,12 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 					// 表层
 					BlockState surfaceBlock;
 					if (inChannel) {
-						// 冲沟底是冲刷过的冷却岩面
 						surfaceBlock = cooled;
 					} else if (insideCrater) {
 						int rel = coneTop - baseY;
 						if (lavaLevel != Integer.MIN_VALUE
 							&& rel >= VolcanoShape.REST_LAVA_HEIGHT + 1
 							&& rel <= VolcanoShape.REST_LAVA_HEIGHT + 2) {
-							// 贴着湖面的口壁是熔融火山岩，会发光
 							surfaceBlock = molten;
 						} else {
 							surfaceBlock = craterWallSurface(rel, hash, cooled, rock, scoria, pumice);
@@ -311,23 +292,19 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 						surfaceBlock = slopeSurface(coneTop - baseY, hash, cooled, rock, scoria, pumice, ash);
 					}
 					if (coneDistance >= VolcanoShape.CRATER_RADIUS - 2.0 && coneDistance <= VolcanoShape.CRATER_RADIUS + 1.0 && (hash & 15L) == 0L) {
-						// 火山口沿结一圈琉璃唇。
 						surfaceBlock = glass;
 					} else if ((hash >>> 7) % 400 == 0L) {
-						// 山坡上零星的琉璃岩露头。
 						surfaceBlock = glass;
 					}
 					level.setBlock(cursor.set(x, coneTop, z), surfaceBlock, 2);
 
 					if (lavaLevel != Integer.MIN_VALUE) {
 						if (coneDistance < VolcanoShape.CRATER_RADIUS * 0.9 && coneTop < lavaLevel) {
-							// 同一座火山统一灌到同一个高度，岩浆面才是平的。
 							for (int y = coneTop + 1; y <= lavaLevel && y <= maxY; y++) {
 								level.setBlock(cursor.set(x, y, z), LAVA, 2);
 							}
 						}
 						if (coneDistance < 0.8 && coneTop < lavaLevel) {
-							// 活火山口中心留一个冒烟的喷发口。
 							level.setBlock(cursor.set(x, lavaLevel + 1, z), vent, 2);
 						}
 					}
@@ -335,7 +312,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 					&& nearestVolcano > VolcanoShape.RADIUS
 					&& nearestVolcano < StonehavenBiomeSource.VOLCANIC_BIOME_RADIUS
 					&& ((hash >>> 11) % 2000 == 0L)) {
-					// 火山脚下的琉璃岩露头，成小簇。
 					level.setBlock(cursor.set(x, topY, z), glass, 2);
 					if ((hash & 1L) == 0L) {
 						level.setBlock(cursor.set(x, topY + 1, z), glass, 2);
@@ -345,7 +321,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		}
 	}
 
-	/** 锥体坡面的表层：按海拔成层（岩、渣、浮石交替），坡脚积火山灰，坡面偶见浮石斑。 */
 	private static BlockState slopeSurface(int relativeY, long hash, BlockState cooled, BlockState rock,
 	                                       BlockState scoria, BlockState pumice, BlockState ash) {
 		if (relativeY < 12 && (hash & 7L) < 4L) {
@@ -366,7 +341,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		};
 	}
 
-	/** 火山口内壁的层状岩：渣、岩、冷却岩、浮石交替，露头呈彩色环带。 */
 	private static BlockState craterWallSurface(int relativeY, long hash, BlockState cooled, BlockState rock,
 	                                            BlockState scoria, BlockState pumice) {
 		if ((hash & 31L) == 0L) {
@@ -385,7 +359,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		return ((cellX & 0xFFFFFFFFL) << 32) | (cellZ & 0xFFFFFFFFL);
 	}
 
-	/** 火山中心的地表高度，按火山格子算一次，整座火山共用，保证锥体各列以同一基准起坡。 */
 	private int volcanoBaseHeight(RandomState random, long cellX, long cellZ, double centerX, double centerZ) {
 		long key = volcanoKey(cellX, cellZ);
 		Integer cached = this.volcanoBases.get(key);
@@ -397,7 +370,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		return base;
 	}
 
-	/** 岩浆面高度：按火山中心的地形高度算一次，整座火山共用。 */
 	private int volcanoLavaLevel(RandomState random, long cellX, long cellZ, double centerX, double centerZ) {
 		long key = volcanoKey(cellX, cellZ);
 		Integer cached = this.volcanoLavaLevels.get(key);
@@ -410,7 +382,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		return level;
 	}
 
-	/** 找出这一列真正的第一块固体；高度图给的是地表方块本身，不能减一。 */
 	private static int findSurface(WorldGenRegion level, ChunkAccess chunk, int x, int z, int minY) {
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 		int y = Math.min(chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x & 15, z & 15), chunk.getMaxBuildHeight() - 1);
@@ -435,7 +406,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 	//endregion
 
 	//region 水位采样
-	/** 全维度统一水位：取地形高度的 5% 分位，世界创建时采样一次。 */
 	private static int waterLevel(RandomState random) {
 		if (random == levelState) {
 			return levelValue;
@@ -456,7 +426,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		return levelValue;
 	}
 
-	/** 用 finalDensity 反推这一列的地表高度。 */
 	private static int groundHeight(DensityFunction density, int x, int z) {
 		int y = PROBE_Y;
 		if (density.compute(new DensityFunction.SinglePointContext(x, y, z)) > 0.0) {
@@ -483,7 +452,6 @@ public class StonehavenChunkGenerator extends NoiseBasedChunkGenerator {
 		ChunkAccess chunk,
 		GenerationStep.Carving step
 	) {
-		// 深层洞穴由 final_density 直接挖出，不启用原版 carver，避免峡谷切穿地表。
 	}
 	//endregion
 }

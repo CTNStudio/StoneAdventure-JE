@@ -44,9 +44,6 @@ public class WanderingCollectorEntity extends WanderingTrader {
 		return WanderingTrader.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.5).add(Attributes.ATTACK_DAMAGE, 4.0);
 	}
 
-	/**
-	 * 生成时按难度和附近非旁观、非创造玩家数缩放生命、攻击与移速。
-	 */
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
 		SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
@@ -117,9 +114,6 @@ public class WanderingCollectorEntity extends WanderingTrader {
 		}
 	}
 
-	/**
-	 * 未激怒时生成交易：30% 概率用特殊表，否则用回收表。
-	 */
 	@Override
 	protected void updateTrades() {
 		if (!this.isAngry) {
@@ -190,9 +184,6 @@ public class WanderingCollectorEntity extends WanderingTrader {
 		}
 	}
 
-	/**
-	 * 亮度低于 12、附近 128 格内无玩家，或玩家距离不在 48~128 格时，禁止生成。
-	 */
 	@Override
 	public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
 		if (level.getRawBrightness(blockPosition(), 0) < 12) {

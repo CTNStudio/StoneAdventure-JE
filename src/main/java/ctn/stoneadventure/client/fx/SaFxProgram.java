@@ -15,13 +15,8 @@ import static java.lang.Math.floor;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 
-/**
- * 场特效的直线字节码程序（数据格式沿用原 "Prism Field" 导出）。
- * 负责装载、校验和逐粒子求值，不提供脚本运行时。
- */
 public final class SaFxProgram {
 	private static final String RESOURCE_ROOT = "/assets/stoneadventure/fx/effects/";
-	/** 资源文件按导出原样保存，因此校验仍沿用导出时的目标标识。 */
 	private static final String EXPORT_TARGET = "java-26.4-fabric";
 	private static final String ENVELOPE_FORMAT = "automods-field-asset-1";
 	private static final String ENVELOPE_RUNTIME = "field-r4.3.1";
@@ -137,12 +132,20 @@ public final class SaFxProgram {
 		public boolean ground, moving;
 		public double[] code;
 		public int[] out, colors;
+		double cr0, cg0, cb0, crd, cgd, cbd;
 
 		public boolean particle() {
 			return kind.equals("point") || kind.equals("halo");
 		}
 
 		void validate() {
+			int c0 = colors[0], c1 = colors[1];
+			cr0 = c0 >> 16 & 255;
+			cg0 = c0 >> 8 & 255;
+			cb0 = c0 & 255;
+			crd = (c1 >> 16 & 255) - cr0;
+			cgd = (c1 >> 8 & 255) - cg0;
+			cbd = (c1 & 255) - cb0;
 			if (!Set.of("point", "halo", "quad", "ink", "field").contains(kind) || count < 1 || count > 2048 || colors.length != 2
 				|| out.length != (kind.equals("quad") ? 25 : 13) || code.length % 4 != 0 || code.length > 3128
 				|| mode < 0 || mode > (kind.equals("field") ? 16 : 63)) {
@@ -174,7 +177,6 @@ public final class SaFxProgram {
 		}
 	}
 
-	/** 每条粒子独立的一段定长字节码：寄存器 w[0..799]，输出到 a[0..24]。 */
 	public static final class Machine {
 		public final double[] w = new double[800];
 		public final double[] a = new double[25];
@@ -247,12 +249,11 @@ public final class SaFxProgram {
 
 		public int color(Group g) {
 			double m = sat(a[4]);
-			int p = g.colors[0], q = g.colors[1];
-			int argb = (int) Math.round(sat(a[3]) * 255) << 24;
-			for (int b = 0; b <= 16; b += 8) {
-				argb |= (int) Math.round((p >> b & 255) * (1 - m) + (q >> b & 255) * m) << b;
-			}
-			return argb;
+			int alpha = min(255, max(0, (int) (sat(a[3]) * 255 + 0.5)));
+			int r = min(255, max(0, (int) (g.cr0 + g.crd * m + 0.5)));
+			int gr = min(255, max(0, (int) (g.cg0 + g.cgd * m + 0.5)));
+			int b = min(255, max(0, (int) (g.cb0 + g.cbd * m + 0.5)));
+			return (alpha << 24) | (r << 16) | (gr << 8) | b;
 		}
 	}
 

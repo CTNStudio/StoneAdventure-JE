@@ -1,6 +1,5 @@
 package ctn.stoneadventure.client;
 
-/** 客户端缓存的石之心当前值与上限，由 StoneHeartSyncPayload 写入。 */
 public class StoneHeartClientData {
 	private static float value = 0.0F;
 	private static float max = 0.0F;

@@ -18,20 +18,7 @@ import java.util.function.Consumer;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 进度构建工具。 */
 public class AdvancementProviderTool {
-	/**
-	 * 创建“获得指定物品”类进度。
-	 *
-	 * @param parent   父进度
-	 * @param saver    进度保存回调
-	 * @param advId    进度名
-	 * @param icon     图标物品
-	 * @param type     进度框样式
-	 * @param isHidden 是否隐藏
-	 * @param tag      匹配的物品标签
-	 * @return 创建出的进度
-	 */
 	@NotNull
 	public static AdvancementHolder createObtainAdv(
 		AdvancementHolder parent,
@@ -83,17 +70,6 @@ public class AdvancementProviderTool {
 		return Component.translatable("advancements.%s.%s".formatted(SA_ID, key));
 	}
 
-	/**
-	 * 创建“获得指定物品”类进度，匹配物品与图标相同。
-	 *
-	 * @param parent   父进度
-	 * @param saver    进度保存回调
-	 * @param advId    进度名
-	 * @param itemLike 图标与匹配物品
-	 * @param type     进度框样式
-	 * @param isHidden 是否隐藏
-	 * @return 创建出的进度
-	 */
 	@NotNull
 	public static AdvancementHolder createObtainAdv(
 		AdvancementHolder parent, @NotNull Consumer<AdvancementHolder> saver, String advId, ItemLike itemLike, AdvancementType type, boolean isHidden
@@ -101,18 +77,6 @@ public class AdvancementProviderTool {
 		return createObtainAdv(parent, saver, advId, itemLike, type, isHidden, itemLike);
 	}
 
-	/**
-	 * 创建“获得指定物品”类进度。
-	 *
-	 * @param parent      父进度
-	 * @param saver       进度保存回调
-	 * @param advId       进度名
-	 * @param icon        图标物品
-	 * @param type        进度框样式
-	 * @param isHidden    是否隐藏
-	 * @param matchItems 需要匹配的物品
-	 * @return 创建出的进度
-	 */
 	@NotNull
 	public static AdvancementHolder createObtainAdv(
 		AdvancementHolder parent,

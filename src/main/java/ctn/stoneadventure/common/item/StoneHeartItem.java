@@ -10,7 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** 石心：物品自身记录 0–3 级，食用后把玩家石心提升到该等级。 */
 public class StoneHeartItem extends Item {
 	public StoneHeartItem(Properties properties) {
 		super(properties);

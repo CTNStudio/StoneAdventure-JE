@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.world.entity.monster.AbstractIllager.IllagerArmPose;
 
-/** 潜袭者的手持物品图层：交叉双臂时手里不显示物品 */
 public class SnatcherItemLayer<T extends SnatcherEntity, M extends IllagerModel<T>> extends ItemInHandLayer<T, M> {
 	public SnatcherItemLayer(RenderLayerParent<T, M> renderer, Context context) {
 		super(renderer, context.getItemInHandRenderer());

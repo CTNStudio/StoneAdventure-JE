@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/** 方块战利品表数据生成器。 */
 public class SaBlockLootTable extends BlockLootSubProvider {
 	public SaBlockLootTable(Provider lookupProvider) {
 		super(Set.of(), FeatureFlags.DEFAULT_FLAGS, lookupProvider);
@@ -108,11 +107,6 @@ public class SaBlockLootTable extends BlockLootSubProvider {
 		return blocks;
 	}
 
-	/**
-	 * 让一组方块掉落自身。
-	 *
-	 * @param blocks 方块注册项列表
-	 */
 	protected void dropSelf(List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> block : blocks) {
 			dropSelf((Block)block.get());

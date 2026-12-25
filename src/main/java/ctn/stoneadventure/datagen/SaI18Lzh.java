@@ -1,5 +1,6 @@
 package ctn.stoneadventure.datagen;
 
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaCreativeModeTabs;
 import ctn.stoneadventure.init.SaEnchantments;
@@ -25,7 +26,6 @@ import java.util.function.Supplier;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 文言（繁体古汉语）语言文件数据生成器。 */
 public class SaI18Lzh extends LanguageProvider {
 	public static final String[] GRADE = new String[]{"壹等壓縮", "貳等壓縮", "叄等壓縮", "肆等壓縮", "伍等壓縮"};
 
@@ -79,11 +79,14 @@ public class SaI18Lzh extends LanguageProvider {
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "磐石之旅-石化方塊");
 		add(SaItems.STONE_HEART.get(), "石心");
 		add("lore.stoneadventure.stone_heart_level", "石心之等：%s");
+		add(SaJukeboxSongs.DESCRIPTION_KEY, "CTN Studios - 磐石之旅");
+		add(SaItems.MUSIC_DISC_STONE_ADVENTURE.get(), "樂唱片");
 		add(SaItems.STONE_STAR.get(), "石之星");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "終等壓縮石劍·凡品");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "終等壓縮石劍·佳品");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "終等壓縮石劍·上品");
 		add(SaItems.ABYSS_STONE_STAR.get(), "淵石之星");
+		add(SaItems.ABYSS_EYE.get(), "淵眼");
 		add(SaItems.NETHER_STONE_STAR.get(), "炎界石之星");
 		add(SaItems.END_STONE_STAR.get(), "終界石之星");
 		add(SaItems.GLASSROCK_SHARD.get(), "琉璃殘片");
@@ -307,6 +310,49 @@ public class SaI18Lzh extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "沉沒古石祭壇");
 		addEntitySubtitles("pale_martyr", "白衣殉道者");
 		addEntitySubtitles("pale_martyr_shard", "殉道者之片");
+		addSubtitle("entity.abyss_eye.ambient", "淵眼低語");
+		addSubtitle("entity.abyss_eye.hurt", "淵眼受創");
+		addSubtitle("entity.abyss_eye.death", "淵眼消亡");
+		addSubtitle("entity.abyss_eye.gaze_charge", "雙瞳鎖定");
+		addSubtitle("entity.abyss_eye.gaze_fire", "雙瞳發射");
+		addSubtitle("entity.abyss_eye.gaze_hit", "雙瞳落地");
+		addSubtitle("entity.abyss_eye.gaze_pulse", "雙瞳脈動");
+		addSubtitle("entity.abyss_eye.gaze_burst", "雙瞳收束");
+		addSubtitle("entity.abyss_eye.petrify_charge", "石化凝視蓄力");
+		addSubtitle("entity.abyss_eye.petrify_scan", "石化凝視掃過");
+		addSubtitle("entity.abyss_eye.volley_charge", "碎瞳聚集");
+		addSubtitle("entity.abyss_eye.volley", "碎瞳齊射");
+		addSubtitle("entity.abyss_eye.orb_pop", "瞳彈破裂");
+		addSubtitle("entity.abyss_eye.tide_charge", "暗潮聚集");
+		addSubtitle("entity.abyss_eye.tide", "暗潮衝擊");
+		addSubtitle("entity.abyss_eye.shift", "瞳影隱去");
+		addSubtitle("entity.abyss_eye.shift_arrive", "淵眼現身");
+		addSubtitle("entity.abyss_eye.decoy", "殘瞳引爆");
+		addSubtitle("entity.abyss_eye.call", "幽匿呼喚");
+		addSubtitle("entity.abyss_eye.call_spawn", "眷屬出土");
+		addSubtitle("entity.abyss_eye.roar", "千目合璧");
+		addSubtitle("entity.abyss_eye.finale_lock", "千目鎖定");
+		addSubtitle("entity.abyss_eye.finale_strike", "光柱降下");
+		addSubtitle("entity.abyss_eye.phase_transition", "淵眼入第二形");
+		addSubtitle("entity.abyss_eye.triple_charge", "三疊鎖定");
+		addSubtitle("entity.abyss_eye.triple_fire", "三疊發射");
+		addSubtitle("entity.abyss_eye.triple_hit", "三疊落地");
+		addSubtitle("entity.abyss_eye.triple_pulse", "三疊脈動");
+		addSubtitle("entity.abyss_eye.triple_burst", "三疊收束");
+		addSubtitle("entity.abyss_eye.rift_lock", "裂界十字浮現");
+		addSubtitle("entity.abyss_eye.rift_cut", "裂界十字撕裂");
+		addSubtitle("entity.abyss_eye.singularity_pull", "歸墟牽引");
+		addSubtitle("entity.abyss_eye.singularity_beat", "奇點搏動");
+		addSubtitle("entity.abyss_eye.singularity", "歸墟坍縮");
+		addSubtitle("entity.abyss_eye.beams_charge", "瞳光蓄力");
+		addSubtitle("entity.abyss_eye.beams_open", "四束瞳光展開");
+		addSubtitle("entity.abyss_eye.beams_sweep", "瞳光旋轉掃過");
+		addSubtitle("entity.abyss_eye.swarm", "獸潮呼嘯");
+		addSubtitle("entity.abyss_eye.swarm_spawn", "獸潮湧出");
+		addSubtitle("entity.abyss_eye.storm_charge", "千目風暴升空");
+		addSubtitle("entity.abyss_eye.storm_open", "千目風暴張開");
+		addSubtitle("entity.abyss_eye.storm_wave", "風暴瞳彈齊射");
+		addSubtitle("entity.abyss_eye.storm_last", "風暴終波");
 		addAdvancement("stone_adventure/ach/ultimate_sword", "究極石中劍", "得終極壓縮石劍");
 		//endregion
 

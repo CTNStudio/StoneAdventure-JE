@@ -1,5 +1,6 @@
 package ctn.stoneadventure.datagen;
 
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaCreativeModeTabs;
 import ctn.stoneadventure.init.SaEnchantments;
@@ -25,7 +26,6 @@ import java.util.function.Supplier;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 日语语言文件数据生成器。 */
 public class SaI18JaJp extends LanguageProvider {
 	public static final String[] GRADE = new String[]{" T1", " T2", " T3", " T4", " T5"};
 
@@ -79,11 +79,14 @@ public class SaI18JaJp extends LanguageProvider {
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-石化ブロック");
 		add(SaItems.STONE_HEART.get(), "石の心");
 		add("lore.stoneadventure.stone_heart_level", "石の心の等級：%s");
+		add(SaJukeboxSongs.DESCRIPTION_KEY, "CTN Studios - Stone Adventure");
+		add(SaItems.MUSIC_DISC_STONE_ADVENTURE.get(), "レコード");
 		add(SaItems.STONE_STAR.get(), "石の星");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "究極圧縮石の剣 ACT1");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "究極圧縮石の剣 ACT2");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "究極圧縮石の剣 ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "深淵の石の星");
+		add(SaItems.ABYSS_EYE.get(), "深淵の眼");
 		add(SaItems.NETHER_STONE_STAR.get(), "ネザー石の星");
 		add(SaItems.END_STONE_STAR.get(), "エンド石の星");
 		add(SaItems.GLASSROCK_SHARD.get(), "瑠璃岩の欠片");
@@ -307,6 +310,49 @@ public class SaI18JaJp extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "沈んだ古の石の祭壇");
 		addEntitySubtitles("pale_martyr", "白衣の殉教者");
 		addEntitySubtitles("pale_martyr_shard", "殉教者の欠片");
+		addSubtitle("entity.abyss_eye.ambient", "深淵の眼の囁き");
+		addSubtitle("entity.abyss_eye.hurt", "深淵の眼が負傷");
+		addSubtitle("entity.abyss_eye.death", "深淵の眼が消滅");
+		addSubtitle("entity.abyss_eye.gaze_charge", "双眸が標的を捕捉");
+		addSubtitle("entity.abyss_eye.gaze_fire", "双眸が光線を放つ");
+		addSubtitle("entity.abyss_eye.gaze_hit", "双眸の光線が着弾");
+		addSubtitle("entity.abyss_eye.gaze_pulse", "双眸の光線が脈動");
+		addSubtitle("entity.abyss_eye.gaze_burst", "双眸の光線が収束爆発");
+		addSubtitle("entity.abyss_eye.petrify_charge", "石化の凝視を溜める");
+		addSubtitle("entity.abyss_eye.petrify_scan", "石化の凝視がなぎ払う");
+		addSubtitle("entity.abyss_eye.volley_charge", "瞳の欠片が集まる");
+		addSubtitle("entity.abyss_eye.volley", "瞳の欠片が一斉射撃");
+		addSubtitle("entity.abyss_eye.orb_pop", "瞳弾が破裂");
+		addSubtitle("entity.abyss_eye.tide_charge", "暗潮が集まる");
+		addSubtitle("entity.abyss_eye.tide", "暗潮が外へ押し寄せる");
+		addSubtitle("entity.abyss_eye.shift", "瞳影が消える");
+		addSubtitle("entity.abyss_eye.shift_arrive", "深淵の眼が現れる");
+		addSubtitle("entity.abyss_eye.decoy", "残像の瞳が爆発");
+		addSubtitle("entity.abyss_eye.call", "スカルクの呼び声");
+		addSubtitle("entity.abyss_eye.call_spawn", "深淵の眷属が出現");
+		addSubtitle("entity.abyss_eye.roar", "千目の合璧が始まる");
+		addSubtitle("entity.abyss_eye.finale_lock", "千目の合璧があなたを捕捉");
+		addSubtitle("entity.abyss_eye.finale_strike", "千目の合璧が光柱を落とす");
+		addSubtitle("entity.abyss_eye.phase_transition", "深淵の眼が第二形態へ");
+		addSubtitle("entity.abyss_eye.triple_charge", "三重の巨眼が標的を捕捉");
+		addSubtitle("entity.abyss_eye.triple_fire", "三重の巨眼が放つ");
+		addSubtitle("entity.abyss_eye.triple_hit", "三重の光線が着弾");
+		addSubtitle("entity.abyss_eye.triple_pulse", "三重の光線が脈動");
+		addSubtitle("entity.abyss_eye.triple_burst", "三重の光線が収束");
+		addSubtitle("entity.abyss_eye.rift_lock", "裂界の十字が浮かぶ");
+		addSubtitle("entity.abyss_eye.rift_cut", "裂界の十字が裂ける");
+		addSubtitle("entity.abyss_eye.singularity_pull", "帰墟の特異点が引き寄せる");
+		addSubtitle("entity.abyss_eye.singularity_beat", "特異点が拍動");
+		addSubtitle("entity.abyss_eye.singularity", "帰墟の特異点が崩壊");
+		addSubtitle("entity.abyss_eye.beams_charge", "瞳光の回転を溜める");
+		addSubtitle("entity.abyss_eye.beams_open", "四本の瞳光が展開");
+		addSubtitle("entity.abyss_eye.beams_sweep", "瞳光が回転しながら薙ぎ払う");
+		addSubtitle("entity.abyss_eye.swarm", "深淵の獣潮が咆哮");
+		addSubtitle("entity.abyss_eye.swarm_spawn", "深淵の獣潮が湧き出す");
+		addSubtitle("entity.abyss_eye.storm_charge", "千目の嵐が昇る");
+		addSubtitle("entity.abyss_eye.storm_open", "千目の嵐が開く");
+		addSubtitle("entity.abyss_eye.storm_wave", "嵐の瞳弾が一斉射撃");
+		addSubtitle("entity.abyss_eye.storm_last", "千目の嵐の最終波");
 		addAdvancement("stone_adventure/ach/ultimate_sword", "究極のエクスカリバー", "究極の圧縮石の剣を入手する");
 		//endregion
 

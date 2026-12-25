@@ -6,40 +6,100 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static java.lang.Math.*;
 
-/**
- * 「千目悬空」：把 {@link SaFxField#SCULK_EYE_LASER 幽匿巨眼激光波} 按环形摆放多次。
- * 一圈（{@link #EYE_COUNT} 只）缩小后的巨眼悬在命中点上方的半空围住目标，同时朝中心点射出激光；
- * 单只仍播放原本 6.4 秒的程序，这里只负责给每只算出原点、偏航与俯仰，让光束从高处汇聚到同一点。
- * 仰角由服务端按目标头顶净空换算：露天时 30°（悬在半空），洞穴里压低成更宽的环。
- * 由服务端技能触发（见 SaSkyGazePayload），只在客户端线程播放。
- */
 public final class SaFxSkyGaze {
-	/** 环绕的巨眼数量。 */
 	public static final int EYE_COUNT = 8;
-	/** 巨眼相对原尺寸的缩放（只缩眼球及其光效，光束与落点不变）。 */
 	public static final double EYE_SCALE = 0.55;
-	/** 巨眼相对命中点的最大仰角（露天时的默认值）：越大巨眼越高、环越窄。 */
 	public static final double MAX_ELEVATION = toRadians(30.0);
-	/** 巨眼相对命中点的最小仰角（洞顶较低时把环形压扁）。 */
 	public static final double MIN_ELEVATION = toRadians(12.0);
-	/** 命中点在特效本地坐标里的高度与前后位置（激光落点约在 (0, 3.25, -6.0)）。 */
 	private static final double IMPACT_Y = 3.25, IMPACT_Z = -6.0;
 
 	private static Scene scene;
 	private static boolean mounted;
 	private static ClientLevel world;
-	private static final List<SaFxPlayback> ACTIVE = new ArrayList<>();
+	private static SaFxPlayback sharedTemplate;
+	private static final List<EyeRing> ACTIVE = new ArrayList<>();
+
+	private static final class EyeRing {
+		SaFxPlayback template;
+		final SaFxPlayback.Placement[] placements;
+		final List<SaFxPlayback> legacy;
+		final AABB bounds;
+		final int lifetimeTicks;
+		int age;
+
+		EyeRing(SaFxPlayback template, SaFxPlayback.Placement[] placements, double px, double py, double pz) {
+			this.template = template;
+			this.placements = placements;
+			this.legacy = null;
+			this.bounds = new AABB(px - 16.0, py - 12.0, pz - 16.0, px + 16.0, py + 16.0, pz + 16.0);
+			this.lifetimeTicks = (int) Math.ceil(template.scene.duration * 20.0);
+		}
+
+		EyeRing(List<SaFxPlayback> legacy) {
+			this.template = null;
+			this.placements = null;
+			this.legacy = legacy;
+			this.bounds = null;
+			this.lifetimeTicks = Integer.MAX_VALUE;
+		}
+
+		void advance() {
+			if (template != null) {
+				age++;
+			} else {
+				for (SaFxPlayback p : legacy) {
+					p.advance();
+				}
+			}
+		}
+
+		boolean active() {
+			if (template != null) {
+				return age <= lifetimeTicks;
+			}
+			for (SaFxPlayback p : legacy) {
+				if (p.active()) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		void close() {
+			if (legacy != null) {
+				for (SaFxPlayback p : legacy) {
+					p.close();
+				}
+			}
+		}
+
+		void draw(RenderLevelStageEvent event) {
+			if (template != null) {
+				var frustum = event.getFrustum();
+				if (frustum != null && !frustum.isVisible(bounds)) {
+					return;
+				}
+				float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+				float clamped = partial < 0.0F ? 0.0F : partial > 1.0F ? 1.0F : partial;
+				template.drawInstancesAt(event, placements, age - 1.0 + clamped);
+			} else {
+				for (SaFxPlayback p : legacy) {
+					p.draw(event);
+				}
+			}
+		}
+	}
 
 	private SaFxSkyGaze() {
 	}
 
-	/** 在客户端主类构造里（经 SaFxField.mount）调用一次。 */
 	public static void mount() {
 		if (mounted) {
 			return;
@@ -50,17 +110,14 @@ public final class SaFxSkyGaze {
 		NeoForge.EVENT_BUS.addListener(SaFxSkyGaze::onRenderLevelStage);
 	}
 
-	/** 以 (px, py, pz) 为激光汇聚点，在四周天空摆出一圈巨眼（露天仰角、替换旧实例）；需在客户端线程调用。 */
 	public static void play(double px, double py, double pz) {
 		spawn(px, py, pz, MAX_ELEVATION, 0.0, true);
 	}
 
-	/** 同 {@link #play(double, double, double)}，但由服务端按目标头顶净空给出仰角（弧度）。 */
 	public static void play(double px, double py, double pz, double elevation) {
 		spawn(px, py, pz, elevation, 0.0, true);
 	}
 
-	/** 追加一圈巨眼而不清掉正在播的那一圈，并把环形错开 angleOffset 弧度（「双瞳」第二轮用）。 */
 	public static void playAt(double px, double py, double pz, double elevation, double angleOffset) {
 		spawn(px, py, pz, elevation, angleOffset, false);
 	}
@@ -81,23 +138,44 @@ public final class SaFxSkyGaze {
 			default -> 3;
 		};
 		double cosE = cos(elev), sinE = sin(elev);
+		SaFxPlayback.Placement[] placements = new SaFxPlayback.Placement[EYE_COUNT];
 		for (int k = 0; k < EYE_COUNT; k++) {
 			double theta = 2 * PI * (k + 0.5) / EYE_COUNT + off;
-			// 命中点指向巨眼的单位向量，也就是特效本地 +Z 在世界里的方向（偏移量固定 9.4 格）。
 			double dx = cos(theta) * cosE, dy = sinE, dz = sin(theta) * cosE;
 			double yaw = atan2(-dx, dz);
 			double pitch = asin(-dy);
 			double co = cos(yaw), si = sin(yaw), cp = cos(pitch), sp = sin(pitch);
-			// 本地命中点 (0, IMPACT_Y, IMPACT_Z) 依次经俯仰、偏航旋转后的偏移。
 			double vy = IMPACT_Y * cp - IMPACT_Z * sp;
 			double vz = IMPACT_Y * sp + IMPACT_Z * cp;
-			// 反推特效原点，使本地命中点恰好落在 (px, py, pz)。
 			double ox = px + vz * si;
 			double oy = py - vy;
 			double oz = pz - vz * co;
-			SaFxPlayback playback = new SaFxPlayback(c, scene, ox, oy, oz, yaw, pitch, tier, null);
-			playback.eyeScale(EYE_SCALE);
-			ACTIVE.add(playback);
+			placements[k] = new SaFxPlayback.Placement(ox, oy, oz, yaw, pitch);
+		}
+		if (sharedTemplate == null || sharedTemplate.tier != tier || !sharedTemplate.active()) {
+			SaFxPlayback old = sharedTemplate;
+			sharedTemplate = new SaFxPlayback(c, scene, 0, 0, 0, 0, 0, tier, null);
+			sharedTemplate.eyeScale(EYE_SCALE);
+			if (old != null) {
+				for (EyeRing ring : ACTIVE) {
+					if (ring.legacy == null && ring.template == old) {
+						ring.template = sharedTemplate;
+					}
+				}
+				old.close();
+			}
+		}
+		if (sharedTemplate.shareable()) {
+			ACTIVE.add(new EyeRing(sharedTemplate, placements, px, py, pz));
+		} else {
+			List<SaFxPlayback> legacy = new ArrayList<>(EYE_COUNT);
+			for (SaFxPlayback.Placement placement : placements) {
+				SaFxPlayback playback = new SaFxPlayback(c, scene, placement.ox, placement.oy, placement.oz,
+					placement.yaw, placement.pitch, tier, null);
+				playback.eyeScale(EYE_SCALE);
+				legacy.add(playback);
+			}
+			ACTIVE.add(new EyeRing(legacy));
 		}
 		world = c.level;
 	}
@@ -111,10 +189,14 @@ public final class SaFxSkyGaze {
 	}
 
 	private static void clear() {
-		for (SaFxPlayback playback : ACTIVE) {
-			playback.close();
+		for (EyeRing ring : ACTIVE) {
+			ring.close();
 		}
 		ACTIVE.clear();
+		if (sharedTemplate != null) {
+			sharedTemplate.close();
+			sharedTemplate = null;
+		}
 		world = null;
 	}
 
@@ -128,11 +210,16 @@ public final class SaFxSkyGaze {
 			return;
 		}
 		for (int i = ACTIVE.size() - 1; i >= 0; i--) {
-			SaFxPlayback playback = ACTIVE.get(i);
-			playback.advance();
-			if (!playback.active()) {
+			EyeRing ring = ACTIVE.get(i);
+			ring.advance();
+			if (!ring.active()) {
+				ring.close();
 				ACTIVE.remove(i);
 			}
+		}
+		if (ACTIVE.isEmpty() && sharedTemplate != null) {
+			sharedTemplate.close();
+			sharedTemplate = null;
 		}
 	}
 
@@ -144,8 +231,8 @@ public final class SaFxSkyGaze {
 		if (c.level != world) {
 			return;
 		}
-		for (SaFxPlayback playback : ACTIVE) {
-			playback.draw(event);
+		for (EyeRing ring : ACTIVE) {
+			ring.draw(event);
 		}
 	}
 }

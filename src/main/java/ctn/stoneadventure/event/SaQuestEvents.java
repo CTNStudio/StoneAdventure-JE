@@ -17,11 +17,6 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.init.SaTriggerTypes.QUEST_COUNT_TRIGGER;
 
-/**
- * 任务计数事件。
- *
- * <p>把击杀、使用物品、石箭命中三类行为喂给 {@link SaCountTrigger}。</p>
- */
 @EventBusSubscriber(modid = SA_ID)
 public class SaQuestEvents {
 	@SubscribeEvent
@@ -35,7 +30,7 @@ public class SaQuestEvents {
 		String entityId = BuiltInRegistries.ENTITY_TYPE.getKey(event.getEntity().getType()).toString();
 		QUEST_COUNT_TRIGGER.get().triggerKill(player, entityId);
 	}
-	
+
 	@SubscribeEvent
 	public static void onUseFinish(LivingEntityUseItemEvent.Finish event) {
 		if (event.getEntity().level().isClientSide()) {
@@ -45,7 +40,7 @@ public class SaQuestEvents {
 			QUEST_COUNT_TRIGGER.get().triggerUse(player, event.getItem());
 		}
 	}
-	
+
 	@SubscribeEvent
 	public static void onProjectileHit(ProjectileImpactEvent event) {
 		Projectile projectile = event.getProjectile();

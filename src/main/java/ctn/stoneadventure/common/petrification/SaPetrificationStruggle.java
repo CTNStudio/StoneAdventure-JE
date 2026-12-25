@@ -8,25 +8,19 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
-/**
- * 石化挣扎：石化过半后长按 R 5 秒，把石化值打掉 50 点；受击会打断，每 30 秒只能成功一次。
- */
 public final class SaPetrificationStruggle {
 	public static final int STRUGGLE_TICKS = 100;
 	private static final int STRUGGLE_COOLDOWN = 600;
-	/** 第一次从 100% 挣脱时，直接彻底脱困的概率。 */
 	private static final float STRUGGLE_FIRST_CLEAR_CHANCE = 0.25F;
 
 	private static final String NBT_STRUGGLE = "PetrifyStruggle";
 	private static final String NBT_STRUGGLE_HELD = "PetrifyStruggleHeld";
 	private static final String NBT_STRUGGLE_CD = "PetrifyStruggleCd";
-	/** 已经撑裂过一次：下一次挣脱直接彻底解除。 */
 	private static final String NBT_STRUGGLE_WEAKENED = "PetrifyStruggleWeakened";
 
 	private SaPetrificationStruggle() {
 	}
 
-	/** 客户端同步挣扎键按住状态；低于 50% 或不按住时立即停手。 */
 	public static void setHeld(ServerPlayer player, boolean holding) {
 		if (player == null || player.level().isClientSide()) {
 			return;
@@ -39,9 +33,6 @@ public final class SaPetrificationStruggle {
 		}
 	}
 
-	/**
-	 * 挣扎后的冷却内暂停增长；再额外留出第二次挣脱的 5 秒，避免刚按下去又涨回 50% 以上。
-	 */
 	public static boolean isGrace(LivingEntity entity) {
 		if (!(entity instanceof Player player)) {
 			return false;
@@ -50,14 +41,12 @@ public final class SaPetrificationStruggle {
 		return readyAt > 0L && readyAt + STRUGGLE_TICKS + 20 > entity.level().getGameTime();
 	}
 
-	/** 打断当前这次挣扎（受击或低于 50% 时调用）。 */
 	public static void clearHold(LivingEntity entity) {
 		CompoundTag tag = entity.getPersistentData();
 		tag.putInt(NBT_STRUGGLE, 0);
 		tag.putBoolean(NBT_STRUGGLE_HELD, false);
 	}
 
-	/** 清除石化时连同挣扎相关的数据一起清掉。 */
 	public static void reset(LivingEntity entity) {
 		CompoundTag tag = entity.getPersistentData();
 		tag.remove(NBT_STRUGGLE);
@@ -66,7 +55,6 @@ public final class SaPetrificationStruggle {
 		tag.remove(NBT_STRUGGLE_WEAKENED);
 	}
 
-	/** 长按 R 5 秒，把石化值打掉 50 点；受击会打断，每 30 秒只能成功一次。 */
 	public static void tick(Player player) {
 		if (player.level().isClientSide()) {
 			return;
@@ -98,7 +86,6 @@ public final class SaPetrificationStruggle {
 			int result = Math.max(0, current - 50);
 			boolean weakened = tag.getBoolean(NBT_STRUGGLE_WEAKENED);
 			boolean cleared = result <= 0 || weakened;
-			// 第一次从完全石化挣脱时，有概率直接把整层石壳打碎。
 			if (!cleared && current >= SaPetrificationState.FULL_PERCENT
 				&& player.getRandom().nextFloat() < STRUGGLE_FIRST_CLEAR_CHANCE) {
 				cleared = true;

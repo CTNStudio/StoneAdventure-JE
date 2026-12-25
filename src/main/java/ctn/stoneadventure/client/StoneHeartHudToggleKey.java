@@ -10,7 +10,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** H 键在心形石心 HUD 与血条 HUD 之间切换。 */
 @EventBusSubscriber(modid = SA_ID, value = Dist.CLIENT)
 public final class StoneHeartHudToggleKey {
 	private StoneHeartHudToggleKey() {

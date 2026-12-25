@@ -29,7 +29,6 @@ import org.joml.Vector3f;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 石油的客户端表现：贴图、潜水式屏幕滤镜、视野内的黑雾。 */
 @EventBusSubscriber(
 	modid = SA_ID,
 	value = {Dist.CLIENT}
@@ -44,7 +43,6 @@ public class SaClientFluidExtensions {
 		event.registerFluidType(new OilClientExtensions(), SaFluids.OIL_TYPE.get());
 	}
 
-	/** 光影会接管原版雾，这里在 GUI 层补一层石油黑幕，保证“被油包住”的观感还在。 */
 	public static void renderShaderCompatOil(GuiGraphics graphics) {
 		if (!SaShaderCompat.isShaderPackActive()) {
 			return;
@@ -60,7 +58,6 @@ public class SaClientFluidExtensions {
 		graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), alpha << 24);
 	}
 
-	/** 石油的客户端扩展：流体贴图、潜水式屏幕滤镜、视野内的黑雾 */
 	private static final class OilClientExtensions implements IClientFluidTypeExtensions {
 		@Override
 		public ResourceLocation getStillTexture() {
@@ -90,7 +87,6 @@ public class SaClientFluidExtensions {
 			RenderSystem.setShaderTexture(0, OIL_OVERLAY);
 			RenderSystem.enableBlend();
 			RenderSystem.defaultBlendFunc();
-			// 比水面浑浊得多：暖调黑褐色、高不透明度，越亮的地方越能看穿一点
 			float b = 0.42F + 0.58F * brightness;
 			RenderSystem.setShaderColor(0.19F * b, 0.155F * b, 0.10F * b, 0.74F);
 
@@ -119,7 +115,6 @@ public class SaClientFluidExtensions {
 			float darkenWorldAmount,
 			Vector3f fluidFogColor
 		) {
-			// 石油里的雾几乎是黑的，只留一点点暖色
 			return fluidFogColor.set(0.055F, 0.042F, 0.026F);
 		}
 
@@ -133,7 +128,6 @@ public class SaClientFluidExtensions {
 			float farDistance,
 			FogShape shape
 		) {
-			// 视野压到十来格，和岩浆/水下一样有明显的"被包住"压迫感
 			RenderSystem.setShaderFogStart(-2.0F);
 			RenderSystem.setShaderFogEnd(mode == FogRenderer.FogMode.FOG_SKY ? renderDistance * 0.4F : 13.0F);
 			RenderSystem.setShaderFogShape(FogShape.CYLINDER);

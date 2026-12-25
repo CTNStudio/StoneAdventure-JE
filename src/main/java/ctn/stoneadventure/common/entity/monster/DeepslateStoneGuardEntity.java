@@ -48,9 +48,6 @@ public class DeepslateStoneGuardEntity extends Zombie {
 			.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
 	}
 
-	/**
-	 * 按世界难度折算 0-2 的难度档位；附近有 3 名以上可参战的玩家时再提升一档。
-	 */
 	private int getDifficultyLevel() {
 		if (level() instanceof ServerLevel serverLevel) {
 			Difficulty difficulty = serverLevel.getDifficulty();
@@ -105,9 +102,6 @@ public class DeepslateStoneGuardEntity extends Zombie {
 		return data;
 	}
 
-	/**
-	 * 按难度档位缩放持续时间：简单难度更长，困难难度更短。
-	 */
 	private int scaleDuration(int baseTicks) {
 		return switch (this.difficultyLevel) {
 			case 0 -> (int)Math.round(baseTicks * 1.4);

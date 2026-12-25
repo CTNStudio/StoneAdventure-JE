@@ -11,7 +11,6 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 让客户端用不石图腾自己的模型播激活动画；原版 35 号事件写死了不死图腾的贴图。 */
 public record SaTotemActivatePayload() implements CustomPacketPayload {
 	public static final Type<SaTotemActivatePayload> TYPE =
 		new Type<>(path("totem_activate"));

@@ -16,7 +16,7 @@ import net.minecraft.util.Mth;
 public class AbyssEyeModel extends EntityModel<AbyssEyeEntity> {
 	public static final int TEX_WIDTH = 128;
 	public static final int TEX_HEIGHT = 128;
-	private static final float ORB_Y = 0.0F; // 眼球悬浮的基准高度
+	private static final float ORB_Y = 0.0F;
 	private final ModelPart root;
 	private final ModelPart orb;
 	private final ModelPart iris;
@@ -90,7 +90,6 @@ public class AbyssEyeModel extends EntityModel<AbyssEyeEntity> {
 		return LayerDefinition.create(mesh, 128, 128);
 	}
 
-	/** 眼球悬浮呼吸 + 瞳孔缩放，四条触须按相位错开摆动 */
 	@Override
 	public void setupAnim(AbyssEyeEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		this.orb.y = ORB_Y + Mth.sin(ageInTicks * 0.06F) * 1.4F;

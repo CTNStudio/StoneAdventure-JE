@@ -283,14 +283,12 @@ public class SaBlocks {
 
 	//region 注册辅助
 
-	/** 按 1..5 级批量注册同族方块，等级越高越硬、抗爆越高。 */
 	private static <B extends Block> List<DeferredBlock<B>> registerGradeBlock(
 		@NotNull String name, Block block, Function<Properties, ? extends B> func, float destroyTime, float explosionResistance
 	) {
 		return registerGradeBlock(name, block, func, destroyTime, explosionResistance, 5);
 	}
 
-	/** 同上，等级数量由 count 指定；count 小于等于 0 时返回空表。 */
 	private static <B extends Block> List<DeferredBlock<B>> registerGradeBlock(
 		@NotNull String name, Block block, Function<Properties, ? extends B> func, float destroyTime, float explosionResistance, int count
 	) {
@@ -360,7 +358,6 @@ public class SaBlocks {
 		return BLOCK_REGISTER.registerBlock(name, func, props);
 	}
 
-	/** 批量注册只换默认方块实现的等级方块。 */
 	private static List<DeferredBlock<Block>> registerGradeBlock(@NotNull String name, Block block, float destroyTime, float explosionResistance) {
 		return registerGradeBlock(name, block, Block::new, destroyTime, explosionResistance, 5);
 	}

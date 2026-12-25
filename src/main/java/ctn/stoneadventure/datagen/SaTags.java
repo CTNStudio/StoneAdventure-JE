@@ -12,9 +12,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-/** 模组使用的标签常量集合。 */
 public class SaTags {
-	/** 生物群系标签。 */
 	public static class ScBiomes {
 		public static final TagKey<Biome> TRAIL_COMPASS_TARGETS = TagKey.create(Registries.BIOME, StoneAdventure.path("trail_compass_targets"));
 
@@ -23,7 +21,6 @@ public class SaTags {
 		}
 	}
 
-	/** 方块标签。 */
 	public static class ScBlocks {
 		protected static TagKey<Block> createTag(String name) {
 			return BlockTags.create(StoneAdventure.path(name));
@@ -38,13 +35,10 @@ public class SaTags {
 		}
 	}
 
-	/** 附魔标签（当前为空占位）。 */
 	public static class ScEnchantmentTags {
 	}
 
-	/** 实体类型标签。 */
 	public static class ScEntityTypes {
-		/** 石头生物：不参与石化，永远不会累积石化进度 */
 		public static final TagKey<EntityType<?>> PETRIFICATION_IMMUNE = createTag("petrification_immune");
 
 		protected static TagKey<EntityType<?>> createTag(String name) {
@@ -52,7 +46,6 @@ public class SaTags {
 		}
 	}
 
-	/** 物品标签。 */
 	public static class ScItems {
 		public static final TagKey<Item> BUDDING_STONE_FLOWERS = createTag("budding_stone_flowers");
 		public static final TagKey<Item> FORGE_WEAPON_LV4 = createTag("forge_weapon_lv4");
@@ -78,7 +71,6 @@ public class SaTags {
 		}
 	}
 
-	/** 结构标签。 */
 	public static class ScStructures {
 		public static final TagKey<Structure> TRAIL_COMPASS_TARGETS = TagKey.create(Registries.STRUCTURE, StoneAdventure.path("trail_compass_targets"));
 

@@ -16,7 +16,6 @@ import javax.annotation.CheckForNull;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 生物群系标签数据生成器。 */
 public class SaBiomeTags extends BiomeTagsProvider {
 	public static final TagKey<Biome> BARREN_STONE_FIELDS = TagKey.create(
 		Registries.BIOME, path("barren_stone_fields")

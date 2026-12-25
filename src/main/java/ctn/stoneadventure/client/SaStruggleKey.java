@@ -12,7 +12,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 石化过半后按住 R 挣扎，只在按下/松开时发一次包。 */
 @EventBusSubscriber(modid = SA_ID, value = Dist.CLIENT)
 public final class SaStruggleKey {
 	private static boolean wasDown;

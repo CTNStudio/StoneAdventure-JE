@@ -13,12 +13,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEven
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/**
- * 首次进入世界时发放《磐石大典》。
- *
- * <p>只有 StoneCraft 与 Patchouli 都加载时才发书，避免给玩家一个无法使用的物品。
- * 每个玩家只发一次，死亡重生不会重复发放。</p>
- */
 @EventBusSubscriber(
 	modid = SA_ID
 )

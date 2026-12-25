@@ -13,12 +13,6 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/**
- * 创造栏补充。
- *
- * <p>三把终极压缩石剑已经迁移到本模组，但仍然放回 StoneCraft 的「战斗用品」栏，
- * 接在五级压缩石剑后面。</p>
- */
 @EventBusSubscriber(modid = SA_ID)
 public class SaCreativeTabEvents {
 	private static final ResourceKey<CreativeModeTab> SC_COMBAT_SUPPLIES = ResourceKey.create(

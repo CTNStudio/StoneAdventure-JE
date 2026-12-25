@@ -142,7 +142,6 @@ public class StonehavenPortalBlock extends Block implements Portal {
 		return getExitPortal(target, entity, pos, exitPos, border);
 	}
 
-	/** 在目标维度现有 POI 中找最近的传送门，找不到就按当前朝向新建一座。 */
 	@Nullable
 	private DimensionTransition getExitPortal(ServerLevel level, Entity entity, BlockPos pos, BlockPos exitPos, WorldBorder border) {
 		Optional<BlockPos> existing = findNearbyPortal(level, exitPos, border);

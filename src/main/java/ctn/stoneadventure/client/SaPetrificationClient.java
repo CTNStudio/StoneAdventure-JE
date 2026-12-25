@@ -27,7 +27,6 @@ import java.util.Set;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 石化客户端：第一人称暗角随进度加深，50% 锁移动输入，100% 再锁操作。 */
 @EventBusSubscriber(modid = SA_ID, value = Dist.CLIENT)
 public final class SaPetrificationClient {
 
@@ -36,13 +35,11 @@ public final class SaPetrificationClient {
 
 	//region 石化状态查询
 
-	/** 取本地玩家的石化百分比；死亡或未登录时按 0 处理 */
 	public static int getPercent(LocalPlayer player) {
 		if (player == null || player.isDeadOrDying()) {
 			return 0;
 		}
 		int percent = SaPetrifyVisualData.getPercent(player);
-		// 服务端已清除但归零包丢失时的兜底：身上没有任何石化效果就不再锁操作。
 		if (percent > 0 && !player.hasEffect(SaMobEffects.PETRIFICATION) && !player.hasEffect(SaMobEffects.PETRIFYING)) {
 			SaPetrifyVisualData.set(player.getId(), 0);
 			return 0;
@@ -55,14 +52,12 @@ public final class SaPetrificationClient {
 			return false;
 		}
 		int percent = SaPetrifyVisualData.getPercent(player);
-		// 50% 只是腿锁死，不能因为残留的 1 级 buff 继续按完全石化处理。
 		if (percent > 0 && percent < SaPetrificationState.FULL_PERCENT) {
 			return false;
 		}
 		return SaPetrificationState.isFullyPetrified(player);
 	}
 
-	/** 只在游戏内锁鼠标，ESC 菜单/死亡界面里放行 */
 	public static boolean shouldBlockMouse(LocalPlayer player) {
 		return Minecraft.getInstance().screen == null && isFullyPetrified(player);
 	}
@@ -71,7 +66,6 @@ public final class SaPetrificationClient {
 		return Minecraft.getInstance().screen == null && isFullyPetrified(player);
 	}
 
-	/** 该玩家是否被石化保护（免除石化） */
 	public static boolean isProtected(LocalPlayer player) {
 		return player != null && SaPetrificationProtection.isProtected(player);
 	}
@@ -79,7 +73,6 @@ public final class SaPetrificationClient {
 
 	//region 石化期间的输入锁
 
-	/** 清掉移动输入，防止石化后仍能走动 */
 	public static void clearMovementInput(LocalPlayer player) {
 		if (player == null) {
 			return;
@@ -105,7 +98,6 @@ public final class SaPetrificationClient {
 		if (isFullyPetrified(player)) {
 			player.stopFallFlying();
 		}
-		// 每 200 tick 清一次缓存，丢掉已经不在场景里的实体
 		if (player.tickCount % 200 == 0 && Minecraft.getInstance().level != null) {
 			Set<Integer> alive = new HashSet<>();
 			for (Entity entity : Minecraft.getInstance().level.entitiesForRendering()) {
@@ -118,13 +110,11 @@ public final class SaPetrificationClient {
 
 	//region 第一人称暗角
 
-	/** 全屏暗角：优先走自定义着色器，光影或着色器缺失时退化为 GUI 渐变。 */
 	public static void renderVignette(GuiGraphics graphics, int percent) {
 		if (percent <= 0) {
 			return;
 		}
 		float ratio = Mth.clamp(percent / (float) SaPetrificationState.FULL_PERCENT, 0.0F, 1.0F);
-		// inner 从 1.60（四角都碰不到）收到 0.32（只剩中间一小块），strength 逐渐拉满
 		float inner = 1.60F - ratio * 1.28F;
 		float strength = 0.10F + ratio * 0.88F;
 		ShaderInstance shader = SaPetrificationShaders.getPetrifyVignetteShader();
@@ -139,7 +129,6 @@ public final class SaPetrificationClient {
 		RenderSystem.depthMask(false);
 		RenderSystem.setShader(() -> shader);
 		RenderSystem.setShaderColor(Mth.clamp(strength, 0.0F, 1.0F), inner, 0.0F, 1.0F);
-		// 手动把 ColorModulator（强度/半径）刷进 uniform，GUI 阶段不会自动走 setDefaultUniforms
 		shader.setDefaultUniforms(
 			VertexFormat.Mode.QUADS,
 			RenderSystem.getModelViewMatrix(),
@@ -160,7 +149,6 @@ public final class SaPetrificationClient {
 		RenderSystem.disableBlend();
 	}
 
-	/** 光影下的替代方案：逐层加深的黑色边框，不依赖任何自定义着色器，强度压得比着色器版更低。 */
 	private static void drawGradientVignette(GuiGraphics graphics, float strength) {
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();

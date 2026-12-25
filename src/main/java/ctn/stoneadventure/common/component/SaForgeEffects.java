@@ -36,7 +36,6 @@ public class SaForgeEffects {
 	//endregion
 
 	//region 攻击命中：珠属性触发
-	/** 主手武器上的珠属性在命中时逐条结算（回血、战意、控制、增伤、流血等）。 */
 	@SubscribeEvent
 	public static void onAttack(LivingIncomingDamageEvent event) {
 		if (event.getSource().getEntity() instanceof Player attacker) {
@@ -166,7 +165,6 @@ public class SaForgeEffects {
 	//endregion
 
 	//region 珠属性触发工具
-	/** 该属性等级大于 0 时才执行对应效果。 */
 	private static void applyEffect(String attributeId, ForgeData data, IntConsumer handler) {
 		int level = data.getLevel(attributeId);
 		if (level > 0) {

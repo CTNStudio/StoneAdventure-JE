@@ -22,7 +22,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 不石图腾：右键消耗 100 耐久，获得 10 分钟不石护盾，期间石化进度清零。 */
 @EventBusSubscriber(modid = SA_ID)
 public final class SaTotemWardEvents {
 	public static final int MAX_DURABILITY = 900;
@@ -43,7 +42,6 @@ public final class SaTotemWardEvents {
 			return;
 		}
 
-		// 无论能否激活都吃掉这次右键，避免物品被拿去和方块交互
 		event.setCanceled(true);
 		event.setCancellationResult(InteractionResult.SUCCESS);
 
@@ -51,7 +49,6 @@ public final class SaTotemWardEvents {
 			return;
 		}
 
-		// 图腾激活的表现：音效 + 不死图腾粒子 + 客户端用我们自己的图腾模型播激活动画
 		level.playSound(null, player.getX(), player.getY(), player.getZ(),
 			SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
 		level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING,
@@ -61,7 +58,6 @@ public final class SaTotemWardEvents {
 			PacketDistributor.sendToPlayer(serverPlayer, new SaTotemActivatePayload());
 		}
 
-		// 刷新为完整的 10 分钟，不叠加
 		player.addEffect(new MobEffectInstance(SaMobEffects.TOTEM_WARD, PROTECTION_TICKS, 0, false, false, false));
 		SaPetrificationState.clearPetrification(player);
 

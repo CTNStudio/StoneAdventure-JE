@@ -11,7 +11,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.stream.Stream;
 
-/** 有序配方图案与材料的公用工具。 */
 public class RecipeTool {
 	public static ShapedBuilder swordFramePattern(ShapedBuilder builder) {
 		return builder.clearPattern().pattern("#").pattern("#").pattern("O");
@@ -125,25 +124,10 @@ public class RecipeTool {
 		return Ingredient.of(tag);
 	}
 
-	/**
-	 * 按材料映射定义图案字符并写出配方。
-	 *
-	 * @param builder      配方构建器
-	 * @param requires     图案字符到材料的映射
-	 * @param group        配方分组
-	 * @param recipeOutput 配方输出
-	 */
 	public static void requires(ShapedBuilder builder, Map<Character, Ingredient> requires, String group, RecipeOutput recipeOutput) {
 		defineRequires(builder, requires).clearCriteria().basicUnlockedBy().group(group).save(recipeOutput);
 	}
 
-	/**
-	 * 批量定义图案字符对应的材料。
-	 *
-	 * @param builder  配方构建器
-	 * @param requires 图案字符到材料的映射
-	 * @return 当前构建器
-	 */
 	public static ShapedBuilder defineRequires(ShapedBuilder builder, Map<Character, Ingredient> requires) {
 		requires.forEach(builder::define);
 		return builder;

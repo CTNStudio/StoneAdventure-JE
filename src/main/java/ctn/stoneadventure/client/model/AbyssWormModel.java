@@ -80,7 +80,6 @@ public class AbyssWormModel extends EntityModel<AbyssWormEntity> {
 		return LayerDefinition.create(mesh, 128, 128);
 	}
 
-	/** 头部跟随视线，身体各节按相位错开做蛇形扭动，摆动幅度随移速增大 */
 	@Override
 	public void setupAnim(AbyssWormEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		this.head.yRot = Mth.clamp(netHeadYaw, -60.0F, 60.0F) * (float) (Math.PI / 180.0);

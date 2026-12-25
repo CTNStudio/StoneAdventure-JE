@@ -24,7 +24,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 	modid = SA_ID
 )
 public class BloodOfferingVialEvents {
-	/** 手持祭血瓶右击石召唤 altar：激活祭坛方块、播放音效并消耗一个祭血瓶。 */
 	@SubscribeEvent
 	public static void onUseOnBlock(UseItemOnBlockEvent event) {
 		Player player = event.getPlayer();

@@ -11,17 +11,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-/** 汇总方块与实体战利品表的数据生成入口。 */
 public class SaLootTableProvider extends LootTableProvider {
 	public SaLootTableProvider(PackOutput output, CompletableFuture<Provider> registries) {
 		super(output, Collections.emptySet(), createTables(), registries);
 	}
 
-	/**
-	 * 注册方块与实体两个战利品子生成器。
-	 *
-	 * @return 子生成器列表
-	 */
 	private static List<SubProviderEntry> createTables() {
 		List<SubProviderEntry> tables = new ArrayList<>();
 		tables.add(new SubProviderEntry(SaBlockLootTable::new, LootContextParamSets.BLOCK));

@@ -93,9 +93,6 @@ public class SpireRemnantEntity extends Zombie {
 		return source.is(DamageTypeTags.IS_FIRE) || super.isInvulnerableTo(source);
 	}
 
-	/**
-	 * 按世界难度折算 0-2 的难度档位；附近有 3 名以上可参战的玩家时再提升一档。
-	 */
 	private int getDifficultyLevel() {
 		if (level() instanceof ServerLevel serverLevel) {
 			Difficulty difficulty = serverLevel.getDifficulty();
@@ -121,9 +118,6 @@ public class SpireRemnantEntity extends Zombie {
 		return 1;
 	}
 
-	/**
-	 * 按当前难度重算攻击与移速；进入二阶段后额外加成。
-	 */
 	private void applyDifficultyAttributes() {
 		double dmgMul = switch (this.difficultyLevel) {
 			case 0 -> 0.7;

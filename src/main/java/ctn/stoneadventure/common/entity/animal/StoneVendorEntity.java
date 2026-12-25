@@ -56,9 +56,6 @@ public class StoneVendorEntity extends Monster implements Merchant {
 			.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
 	}
 
-	/**
-	 * 生成时按难度和附近非旁观、非创造玩家数缩放生命、攻击与移速。
-	 */
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
 		SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
@@ -128,9 +125,6 @@ public class StoneVendorEntity extends Monster implements Merchant {
 		});
 	}
 
-	/**
-	 * 受击后激怒；创造/旁观玩家不会成为攻击目标，但仍返回伤害结果。
-	 */
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		boolean damaged = super.hurt(source, amount);
@@ -168,9 +162,6 @@ public class StoneVendorEntity extends Monster implements Merchant {
 		return hit;
 	}
 
-	/**
-	 * 未激怒时打开交易界面；已激怒则拒绝交易。
-	 */
 	@Override
 	public InteractionResult mobInteract(Player player, InteractionHand hand) {
 		if (this.isAngry) {
@@ -263,9 +254,6 @@ public class StoneVendorEntity extends Monster implements Merchant {
 		);
 	}
 
-	/**
-	 * 未激怒时计时自然消失；激怒且锁定目标时手持铁剑，否则清空主手。
-	 */
 	@Override
 	public void tick() {
 		super.tick();
@@ -287,9 +275,6 @@ public class StoneVendorEntity extends Monster implements Merchant {
 		}
 	}
 
-	/**
-	 * 只在亮度不高于 7 的位置允许生成。
-	 */
 	@Override
 	public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
 		if (level.getRawBrightness(blockPosition(), 0) > 7) {

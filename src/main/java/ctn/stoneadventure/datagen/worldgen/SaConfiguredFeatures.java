@@ -15,7 +15,6 @@ import java.util.List;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 已配置特征（矿石生成规则）数据生成器。 */
 public class SaConfiguredFeatures {
 	public static final ResourceKey<ConfiguredFeature<?, ?>> STONE_ESSENCE_ORE = ResourceKey.create(
 		Registries.CONFIGURED_FEATURE, path("stone_essence_ore")
@@ -30,11 +29,6 @@ public class SaConfiguredFeatures {
 		Registries.CONFIGURED_FEATURE, path("stone_essence_ore_buried_barren")
 	);
 
-	/**
-	 * 注册石髓矿的四种已配置特征。
-	 *
-	 * @param context 引导上下文
-	 */
 	public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
 		List<TargetBlockState> targets = List.of(
 			OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), (SaBlocks.STONE_ESSENCE_ORE.get()).defaultBlockState()),

@@ -47,7 +47,6 @@ public final class PaleMartyrBindingEvents {
 		}
 	}
 
-	/** 每 2 秒给已绑定的玩家补一次绑定数据。 */
 	@SubscribeEvent
 	public static void onPlayerTick(Post event) {
 		if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0 && PaleMartyrBindingData.isBound(player)) {

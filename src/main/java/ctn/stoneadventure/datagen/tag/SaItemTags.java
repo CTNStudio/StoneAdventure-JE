@@ -19,7 +19,6 @@ import javax.annotation.CheckForNull;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 物品标签数据生成器。 */
 public class SaItemTags extends ItemTagsProvider {
 	public SaItemTags(
 		PackOutput output,

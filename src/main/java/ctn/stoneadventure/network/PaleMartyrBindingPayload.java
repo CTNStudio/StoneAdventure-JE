@@ -9,7 +9,6 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 把“白衣的殉道者”的绑定状态同步给客户端。 */
 public record PaleMartyrBindingPayload(boolean bound) implements CustomPacketPayload {
 	public static final Type<PaleMartyrBindingPayload> TYPE = new Type(path("pale_martyr_binding"));
 	public static final StreamCodec<FriendlyByteBuf, PaleMartyrBindingPayload> STREAM_CODEC = StreamCodec.of(

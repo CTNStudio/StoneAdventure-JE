@@ -16,7 +16,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 	modid = SA_ID
 )
 public class SandstoneShooterEvents {
-	/** 砂岩射手射出的箭命中生物时附加 10 秒饥饿。 */
 	@SubscribeEvent
 	public static void onProjectileImpact(ProjectileImpactEvent event) {
 		if (!(event.getProjectile() instanceof AbstractArrow arrow)) {

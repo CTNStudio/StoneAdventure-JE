@@ -171,7 +171,6 @@ public class StonehavenPortalShape {
 		return state.isAir() || state.is(BlockTags.FIRE) || state.is(StonehavenPortalBlock.PORTAL_BLOCK_HOLDER.get());
 	}
 
-	/** 结构是否构成 2×3 到 21×21 的合法传送门框架。 */
 	public boolean isValid() {
 		return this.bottomLeft != null && this.width >= 2 && this.width <= 21 && this.height >= 3 && this.height <= 21;
 	}
@@ -179,7 +178,6 @@ public class StonehavenPortalShape {
 	//endregion
 
 	//region 传送门方块与落点
-	/** 把框架内的所有空位填成传送门方块，并登记 POI。 */
 	public void createPortalBlocks() {
 		BlockState blockstate = (BlockState)StonehavenPortalBlock.PORTAL_BLOCK_HOLDER.get().defaultBlockState().setValue(StonehavenPortalBlock.AXIS, this.axis);
 		BlockPos.betweenClosed(this.bottomLeft, this.bottomLeft.relative(Direction.UP, this.height - 1).relative(this.rightDir, this.width - 1)).forEach(p -> {
@@ -190,12 +188,10 @@ public class StonehavenPortalShape {
 		});
 	}
 
-	/** 传送门方块是否已经填满整个框架。 */
 	public boolean isComplete() {
 		return isValid() && this.numPortalBlocks == this.width * this.height;
 	}
 
-	/** 计算实体相对传送门矩形的偏移比例，用来决定传送后落在门的哪一侧。 */
 	public static Vec3 getRelativePosition(FoundRectangle rect, Axis axis, Vec3 pos, EntityDimensions dims) {
 		double d0 = (double)rect.axis1Size - dims.width();
 		double d1 = (double)rect.axis2Size - dims.height();
@@ -221,7 +217,6 @@ public class StonehavenPortalShape {
 		return new Vec3(d2, d5, d4);
 	}
 
-	/** 在落点附近找一个不会卡进方块的安全位置；体型过大时直接返回原落点。 */
 	public static Vec3 findCollisionFreePosition(Vec3 pos, ServerLevel level, Entity entity, EntityDimensions dims) {
 		if (!(dims.width() > 4.0F) && !(dims.height() > 4.0F)) {
 			double d0 = dims.height() / 2.0;

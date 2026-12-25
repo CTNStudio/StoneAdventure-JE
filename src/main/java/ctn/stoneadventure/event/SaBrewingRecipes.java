@@ -10,7 +10,6 @@ import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 酿造台配方注册：失明、生长、腐化三系药水与祭血瓶配方。 */
 @EventBusSubscriber(
 	modid = SA_ID
 )

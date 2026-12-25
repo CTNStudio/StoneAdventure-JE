@@ -327,11 +327,6 @@ public class PaleMartyrEntity extends Monster {
 		}
 	}
 
-	/**
-	 * 锁定最近的玩家发起针爪合围，没有目标或可用碎片时放弃。
-	 *
-	 * @return 是否成功进入合围前摇
-	 */
 	private boolean startPincer() {
 		if (level() instanceof ServerLevel server) {
 			Player nearestPlayer = null;

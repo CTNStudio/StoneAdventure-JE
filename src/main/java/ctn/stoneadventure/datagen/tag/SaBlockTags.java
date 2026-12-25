@@ -17,7 +17,6 @@ import javax.annotation.CheckForNull;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 方块标签数据生成器。 */
 public class SaBlockTags extends BlockTagsProvider {
 	public SaBlockTags(PackOutput output, CompletableFuture<Provider> lookupProvider, @CheckForNull ExistingFileHelper existingFileHelper) {
 		super(output, lookupProvider, SA_ID, existingFileHelper);
@@ -49,24 +48,12 @@ public class SaBlockTags extends BlockTagsProvider {
 		tag(BlockTags.MINEABLE_WITH_SHOVEL).add(SaBlocks.VOLCANIC_ASH_BLOCK.get());
 	}
 
-	/**
-	 * 把一组方块加入指定标签。
-	 *
-	 * @param tagKey 标签
-	 * @param blocks 方块注册项列表
-	 */
 	protected final void addTags(TagKey<Block> tagKey, List<DeferredBlock<Block>> blocks) {
 		for (DeferredBlock<Block> block : blocks) {
 			tag(tagKey).add(block.getKey());
 		}
 	}
 
-	/**
-	 * 把多组方块加入同一个标签。
-	 *
-	 * @param tagKey 标签
-	 * @param blocks 多组方块注册项
-	 */
 	@SafeVarargs
 	protected final void addTags(TagKey<Block> tagKey, List<DeferredBlock<Block>>... blocks) {
 		for (List<DeferredBlock<Block>> block : blocks) {
@@ -74,12 +61,6 @@ public class SaBlockTags extends BlockTagsProvider {
 		}
 	}
 
-	/**
-	 * 把若干方块加入指定标签。
-	 *
-	 * @param tagKey 标签
-	 * @param blocks 方块注册项
-	 */
 	@SafeVarargs
 	protected final void addTags(TagKey<Block> tagKey, DeferredBlock<Block>... blocks) {
 		for (DeferredBlock<Block> block : blocks) {

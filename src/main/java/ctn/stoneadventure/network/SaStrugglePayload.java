@@ -10,7 +10,6 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 挣扎：客户端按住/松开挣扎键时同步给服务端。 */
 public record SaStrugglePayload(boolean holding) implements CustomPacketPayload {
 	public static final Type<SaStrugglePayload> TYPE = new Type<>(path("struggle"));
 	public static final StreamCodec<FriendlyByteBuf, SaStrugglePayload> STREAM_CODEC = StreamCodec.of(

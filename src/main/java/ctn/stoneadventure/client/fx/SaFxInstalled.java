@@ -4,7 +4,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
-/** 已安装特效资源的完整性校验：摘要沿用 AutoMods 导出时的 SHA-256。 */
 final class SaFxInstalled {
 	private SaFxInstalled() {
 	}

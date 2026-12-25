@@ -28,10 +28,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import static java.lang.Math.*;
 
-/**
- * 可复用的客户端特效槽位：挂载一次，不要每次施法都新建。
- * fire() 需在客户端线程调用；每个槽位同一时间只持有一个播放实例。
- */
 public final class SaFxEffectSlot {
 	private final Scene scene;
 	private boolean armed;
@@ -261,7 +257,6 @@ public final class SaFxEffectSlot {
 					yaw = atan2(p.getX() - x, z - p.getZ());
 				}
 				if (b.at.equals("target")) {
-					// 1.21.1 没有按维度读取云高的接口，这里沿用原版默认高度的保守值。
 					ceiling = 96;
 				}
 			}
@@ -320,7 +315,6 @@ public final class SaFxEffectSlot {
 		}
 		if (running()) {
 			Binding b = selected().binding;
-			// 先用旧锚点判距离，脚下方块锚点才能在同维度传送后重新绑定。
 			if (p.distanceToSqr(x, y, z) > b.range * b.range) {
 				stop();
 				return;
@@ -331,7 +325,6 @@ public final class SaFxEffectSlot {
 				}
 			}
 			if (running()) {
-				// 背包界面遮住整个开启动画时，滚动时钟仍要保留。
 				if (!(b.event.equals("chest_open") && c.screen instanceof AbstractContainerScreen<?>)) {
 					player.advance();
 				}
@@ -441,7 +434,6 @@ public final class SaFxEffectSlot {
 		return ok ? 1 : 0;
 	}
 
-	/** 挂到 NeoForge 事件总线并注册调试命令；只调用一次。 */
 	public void mount() {
 		if (mounted) {
 			return;

@@ -3,6 +3,12 @@
   "downfall": 0.0,
   "has_precipitation": false,
   "effects": {
+    "music": {
+      "max_delay": 0,
+      "min_delay": 0,
+      "replace_current_music": true,
+      "sound": "stoneadventure:music.stone_adventure"
+    },
     "sky_color": 3874334,
     "fog_color": 7031356,
     "water_color": 4159204,

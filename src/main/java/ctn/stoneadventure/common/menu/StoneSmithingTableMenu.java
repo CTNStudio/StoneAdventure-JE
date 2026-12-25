@@ -115,7 +115,6 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 		this.inventory.setStackInSlot(2, result);
 	}
 
-	/** 按武器已记录的锻造数据与追加材料计算产物，任一条件不满足时返回空物品。 */
 	private ItemStack computeResult(ItemStack weapon, ItemStack addition) {
 		if (weapon.isEmpty() || addition.isEmpty()) {
 			return ItemStack.EMPTY;
@@ -197,7 +196,6 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 		return result;
 	}
 
-	/** 石心在锻造台上提升一级，等级写入物品组件并同步 Lore。 */
 	private ItemStack computeStoneHeartResult(ItemStack heart, ItemStack addition) {
 		int currentLevel = StoneHeartItem.getLevel(heart);
 		if (currentLevel >= StoneHeartData.MAX_LEVEL) {
@@ -221,7 +219,6 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 			|| stack.is(Items.NETHERITE_INGOT);
 	}
 
-	/** 1 级 4 晶石髓，2 级 3 钻石，3 级 2 下界合金锭。 */
 	private static boolean isStoneHeartUpgradeMaterial(int targetLevel, ItemStack stack) {
 		return switch (targetLevel) {
 			case 1 -> stack.is(SaItems.STONE_ESSENCE_CRYSTAL.get()) && stack.getCount() >= 4;
@@ -247,7 +244,6 @@ public class StoneSmithingTableMenu extends AbstractContainerMenu {
 		);
 	}
 
-	/** 珠子的作用域是否覆盖这把武器。 */
 	private boolean isScopeMatch(ItemStack stack, String scope) {
 		return switch (scope) {
 			case "weapon" -> stack.is(SaTags.ScItems.FORGE_WEAPON_LV4);

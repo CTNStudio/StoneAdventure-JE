@@ -7,7 +7,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** 火山口：顶面敞开时持续冒出烟与零星火星。 */
 public class VolcanicVentBlock extends Block {
 	public VolcanicVentBlock(Properties properties) {
 		super(properties);

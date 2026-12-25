@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** 全身石化时屏蔽鼠标按键、滚轮与视角移动。 */
 @Mixin(MouseHandler.class)
 public class SaMouseHandlerMixin {
 	@Inject(method = "onPress", at = @At("HEAD"), cancellable = true)

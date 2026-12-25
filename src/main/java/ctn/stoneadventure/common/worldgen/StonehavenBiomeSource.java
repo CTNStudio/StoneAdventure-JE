@@ -11,7 +11,6 @@ import net.minecraft.world.level.biome.Climate;
 import java.util.List;
 import java.util.stream.Stream;
 
-/** 群系源：区域格子决定陆地群系，靠近格子边界是石油河，火山格子附近是火山群系。 */
 public class StonehavenBiomeSource extends BiomeSource {
 	public static final MapCodec<StonehavenBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 		Biome.CODEC.listOf().fieldOf("biomes").forGetter(source -> source.landBiomes),
@@ -22,7 +21,6 @@ public class StonehavenBiomeSource extends BiomeSource {
 	private final List<Holder<Biome>> landBiomes;
 	private final Holder<Biome> riverBiome;
 	private final Holder<Biome> volcanicBiome;
-	/** 火山群系半径：只包住火山锥和山脚一圈，不再整格都是火山。 */
 	public static final double VOLCANIC_BIOME_RADIUS = 100.0;
 
 	private final ThreadLocal<Column> columnCache = ThreadLocal.withInitial(Column::new);
@@ -79,7 +77,6 @@ public class StonehavenBiomeSource extends BiomeSource {
 		return biome;
 	}
 
-	/** 这一列是否落在某个火山格子的火山圈内。 */
 	private boolean isVolcanicNear(StonehavenLayout.CellSample sample, int x, int z) {
 		double[] center = this.centerCache.get();
 		long seed = StonehavenLayout.seed();
@@ -101,7 +98,6 @@ public class StonehavenBiomeSource extends BiomeSource {
 		return false;
 	}
 
-	/** 缓存一列 quart 坐标的群系选择。 */
 	private static final class Column {
 		private long key = Long.MIN_VALUE;
 		private Holder<Biome> biome;

@@ -16,7 +16,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.stream.Stream;
 
-/** 以药水内容作为合成材料的自定义配方材料。 */
 public class PotionIngredient implements ICustomIngredient {
 	private final Holder<Potion> potion;
 	public static final MapCodec<PotionIngredient> CODEC = Potion.CODEC.fieldOf("potion").xmap(PotionIngredient::new, PotionIngredient::potion);
@@ -31,12 +30,6 @@ public class PotionIngredient implements ICustomIngredient {
 		return this.potion;
 	}
 
-	/**
-	 * 判断物品是否为指定药水的药水物品。
-	 *
-	 * @param stack 待判断的物品堆
-	 * @return 是否匹配
-	 */
 	@Override
 	public boolean test(@Nullable ItemStack stack) {
 		if (stack == null || !stack.is(Items.POTION)) {

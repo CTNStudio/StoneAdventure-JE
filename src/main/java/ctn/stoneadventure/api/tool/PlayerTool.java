@@ -17,9 +17,6 @@ public class PlayerTool {
 		player.sendSystemMessage(component);
 	}
 
-	/**
-	 * 给发起者本人发 selfMessage，给其余玩家发 othersMessage。
-	 */
 	public static void sendChatMessageAllPlayers(Player self, Component selfMessage, List<ServerPlayer> players, Component othersMessage) {
 		self.sendSystemMessage(selfMessage);
 		sendChatMessageToAllPlayers(players, othersMessage);

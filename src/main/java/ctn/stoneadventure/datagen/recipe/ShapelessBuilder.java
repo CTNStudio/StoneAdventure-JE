@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
-/** 无序配方构建器，链式收集材料、解锁条件后写出。 */
 public class ShapelessBuilder {
 	//region 字段
 	protected final List<Ingredient> ingredients = Lists.newArrayList();
@@ -104,11 +103,6 @@ public class ShapelessBuilder {
 	//endregion
 
 	//region 构建与判据
-	/**
-	 * 根据产物与当前材料自动生成解锁条件（获得任一材料即解锁）。
-	 *
-	 * @return 当前构建器
-	 */
 	public ShapelessBuilder basicUnlockedBy() {
 		unlockedBy(this.resultStack.getDescriptionId(), RecipeProvider.has(this.resultStack.getItem()));
 
@@ -138,12 +132,6 @@ public class ShapelessBuilder {
 		return this;
 	}
 
-	/**
-	 * 取材料清单里的第一个物品，材料为空时返回 {@code null}。
-	 *
-	 * @param ingredient 材料
-	 * @return 第一个物品
-	 */
 	private Item getItemFromIngredient(Ingredient ingredient) {
 		ItemStack[] stacks = ingredient.getItems();
 		return stacks.length > 0 ? stacks[0].getItem() : null;
@@ -194,13 +182,6 @@ public class ShapelessBuilder {
 		return requires(ingredient, 1);
 	}
 
-	/**
-	 * 重复添加同一材料。
-	 *
-	 * @param ingredient 材料
-	 * @param quantity   数量
-	 * @return 当前构建器
-	 */
 	public ShapelessBuilder requires(Ingredient ingredient, int quantity) {
 		for (int i = 0; i < quantity; i++) {
 			this.ingredients.add(ingredient);
@@ -224,20 +205,10 @@ public class ShapelessBuilder {
 	//endregion
 
 	//region 构建输出
-	/**
-	 * 用已收集的数据构建原版配方并写出。
-	 *
-	 * @param recipeOutput 配方输出
-	 */
 	public void save(RecipeOutput recipeOutput) {
 		builder().save(recipeOutput, this.recipesId);
 	}
 
-	/**
-	 * 生成原版无序配方构建器。
-	 *
-	 * @return 原版配方构建器
-	 */
 	public ShapelessRecipeBuilder builder() {
 		ShapelessRecipeBuilder builder = ShapelessRecipeBuilder.shapeless(this.category, this.resultStack);
 

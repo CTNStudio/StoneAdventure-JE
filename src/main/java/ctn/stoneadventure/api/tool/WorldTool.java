@@ -23,9 +23,6 @@ public class WorldTool {
 		return isInFluid(level, fluidState, BlockPos.containing(pos), pos);
 	}
 
-	/**
-	 * 判断实体是否处于流体表面以下：Y 不低于流体方块底部，且低于液面高度。
-	 */
 	public static boolean isInFluid(Level level, FluidState fluidState, BlockPos fluidPos, Position pos) {
 		double posY = pos.y();
 		int fluidPosY = fluidPos.getY();
@@ -45,9 +42,6 @@ public class WorldTool {
 		return getFloatHeight(level, fluidState, BlockPos.containing(x, y, z));
 	}
 
-	/**
-	 * 由移动向量求水平朝向角，结果归一化到 [-180, 180)。
-	 */
 	public static float getYawFromVelocity(Vec3 movement) {
 		double yawRadians = Math.atan2(movement.z, movement.x);
 		float yaw = (float)Math.toDegrees(yawRadians) - 90.0F;
@@ -63,9 +57,6 @@ public class WorldTool {
 		return yaw;
 	}
 
-	/**
-	 * 由移动向量求俯仰角，向上为正。
-	 */
 	public static float getPitchFromVelocity(Vec3 movement) {
 		double horizontalDistance = Math.sqrt(movement.x * movement.x + movement.z * movement.z);
 		double pitchRadians = Math.atan2(movement.y, horizontalDistance);

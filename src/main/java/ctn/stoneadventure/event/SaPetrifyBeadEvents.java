@@ -15,7 +15,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 不石珠（护甲，完全免疫但耗耐久）与石化珠（剑，命中附加石化值）。 */
 @EventBusSubscriber(modid = SA_ID)
 public final class SaPetrifyBeadEvents {
 	private static final EquipmentSlot[] ARMOR_SLOTS = new EquipmentSlot[]{
@@ -34,7 +33,6 @@ public final class SaPetrifyBeadEvents {
 
 		if (SaPetrificationProtection.hasUnpetrifiedBead(player)
 			&& SaPetrificationState.getPercent(player) > SaPetrificationProtection.UNPETRIFIED_FULL_LIMIT) {
-			// 石化值超过 50% 后不石珠只能暂停增长，代价是持续掉耐久。
 			for (EquipmentSlot slot : ARMOR_SLOTS) {
 				ItemStack stack = player.getItemBySlot(slot);
 				if (stack.isEmpty()) {

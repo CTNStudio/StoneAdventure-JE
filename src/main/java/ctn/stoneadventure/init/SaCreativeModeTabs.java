@@ -61,7 +61,9 @@ public class SaCreativeModeTabs {
 			output.accept(SaItems.STONE_ESSENCE.get());
 			output.accept(SaItems.STONE_ESSENCE_CRYSTAL.get());
 			output.accept(SaItems.STONE_STAR.get());
+			output.accept(SaItems.MUSIC_DISC_STONE_ADVENTURE.get());
 	    	output.accept(SaItems.ABYSS_STONE_STAR.get());
+			output.accept(SaItems.ABYSS_EYE.get());
 			output.accept(SaItems.NETHER_STONE_STAR.get());
 			output.accept(SaItems.END_STONE_STAR.get());
 			output.accept(SaItems.GLASSROCK_SHARD.get());
@@ -187,7 +189,6 @@ public class SaCreativeModeTabs {
 
 	//region 物品栏辅助
 
-	/** 按某个附魔 key 把所有等级的附魔书塞进物品栏。 */
 	private static void outputEnchantmentBook(ItemDisplayParameters parameters, Output output, ResourceKey<Enchantment> stoneDestroyer) {
 		parameters.holders().lookup(Registries.ENCHANTMENT).ifPresent(lookup -> generateEnchantmentBookTypesAllLevels(output, lookup, stoneDestroyer));
 	}
@@ -202,7 +203,6 @@ public class SaCreativeModeTabs {
 			.forEach(output::accept);
 	}
 
-	/** 批量把方块物品塞进物品栏。 */
 	public static void registerBlockListItems(Output output, List<DeferredItem<BlockItem>> listItem) {
 		for (DeferredItem<BlockItem> item : listItem) {
 			output.accept(item);
@@ -213,24 +213,20 @@ public class SaCreativeModeTabs {
 		return PROJECT_MOON_TAB_REGISTER.register(name, builder.apply(name)::build);
 	}
 
-	/** 带「排在某页之后」约束的建栏入口。 */
 	public static Builder registerCreativeModeTab(
 		String name, DisplayItemsGenerator displayItemsGenerator, Supplier<ItemStack> icon, ResourceKey<CreativeModeTab> withTabsBefore
 	) {
 		return registerCreativeModeTab(name, displayItemsGenerator, icon).withTabsBefore(new ResourceKey[]{withTabsBefore});
 	}
 
-	/** 带图标的建栏入口。 */
 	public static Builder registerCreativeModeTab(String name, DisplayItemsGenerator displayItemsGenerator, Supplier<ItemStack> icon) {
 		return registerCreativeModeTab(name, displayItemsGenerator).icon(icon);
 	}
 
-	/** 建栏入口：标题取 itemGroup.stoneadventure.&lt;name&gt;，内容由生成器决定。 */
 	public static Builder registerCreativeModeTab(String name, DisplayItemsGenerator displayItemsGenerator) {
 		return CreativeModeTab.builder().title(getComponent(name)).displayItems(displayItemsGenerator);
 	}
 
-	/** 物品栏标题的翻译键。 */
 	@NotNull
 	private static MutableComponent getComponent(String imagePath) {
 		return Component.translatable("itemGroup.stoneadventure." + imagePath);

@@ -1,6 +1,5 @@
 package ctn.stoneadventure.client;
 
-/** 检测 Iris/Oculus 是否正在使用光影包，用于选择兼容的渲染路径。 */
 public final class SaShaderCompat {
 	private static boolean cached;
 	private static long lastCheck;

@@ -11,9 +11,6 @@ public class ResourceLocationTool {
 		return getResourceLocation(id.split(":"));
 	}
 
-	/**
-	 * 把 {@code 命名空间:路径} 拆成 ResourceLocation，段数不足时抛 IllegalArgumentException。
-	 */
 	@NotNull
 	public static ResourceLocation getResourceLocation(String[] id) {
 		if (id.length < 2) {

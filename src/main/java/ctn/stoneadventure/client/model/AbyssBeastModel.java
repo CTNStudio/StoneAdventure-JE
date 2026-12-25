@@ -12,7 +12,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/** 深渊兽，Minecraft 1.21.1。仅供客户端使用。 */
 public final class AbyssBeastModel extends EntityModel<AbyssBeastEntity> {
 	public static final int TEX_WIDTH = 128, TEX_HEIGHT = 128;
 	private final ModelPart root, body, head, leftArm, rightArm, leftPaw, rightPaw, leftLeg, rightLeg;
@@ -114,7 +113,6 @@ public final class AbyssBeastModel extends EntityModel<AbyssBeastEntity> {
 		rightArm.xRot -= 21F * rad * cycle;
 		leftPaw.xRot -= 5F * rad * (lift + idle);
 		rightPaw.xRot -= 5F * rad * (idle - lift);
-		// 渲染器提供的挥击进度。攻击持续时间由实体决定。
 		float t = Mth.clamp(attackTime, 0F, 1F) * 12F;
 		if (t > 0F) {
 			float swing = strike(t, -26F, 75F, 48F);
@@ -126,7 +124,6 @@ public final class AbyssBeastModel extends EntityModel<AbyssBeastEntity> {
 			leftPaw.xRot -= rad * bend;
 			rightPaw.xRot -= rad * bend;
 		}
-		// 砸地与尖啸的蓄力姿态：沿用实体同步的姿势值，和模型自身的行走/挥击叠加。
 		float partial = age - Mth.floor(age);
 		float slam = entity.getSlamPose(partial);
 		float shriek = entity.getShriekPose(partial);
@@ -158,7 +155,6 @@ public final class AbyssBeastModel extends EntityModel<AbyssBeastEntity> {
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer consumer, int light, int overlay, int color) {
-		// 轴心在脚底；缩放几何但保持 UV 像素尺寸。
 		root.xScale = root.yScale = root.zScale = 0.5F;
 		root.render(poseStack, consumer, light, overlay, color);
 	}

@@ -38,6 +38,7 @@ import ctn.stoneadventure.common.item.SpawnEgg.StoneVagabondSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.StoneVendorSpawnEggItem;
 import ctn.stoneadventure.common.item.SpawnEgg.WanderingCollectorSpawnEggItem;
 import ctn.stoneadventure.common.item.TrailCompassItem;
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stonecraft.init.ScTiers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -148,7 +149,12 @@ public class SaItems {
 	);
 	public static final DeferredItem<Item> BLOOD_OFFERING_VIAL = registerItem("blood_offering_vial", new Properties().stacksTo(1).fireResistant());
 	public static final DeferredItem<Item> STONE_STAR = registerItem("stone_star", new Properties().rarity(Rarity.RARE));
+	public static final DeferredItem<Item> MUSIC_DISC_STONE_ADVENTURE = registerItem(
+		"music_disc_stone_adventure",
+		new Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(SaJukeboxSongs.STONE_ADVENTURE)
+	);
 	public static final DeferredItem<Item> ABYSS_STONE_STAR = registerItem("abyss_stone_star", new Properties().rarity(Rarity.RARE));
+	public static final DeferredItem<Item> ABYSS_EYE = registerItem("abyss_eye");
 	public static final DeferredItem<Item> NETHER_STONE_STAR = registerItem("nether_stone_star", new Properties().rarity(Rarity.RARE));
 	public static final DeferredItem<Item> END_STONE_STAR = registerItem("end_stone_star", new Properties().rarity(Rarity.RARE));
 	public static final DeferredItem<Item> GLASSROCK_SHARD = registerItem("glassrock_shard");
@@ -333,7 +339,6 @@ public class SaItems {
 	public static final DeferredItem<Item> INLAID_ESSENCE_BEAD_SONIC = registerBead("inlaid_essence_bead_sonic", "§r§i仅剑§r", "§r§f蓄能满后右键发射监守者尖啸§r");
 	public static final DeferredItem<Item> INLAID_ESSENCE_BEAD_VEIL = registerBead("inlaid_essence_bead_veil", "§r§i仅胸甲§r", "§r§f蓄能满后潜行三秒使周围生物陷入黑暗与迟缓§r");
 
-	/** 不石珠：没有任何说明标签，插在护甲上完全免疫石化，代价是护甲持续掉耐久 */
 	public static final DeferredItem<Item> INLAID_ESSENCE_BEAD_UNPETRIFIED =
 		ITEM_REGISTER.register("inlaid_essence_bead_unpetrified", () -> new Item(new Properties().stacksTo(1)));
 
@@ -353,7 +358,6 @@ public class SaItems {
 
 	//region 注册辅助
 
-	/** 注册带说明文案的镶嵌珠。 */
 	private static DeferredItem<Item> registerBead(String name, String scope, String effect) {
 		return ITEM_REGISTER.register(
 			name,
@@ -435,7 +439,6 @@ public class SaItems {
 		return registerTieredItem(name, func, properties.attributes(SwordItem.createAttributes(pTier, attackDamage, attackSpeed)), pTier);
 	}
 
-	/** 把一批等级方块转成对应的方块物品。 */
 	private static <B extends Block> List<DeferredItem<BlockItem>> registerGradeBlockItem(List<DeferredBlock<B>> blocks) {
 		if (blocks == null || blocks.isEmpty()) {
 			return List.of();

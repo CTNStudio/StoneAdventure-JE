@@ -11,7 +11,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 	modid = SA_ID
 )
 public class FuelEvents {
-	/** 岩浆残骸烧 3000 tick，含油凋零残骸烧 2000 tick。 */
 	@SubscribeEvent
 	public static void onFuelBurnTime(FurnaceFuelBurnTimeEvent event) {
 		if (event.getItemStack().is(SaItems.LAVATIC_REMAINS.get())) {

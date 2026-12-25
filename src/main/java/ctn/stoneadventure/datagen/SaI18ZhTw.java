@@ -1,5 +1,6 @@
 package ctn.stoneadventure.datagen;
 
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaCreativeModeTabs;
 import ctn.stoneadventure.init.SaEnchantments;
@@ -25,7 +26,6 @@ import java.util.function.Supplier;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 繁体中文（台湾）语言文件数据生成器。 */
 public class SaI18ZhTw extends LanguageProvider {
 	public static final String[] GRADE = new String[]{"一級壓縮", "二級壓縮", "三級壓縮", "四級壓縮", "五級壓縮"};
 
@@ -79,11 +79,14 @@ public class SaI18ZhTw extends LanguageProvider {
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "磐石之旅-石化方塊");
 		add(SaItems.STONE_HEART.get(), "石心");
 		add("lore.stoneadventure.stone_heart_level", "石心等級：%s");
+		add(SaJukeboxSongs.DESCRIPTION_KEY, "CTN Studios - 磐石之旅");
+		add(SaItems.MUSIC_DISC_STONE_ADVENTURE.get(), "音樂唱片");
 		add(SaItems.STONE_STAR.get(), "石之星");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "終極壓縮石劍 ACT1");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "終極壓縮石劍 ACT2");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "終極壓縮石劍 ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "深淵石之星");
+		add(SaItems.ABYSS_EYE.get(), "深淵之眼");
 		add(SaItems.NETHER_STONE_STAR.get(), "熔火石之星");
 		add(SaItems.END_STONE_STAR.get(), "終末石之星");
 		add(SaItems.GLASSROCK_SHARD.get(), "琉璃碎片");
@@ -307,6 +310,49 @@ public class SaI18ZhTw extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "沉沒古石祭壇");
 		addEntitySubtitles("pale_martyr", "白衣的殉道者");
 		addEntitySubtitles("pale_martyr_shard", "殉道者碎片");
+		addSubtitle("entity.abyss_eye.ambient", "深淵之眼低語");
+		addSubtitle("entity.abyss_eye.hurt", "深淵之眼受傷");
+		addSubtitle("entity.abyss_eye.death", "深淵之眼消亡");
+		addSubtitle("entity.abyss_eye.gaze_charge", "雙瞳鎖定目標");
+		addSubtitle("entity.abyss_eye.gaze_fire", "雙瞳發射射線");
+		addSubtitle("entity.abyss_eye.gaze_hit", "雙瞳射線落地");
+		addSubtitle("entity.abyss_eye.gaze_pulse", "雙瞳射線脈衝");
+		addSubtitle("entity.abyss_eye.gaze_burst", "雙瞳收束爆裂");
+		addSubtitle("entity.abyss_eye.petrify_charge", "石化凝視蓄力");
+		addSubtitle("entity.abyss_eye.petrify_scan", "石化凝視掃過");
+		addSubtitle("entity.abyss_eye.volley_charge", "碎瞳聚集");
+		addSubtitle("entity.abyss_eye.volley", "碎瞳彈幕齊射");
+		addSubtitle("entity.abyss_eye.orb_pop", "瞳彈破裂");
+		addSubtitle("entity.abyss_eye.tide_charge", "暗潮聚集");
+		addSubtitle("entity.abyss_eye.tide", "暗潮向外衝擊");
+		addSubtitle("entity.abyss_eye.shift", "瞳影隱去");
+		addSubtitle("entity.abyss_eye.shift_arrive", "深淵之眼現身");
+		addSubtitle("entity.abyss_eye.decoy", "殘瞳引爆");
+		addSubtitle("entity.abyss_eye.call", "幽匿呼喚");
+		addSubtitle("entity.abyss_eye.call_spawn", "深淵眷屬出土");
+		addSubtitle("entity.abyss_eye.roar", "千目合璧開啟");
+		addSubtitle("entity.abyss_eye.finale_lock", "千目合璧鎖定你");
+		addSubtitle("entity.abyss_eye.finale_strike", "千目合璧降下光柱");
+		addSubtitle("entity.abyss_eye.phase_transition", "深淵之眼進入第二形態");
+		addSubtitle("entity.abyss_eye.triple_charge", "三疊巨眼鎖定目標");
+		addSubtitle("entity.abyss_eye.triple_fire", "三疊巨眼發射");
+		addSubtitle("entity.abyss_eye.triple_hit", "三疊射線落地");
+		addSubtitle("entity.abyss_eye.triple_pulse", "三疊射線脈衝");
+		addSubtitle("entity.abyss_eye.triple_burst", "三疊射線收束");
+		addSubtitle("entity.abyss_eye.rift_lock", "裂界十字浮現");
+		addSubtitle("entity.abyss_eye.rift_cut", "裂界十字撕裂");
+		addSubtitle("entity.abyss_eye.singularity_pull", "歸墟奇點牽引");
+		addSubtitle("entity.abyss_eye.singularity_beat", "奇點搏動");
+		addSubtitle("entity.abyss_eye.singularity", "歸墟奇點坍縮");
+		addSubtitle("entity.abyss_eye.beams_charge", "瞳光輪轉蓄力");
+		addSubtitle("entity.abyss_eye.beams_open", "四束瞳光展開");
+		addSubtitle("entity.abyss_eye.beams_sweep", "瞳光旋轉掃過");
+		addSubtitle("entity.abyss_eye.swarm", "深淵獸潮呼嘯");
+		addSubtitle("entity.abyss_eye.swarm_spawn", "深淵獸潮湧出");
+		addSubtitle("entity.abyss_eye.storm_charge", "千目風暴升空");
+		addSubtitle("entity.abyss_eye.storm_open", "千目風暴張開");
+		addSubtitle("entity.abyss_eye.storm_wave", "風暴瞳彈齊射");
+		addSubtitle("entity.abyss_eye.storm_last", "千目風暴最後一波");
 		addAdvancement("stone_adventure/ach/ultimate_sword", "究極石中劍", "獲得終極壓縮石劍");
 		//endregion
 

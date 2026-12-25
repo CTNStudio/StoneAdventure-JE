@@ -99,9 +99,6 @@ public class AncientStoneTotemEntity extends Monster {
 		return 2000;
 	}
 
-	/**
-	 * 按世界难度折算 0-2 的难度档位；附近有 3 名以上可参战的玩家时再提升一档。
-	 */
 	private int getDifficultyLevel() {
 		if (level() instanceof ServerLevel serverLevel) {
 			Difficulty difficulty = serverLevel.getDifficulty();
@@ -141,9 +138,6 @@ public class AncientStoneTotemEntity extends Monster {
 		return data;
 	}
 
-	/**
-	 * 按难度档位缩放持续时间：简单难度更长，困难难度更短。
-	 */
 	private int scaleDuration(int baseTicks) {
 		return switch (this.difficultyLevel) {
 			case 0 -> (int)Math.round(baseTicks * 1.4);
@@ -355,9 +349,6 @@ public class AncientStoneTotemEntity extends Monster {
 	//endregion
 
 	//region 技能与受击
-	/**
-	 * 切换阶段：首次进入一阶段时抬高生命上限，后续阶段只回血。
-	 */
 	private void triggerTransformation(ServerLevel level, int nextPhase) {
 		this.isTransforming = true;
 		this.transformTimer = 0;

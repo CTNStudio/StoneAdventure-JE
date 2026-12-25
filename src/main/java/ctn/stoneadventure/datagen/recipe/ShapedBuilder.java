@@ -27,7 +27,6 @@ import org.jetbrains.annotations.Nullable;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 有序配方构建器，链式收集图案、材料、解锁条件后写出。 */
 public class ShapedBuilder {
 	//region 字段
 	protected final List<String> rows = Lists.newArrayList();
@@ -107,27 +106,10 @@ public class ShapedBuilder {
 		return new ShapedBuilder(recipesId, resultStack);
 	}
 
-	/**
-	 * 生成基础有序配方并写出。
-	 *
-	 * @param output     配方输出
-	 * @param result     产物
-	 * @param category   配方分类
-	 * @param additional 图案与材料设置
-	 */
 	public static void basicBuilder(RecipeOutput output, ItemLike result, RecipeCategory category, Function<ShapedBuilder, ShapedBuilder> additional) {
 		basicBuilder(output, result, category, null, additional);
 	}
 
-	/**
-	 * 生成基础有序配方并写出。
-	 *
-	 * @param output     配方输出
-	 * @param result     产物
-	 * @param category   配方分类
-	 * @param group      配方分组
-	 * @param additional 图案与材料设置
-	 */
 	public static void basicBuilder(
 		RecipeOutput output, ItemLike result, RecipeCategory category, String group, Function<ShapedBuilder, ShapedBuilder> additional
 	) {
@@ -145,11 +127,6 @@ public class ShapedBuilder {
 	//endregion
 
 	//region 构建与判据
-	/**
-	 * 用已收集的数据构建原版配方并写出。
-	 *
-	 * @param recipeOutput 配方输出
-	 */
 	public void save(RecipeOutput recipeOutput) {
 		builder().save(recipeOutput, this.recipesId);
 	}
@@ -159,11 +136,6 @@ public class ShapedBuilder {
 		return this;
 	}
 
-	/**
-	 * 根据产物与当前材料自动生成解锁条件（获得任一材料即解锁）。
-	 *
-	 * @return 当前构建器
-	 */
 	public ShapedBuilder basicUnlockedBy() {
 		unlockedBy(this.resultStack.getDescriptionId(), RecipeProvider.has(this.resultStack.getItem()));
 
@@ -189,11 +161,6 @@ public class ShapedBuilder {
 		return this;
 	}
 
-	/**
-	 * 生成原版有序配方构建器。
-	 *
-	 * @return 原版配方构建器
-	 */
 	public ShapedRecipeBuilder builder() {
 		ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(this.category, this.resultStack);
 
@@ -257,13 +224,6 @@ public class ShapedBuilder {
 		return define(symbol, RecipeTool.getIngredient(tag));
 	}
 
-	/**
-	 * 定义图案字符对应的材料。
-	 *
-	 * @param symbol     图案字符
-	 * @param ingredient 材料
-	 * @return 当前构建器
-	 */
 	public ShapedBuilder define(Character symbol, Ingredient ingredient) {
 		if (this.key.containsKey(symbol)) {
 			throw new IllegalArgumentException("Symbol '" + symbol + "' is already defined!");
@@ -285,12 +245,6 @@ public class ShapedBuilder {
 		return this;
 	}
 
-	/**
-	 * 追加一行图案，各行宽度必须一致。
-	 *
-	 * @param pattern 图案行
-	 * @return 当前构建器
-	 */
 	public ShapedBuilder pattern(String pattern) {
 		if (!this.rows.isEmpty() && pattern.length() != this.rows.getFirst().length()) {
 			throw new IllegalArgumentException("Pattern must be the same width on every line!");
@@ -300,12 +254,6 @@ public class ShapedBuilder {
 		return this;
 	}
 
-	/**
-	 * 按下标移除一行图案。
-	 *
-	 * @param index 图案行下标
-	 * @return 当前构建器
-	 */
 	public ShapedBuilder removePattern(int index) {
 		if (index < 0 || index >= this.rows.size()) {
 			throw new IllegalArgumentException("Pattern index out of bounds!");

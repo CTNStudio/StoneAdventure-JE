@@ -7,7 +7,6 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 注册本模组所有服务端到客户端的同步包。 */
 @EventBusSubscriber(
 	modid = SA_ID
 )

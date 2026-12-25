@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "jukebox_song.stoneadventure.stone_adventure"
+  },
+  "length_in_seconds": 180.0,
+  "sound_event": "stoneadventure:music.stone_adventure"
+}

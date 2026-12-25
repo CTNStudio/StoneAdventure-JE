@@ -31,7 +31,6 @@ public class AncientStoneTotemModel<T extends AncientStoneTotemEntity> extends E
 		this.top = this.bone.getChild("top");
 	}
 
-	/** 三层堆叠的图腾柱：底座、柱身、顶部，贴图 128x128 */
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
@@ -60,10 +59,8 @@ public class AncientStoneTotemModel<T extends AncientStoneTotemEntity> extends E
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		// 图腾本体不动，旋转的魔法阵交给 MagicCircleLayer
 	}
 
-	/** 模型按 1.5 倍放大并下移半格，使底座贴地 */
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
 		poseStack.pushPose();

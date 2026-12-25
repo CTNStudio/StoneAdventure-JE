@@ -2,6 +2,7 @@ package ctn.stoneadventure.datagen;
 
 import ctn.stoneadventure.datagen.tag.SaBiomeTags;
 import ctn.stoneadventure.datagen.worldgen.SaConfiguredFeatures;
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stoneadventure.datagen.worldgen.SaPlacedFeatures;
 import ctn.stoneadventure.init.SaEntityTypes;
 import net.minecraft.core.Holder;
@@ -30,11 +31,11 @@ import java.util.concurrent.CompletableFuture;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 数据包内置注册项生成器（已配置特征、放置特征、生物群系修改器）。 */
 public class SaDatapackBuiltinEntriesProvider extends DatapackBuiltinEntriesProvider {
 	public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
 		.add(Registries.CONFIGURED_FEATURE, SaConfiguredFeatures::bootstrap)
 		.add(Registries.PLACED_FEATURE, SaPlacedFeatures::bootstrap)
+		.add(Registries.JUKEBOX_SONG, SaJukeboxSongs::bootstrap)
 		.add(
 			Keys.BIOME_MODIFIERS,
 			bootstrap -> {

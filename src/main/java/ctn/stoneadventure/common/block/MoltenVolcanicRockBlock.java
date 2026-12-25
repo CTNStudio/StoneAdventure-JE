@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** 熔融火山岩：自身发光，站在上面会被灼伤，潜行可避免。 */
 public class MoltenVolcanicRockBlock extends Block {
 	public MoltenVolcanicRockBlock(Properties properties) {
 		super(properties);

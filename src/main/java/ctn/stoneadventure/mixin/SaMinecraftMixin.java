@@ -9,9 +9,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Minecraft.class)
 public class SaMinecraftMixin {
-	/**
-	 * 全身石化时每 tick 清空移动输入，避免玩家继续走动。
-	 */
 	@Inject(method = "tick", at = @At("TAIL"))
 	private void sa$tickPetrification(CallbackInfo ci) {
 		Minecraft minecraft = (Minecraft) (Object) this;

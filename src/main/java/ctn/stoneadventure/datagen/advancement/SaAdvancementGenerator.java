@@ -28,17 +28,11 @@ import java.util.function.Consumer;
 
 import static ctn.stoneadventure.datagen.tool.AdvancementProviderTool.*;
 
-/**
- * 磐石之旅进度。
- *
- * <p>只收录 StoneCraft 进度没有覆盖的内容：石之星体系、石髓与镶髓、石心与深渊、血祭、七兆。
- * 压缩方块、石头工具与护甲等由 StoneCraft 自己的进度负责。</p>
- */
 public final class SaAdvancementGenerator implements AdvancementGenerator {
 	public static final String STONE_ADVENTURE_ID = "stone_adventure";
-	
+
 	private static final String CRITERION = "code";
-	
+
 	@Override
 	public void generate(@NotNull Provider provider, @NotNull Consumer<AdvancementHolder> saver, @NotNull ExistingFileHelper helper) {
 		AdvancementHolder root = save(
@@ -57,14 +51,14 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 			saver,
 			STONE_ADVENTURE_ID
 		);
-		
+
 		//region 第一章 石艺
 		AdvancementHolder q1 = obtain(root, saver, "quest/stone_crafting_table", SaBlocks.STONE_CRAFTING_TABLE.get().asItem(),
 			SaBlocks.STONE_CRAFTING_TABLE.get().asItem());
 		AdvancementHolder q2 = obtain(q1, saver, "quest/stone_smithing_table", SaBlocks.STONE_SMITHING_TABLE.get().asItem(),
 			AdvancementType.GOAL, SaBlocks.STONE_SMITHING_TABLE.get().asItem());
 		//endregion
-		
+
 		//region 第二章 石髓
 		AdvancementHolder q3  = obtain(root, saver, "quest/head_debris", SaItems.HEAD_DEBRIS.get(), SaItems.HEAD_DEBRIS.get());
 		AdvancementHolder q4  = obtain(q3, saver, "quest/head_shard", SaItems.HEAD_SHARD.get(), SaItems.HEAD_SHARD.get());
@@ -75,14 +69,14 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 		AdvancementHolder q9  = obtain(q8, saver, "quest/expansion_slab", SaItems.EXPANSION_SLAB.get(), SaItems.EXPANSION_SLAB.get());
 		AdvancementHolder q10 = obtain(q9, saver, "quest/solidified_slab", SaItems.SOLIDIFIED_SLAB.get(), AdvancementType.GOAL, SaItems.SOLIDIFIED_SLAB.get());
 		//endregion
-		
+
 		//region 第三章 石心与深渊
 		AdvancementHolder q11 = obtain(root, saver, "quest/stone_heart", SaItems.STONE_HEART.get(), SaItems.STONE_HEART.get());
 		AdvancementHolder q12 = obtain(q11, saver, "quest/stone_tear", SaItems.STONE_TEAR.get(), SaItems.STONE_TEAR.get());
 		AdvancementHolder q13 = obtain(root, saver, "quest/abyss_ore", SaItems.ABYSS_ORE.get(), SaItems.ABYSS_ORE.get());
 		killed(q13, saver, "quest/abyss_eye", SaItems.ABYSS_STONE_STAR.get(), AdvancementType.GOAL, SaEntityTypes.ABYSS_EYE.get());
 		//endregion
-		
+
 		//region 第四章 血祭
 		AdvancementHolder q15 = obtain(root, saver, "quest/sacrificial_blade", SaItems.SACRIFICIAL_BLADE.get(), SaItems.SACRIFICIAL_BLADE.get());
 		AdvancementHolder q16 = obtain(q15, saver, "quest/blood_bottle", SaItems.BLOOD_BOTTLE.get(), SaItems.BLOOD_BOTTLE.get());
@@ -91,7 +85,6 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 		AdvancementHolder q19 = obtain(q18, saver, "quest/stone_summoner_activated", SaBlocks.STONE_SUMMONER_ACTIVATED.get().asItem(), AdvancementType.GOAL,
 			SaBlocks.STONE_SUMMONER_ACTIVATED.get().asItem());
 		//endregion
-		
 
 		//region 第四章 旧物
 		AdvancementHolder q23 = obtain(root, saver, "quest/trail_compass", SaItems.TRAIL_COMPASS.get(), SaItems.TRAIL_COMPASS.get());
@@ -104,7 +97,7 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 		AdvancementHolder q22 = killed(q21, saver, "quest/kill_warden", Items.ECHO_SHARD, AdvancementType.GOAL, EntityType.WARDEN);
 		code(q22, saver, "quest/seven_curses_unc_5", SaItems.SEPTEM_SEAL_STONE.get(), AdvancementType.CHALLENGE);
 		//endregion
-		
+
 		//region 成就
 		countKill(root, saver, "ach/stone_guard_ach", ScItems.STONE_NUGGET.get(), SaEntityTypes.STONE_GUARD.get(), 50);
 		countKill(root, saver, "ach/stone_shooter_ach", ScItems.STONE_ARROW.get(), SaEntityTypes.STONE_SHOOTER.get(), 50);
@@ -121,16 +114,16 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 			SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get());
 		//endregion
 	}
-	
+
 	//region 构建方法
 	private static AdvancementHolder obtain(AdvancementHolder parent, Consumer<AdvancementHolder> saver, String id, ItemLike icon, ItemLike... matches) {
 		return obtain(parent, saver, id, icon, AdvancementType.TASK, matches);
 	}
-	
+
 	private static AdvancementHolder obtain(AdvancementHolder parent, Consumer<AdvancementHolder> saver, String id, ItemLike icon, AdvancementType type, ItemLike... matches) {
 		return createObtainAdv(parent, saver, saAdvancementId(id), icon, type, false, matches);
 	}
-	
+
 	private static AdvancementHolder killed(AdvancementHolder parent, Consumer<AdvancementHolder> saver, String id,
 	                                        ItemLike icon, AdvancementType type, EntityType<?> entityType) {
 		return save(
@@ -142,17 +135,17 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 			saAdvancementId(id)
 		);
 	}
-	
+
 	private static AdvancementHolder countKill(AdvancementHolder parent, Consumer<AdvancementHolder> saver, String id, ItemLike icon, EntityType<?> entityType, int count) {
 		return count(parent, saver, id, icon, AdvancementType.CHALLENGE,
 			SaCountTrigger.count(saAdvancementId(id), SaCountTrigger.KILL, entityId(entityType), count));
 	}
-	
+
 	private static AdvancementHolder hitWithArrow(AdvancementHolder parent, Consumer<AdvancementHolder> saver, String id, int count) {
 		return count(parent, saver, id, ScItems.STONE_ARROW.get(), AdvancementType.CHALLENGE,
 			SaCountTrigger.count(saAdvancementId(id), SaCountTrigger.HIT, itemId(ScItems.STONE_ARROW.get()), count));
 	}
-	
+
 	private static AdvancementHolder countUse(AdvancementHolder parent, Consumer<AdvancementHolder> saver, String id, ItemLike icon, int count) {
 		return count(parent, saver, id, icon, AdvancementType.CHALLENGE,
 			SaCountTrigger.count(saAdvancementId(id), SaCountTrigger.USE, itemId(icon.asItem()), count));
@@ -169,8 +162,7 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 			saAdvancementId(id)
 		);
 	}
-	
-	/** 无法用数据判据表达的条件，改用代码授予。 */
+
 	private static AdvancementHolder code(AdvancementHolder parent, Consumer<AdvancementHolder> saver, String id, ItemLike icon, AdvancementType type) {
 		return save(
 			Advancement.Builder.advancement()
@@ -181,22 +173,16 @@ public final class SaAdvancementGenerator implements AdvancementGenerator {
 			saAdvancementId(id)
 		);
 	}
-	
+
 	private static String entityId(EntityType<?> type) {
 		return BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
 	}
-	
+
 	private static String itemId(Item item) {
 		return BuiltInRegistries.ITEM.getKey(item).toString();
 	}
 	//endregion
-	
-	/**
-	 * 拼接本模组进度路径。
-	 *
-	 * @param id 进度名
-	 * @return 形如 {@code stone_adventure/xxx} 的路径
-	 */
+
 	@NotNull
 	public static String saAdvancementId(String id) {
 		return AdvancementProviderTool.advancementId(STONE_ADVENTURE_ID, id);

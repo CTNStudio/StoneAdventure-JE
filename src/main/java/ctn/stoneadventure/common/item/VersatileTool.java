@@ -97,7 +97,6 @@ public class VersatileTool extends DiggerItem {
 		return context.getHand().equals(InteractionHand.MAIN_HAND) && player.getOffhandItem().is(Items.SHIELD) && !player.isSecondaryUseActive();
 	}
 
-	/** 依次尝试斧类除锈、刮漆、去蜡，返回第一个可用的方块状态。 */
 	private Optional<BlockState> evaluateNewBlockState(Level level, BlockPos pos, @Nullable Player player, BlockState state, UseOnContext context) {
 		Optional<BlockState> stripped = Optional.ofNullable(state.getToolModifiedState(context, ItemAbilities.AXE_STRIP, false));
 		if (stripped.isPresent()) {

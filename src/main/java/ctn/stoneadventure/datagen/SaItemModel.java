@@ -20,7 +20,6 @@ import java.util.Objects;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 物品模型数据生成器。 */
 public class SaItemModel extends ItemModelProvider {
 	public SaItemModel(PackOutput output, ExistingFileHelper existingFileHelper) {
 		super(output, SA_ID, existingFileHelper);
@@ -30,10 +29,12 @@ public class SaItemModel extends ItemModelProvider {
 	protected void registerModels() {
 		//region 基础物品模型
 		basicItem(SaItems.STONE_STAR.get());
+		basicItem(SaItems.MUSIC_DISC_STONE_ADVENTURE.get());
 		handheldItem(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "ultimate_compressed_stone_sword_act1");
 		handheldItem(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "ultimate_compressed_stone_sword_act2");
 		handheldItem(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "ultimate_compressed_stone_sword_act3");
 		basicItem(SaItems.ABYSS_STONE_STAR.get());
+		basicItem(SaItems.ABYSS_EYE.get());
 		basicItem(SaItems.END_STONE_STAR.get());
 		basicItem(SaItems.NETHER_STONE_STAR.get());
 		basicItem(SaItems.ABYSS_WORM_SPAWN_EGG.get());
@@ -190,13 +191,6 @@ public class SaItemModel extends ItemModelProvider {
 	}
 
 	//region 模型构建辅助方法
-	/**
-	 * 按纹理映射表生成多模型物品。
-	 *
-	 * @param item       物品
-	 * @param texture    纹理后缀映射表
-	 * @param predicates 属性条件，长度大于 1 时按下标逐一对应
-	 */
 	public void createModelFile(ItemLike item, Map<Float, String> texture, ResourceLocation... predicates) {
 		Item itemItem = item.asItem();
 		ItemModelBuilder mod = basicItem(itemItem);
@@ -219,72 +213,30 @@ public class SaItemModel extends ItemModelProvider {
 		}
 	}
 
-	/**
-	 * 创建模型文件。
-	 *
-	 * @param item 物品
-	 * @param name 纹理名后缀
-	 * @return 未检查的模型文件
-	 */
 	public UncheckedModelFile createModelFile(Item item, String name) {
 		return new UncheckedModelFile(getItemTexture(item, name).withPrefix("item/"));
 	}
 
-	/**
-	 * 生成带纹理后缀的特殊物品模型。
-	 *
-	 * @param item 物品
-	 * @param name 纹理名后缀
-	 * @return 物品模型构建器
-	 */
 	public ItemModelBuilder specialItem(Item item, String name) {
 		return basicItem(getItemTexture(item, name));
 	}
 
-	/**
-	 * 获取物品纹理的资源位置（item/ 前缀）。
-	 *
-	 * @param item 物品
-	 * @param name 纹理名后缀
-	 * @return 资源位置
-	 */
 	@NotNull
 	private ResourceLocation getItemTextureResourceLocation(Item item, String name) {
 		ResourceLocation texture = getItemTexture(item, name);
 		return ResourceLocation.fromNamespaceAndPath(texture.getNamespace(), "item/" + texture.getPath());
 	}
 
-	/**
-	 * 获取物品纹理的资源位置（不带前缀）。
-	 *
-	 * @param item 物品
-	 * @param name 纹理名后缀
-	 * @return 资源位置
-	 */
 	@NotNull
 	private ResourceLocation getItemTexture(Item item, String name) {
 		return Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)).withSuffix(name);
 	}
 
-	/**
-	 * 获取原版命名空间下的父模型。
-	 *
-	 * @param name 模型路径
-	 * @return 未检查的模型文件
-	 */
 	@NotNull
 	private UncheckedModelFile getParent(String name) {
 		return new UncheckedModelFile(ResourceLocation.withDefaultNamespace(name));
 	}
 
-	/**
-	 * 按纹理映射表生成多模型物品，并指定父模型。
-	 *
-	 * @param item       物品
-	 * @param texture    纹理后缀映射表
-	 * @param parent     父模型
-	 * @param predicates 属性条件，长度大于 1 时按下标逐一对应
-	 */
 	public void createModelFile(ItemLike item, Map<Float, String> texture, ModelFile parent, ResourceLocation... predicates) {
 		Item itemItem = item.asItem();
 		ItemModelBuilder mod = basicItem(itemItem).parent(parent);
@@ -303,69 +255,30 @@ public class SaItemModel extends ItemModelProvider {
 		}
 	}
 
-	/**
-	 * 生成手持物品模型并指定纹理名。
-	 *
-	 * @param item 物品
-	 * @param name 纹理解析名
-	 * @return 物品模型构建器
-	 */
 	public ItemModelBuilder handheldItem(Item item, String name) {
 		return withExistingParent(name, ResourceLocation.withDefaultNamespace("item/handheld"))
 			.texture("layer0", ResourceLocation.fromNamespaceAndPath(SA_ID, "item/" + name));
 	}
 
-	/**
-	 * 生成物品模型并指定父模型。
-	 *
-	 * @param item   物品
-	 * @param parent 父模型
-	 * @return 物品模型构建器
-	 */
 	public ItemModelBuilder createModelItem(Item item, ModelFile parent) {
 		ResourceLocation resourceLocation = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item));
 		return getBuilder(item.toString()).parent(parent)
 			.texture("layer0", ResourceLocation.fromNamespaceAndPath(resourceLocation.getNamespace(), "item/" + resourceLocation.getPath()));
 	}
 
-	/**
-	 * 把物品模型指向内建的实体渲染模型。
-	 *
-	 * @param item 物品
-	 */
 	public void specialItem(Item item) {
 		getBuilder(item.toString()).parent(new UncheckedModelFile(ResourceLocation.parse("builtin/entity")));
 	}
 
-	/**
-	 * 生成带额外纹理名的物品模型。
-	 *
-	 * @param item 物品
-	 * @param name 纹理解析名
-	 * @return 物品模型构建器
-	 */
 	public ItemModelBuilder basicItem(Item item, String name) {
 		return basicItem(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)), name);
 	}
 
-	/**
-	 * 生成带额外纹理名的物品模型。
-	 *
-	 * @param item 物品注册名
-	 * @param name 纹理解析名
-	 * @return 物品模型构建器
-	 */
 	public ItemModelBuilder basicItem(ResourceLocation item, String name) {
 		return getBuilder(item.toString()).parent(customModelFile("models/item/" + name))
 			.texture("layer0", ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "item/" + item.getPath()));
 	}
 
-	/**
-	 * 引用 StoneCraft 提供的自定义模型。
-	 *
-	 * @param name 模型路径
-	 * @return 模型文件
-	 */
 	public ModelFile customModelFile(String name) {
 		return new UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("stonecraft", name));
 	}

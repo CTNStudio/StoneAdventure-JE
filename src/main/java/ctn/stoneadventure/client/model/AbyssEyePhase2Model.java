@@ -13,7 +13,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/** 深渊之眼 · 第二形态。与第一形态共用实体，单独烘焙模型层并绑定 abyss_eye_phase2.png。 */
 public class AbyssEyePhase2Model extends EntityModel<AbyssEyeEntity> {
     public static final int TEX_WIDTH = 256;
     public static final int TEX_HEIGHT = 128;

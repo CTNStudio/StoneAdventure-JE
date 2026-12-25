@@ -3,7 +3,6 @@ package ctn.stoneadventure.datagen.tool;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** 生成物品模型属性条件到纹理后缀映射表的工具。 */
 public class TextureMapBuilder {
 	private static final String EMPTY_STRING = "";
 	private static final float ROUNDING_FACTOR = 100.0F;
@@ -37,23 +36,11 @@ public class TextureMapBuilder {
 		this.maxCount = maxCount;
 	}
 
-	/**
-	 * 保留两位小数的取整。
-	 *
-	 * @param value 原值
-	 * @return 取整后的值
-	 */
 	public static float round(float value) {
 		return Math.round(value * 100.0F) / 100.0F;
 	}
 
 	//region 分组共享
-	/**
-	 * 按名称数组平铺整条映射表。
-	 *
-	 * @param names 纹理名数组
-	 * @return 当前构建器
-	 */
 	public TextureMapBuilder sharing(String[] names) {
 		validateNamesArray(names);
 		int count = (int)round((float)this.maxCount / names.length);
@@ -245,11 +232,6 @@ public class TextureMapBuilder {
 		return this;
 	}
 
-	/**
-	 * 输出构建好的映射表。
-	 *
-	 * @return 属性条件到纹理后缀的映射
-	 */
 	public Map<Float, String> builder() {
 		return this.textureMap;
 	}

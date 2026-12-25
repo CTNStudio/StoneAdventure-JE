@@ -38,7 +38,6 @@ public final class SevenSealCommands {
 			);
 	}
 
-	/** 移除指定编号的诅咒，返回命令结果码。 */
 	private static int removeCurse(ServerPlayer player, int id) {
 		if (player != null && SevenSealData.hasSeal(player)) {
 			SevenSealData.removeCurse(player, id);
@@ -49,7 +48,6 @@ public final class SevenSealCommands {
 		return 0;
 	}
 
-	/** 移除指定编号的祝福，返回命令结果码。 */
 	private static int removeBless(ServerPlayer player, int id) {
 		if (player != null && SevenSealData.hasSeal(player)) {
 			SevenSealData.removeBless(player, id);

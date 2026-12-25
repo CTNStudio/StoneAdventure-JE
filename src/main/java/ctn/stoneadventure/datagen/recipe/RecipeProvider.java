@@ -37,7 +37,6 @@ import java.util.concurrent.CompletableFuture;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 磐石之旅的配方数据生成器。 */
 public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	private final String modId = SA_ID;
 
@@ -500,15 +499,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	}
 
 	//region 切石机与转化台
-	/**
-	 * 生成转化台（石头合成台）配方。
-	 *
-	 * @param output  配方输出
-	 * @param name    配方名
-	 * @param pattern 图案
-	 * @param keys    图案字符到材料的映射
-	 * @param result  产物
-	 */
 	private void stoneCraftingRecipe(RecipeOutput output, String name, List<String> pattern, Map<Character, Ingredient> keys, ItemStack result) {
 		ShapedRecipePattern shapedPattern = ShapedRecipePattern.of(keys, pattern);
 		output.accept(
@@ -546,14 +536,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	//endregion
 
 	//region 配方入口
-	/**
-	 * 生成弹弓配方。
-	 *
-	 * @param output   配方输出
-	 * @param manager  主要材料
-	 * @param manager2 手柄材料
-	 * @param result   产物
-	 */
 	public void slingshot(RecipeOutput output, Ingredient manager, Ingredient manager2, ItemLike result) {
 		ShapedBuilder.basicBuilder(
 			output,
@@ -628,14 +610,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	//endregion
 
 	//region 压缩与解压配方
-	/**
-	 * 为一组材料生成相邻两级的压缩/解压配方。
-	 *
-	 * @param output   配方输出
-	 * @param packed   压缩产物
-	 * @param unpacked 解压产物
-	 * @param <I>      材料类型
-	 */
 	protected <I extends ItemLike> void unpackedPackedRecipes(RecipeOutput output, ItemLike packed, List<I> unpacked) {
 		ItemLike unpackedItem = unpacked.getFirst();
 		RecipeCategory category = RecipeCategory.BUILDING_BLOCKS;
@@ -656,28 +630,12 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		unpackedRecipes(recipeOutput, unpackedCategory, packed, unpacked, unpackedGroup);
 	}
 
-	/**
-	 * 生成解压配方（压缩材料 → 9 个下级产物）。
-	 *
-	 * @param recipeOutput 配方输出
-	 * @param category     配方分类
-	 * @param result       产物
-	 * @param requires     所需材料
-	 * @param recipeGroup  配方分组
-	 */
 	private void unpackedRecipes(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result, ItemLike requires, String recipeGroup) {
 		ResourceLocation location = getLocation(getItemName(requires) + "_unpacked");
 		ShapelessBuilder builder = ShapelessBuilder.shaped(location, category, result, 9);
 		builder.requires(requires).basicUnlockedBy().group(recipeGroup).save(recipeOutput);
 	}
 
-	/**
-	 * 为材料列表逐级生成压缩/解压配方。
-	 *
-	 * @param output   配方输出
-	 * @param material 材料列表（由低到高）
-	 * @param <I>      材料类型
-	 */
 	protected <I extends ItemLike> void unpackedPackedRecipes(RecipeOutput output, List<I> material) {
 		RecipeCategory category = RecipeCategory.BUILDING_BLOCKS;
 		int packedIndex = 0;
@@ -689,15 +647,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		}
 	}
 
-	/**
-	 * 生成压缩配方（9 个下级材料 → 压缩产物）。
-	 *
-	 * @param recipeOutput 配方输出
-	 * @param category     配方分类
-	 * @param result       产物
-	 * @param requires     所需材料
-	 * @param recipeGroup  配方分组
-	 */
 	protected void packedRecipes(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result, ItemLike requires, String recipeGroup) {
 		ResourceLocation location = getLocation(getItemName(requires) + "_packed");
 		ShapedBuilder builder = ShapedBuilder.shaped(location, category, result);
@@ -876,16 +825,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	//endregion
 
 	//region 压缩配方（材料版）
-	/**
-	 * 生成解压配方（压缩材料 → 9 个下级产物）。
-	 *
-	 * @param recipeOutput 配方输出
-	 * @param category     配方分类
-	 * @param result       产物
-	 * @param requires     所需材料
-	 * @param requiresName 材料名，用于配方命名
-	 * @param recipeGroup  配方分组
-	 */
 	private void unpackedRecipes(
 		RecipeOutput recipeOutput, RecipeCategory category, ItemLike result, Ingredient requires, String requiresName, String recipeGroup
 	) {
@@ -894,16 +833,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		builder.requires(requires).basicUnlockedBy().group(recipeGroup).save(recipeOutput);
 	}
 
-	/**
-	 * 生成压缩配方（9 个下级材料 → 压缩产物）。
-	 *
-	 * @param recipeOutput 配方输出
-	 * @param category     配方分类
-	 * @param result       产物
-	 * @param requires     所需材料
-	 * @param requiresName 材料名，用于配方命名
-	 * @param recipeGroup  配方分组
-	 */
 	protected void packedRecipes(
 		RecipeOutput recipeOutput, RecipeCategory category, ItemLike result, Ingredient requires, String requiresName, String recipeGroup
 	) {
@@ -913,15 +842,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		RecipeTool.requires(builder, Map.of('#', requires), recipeGroup, recipeOutput);
 	}
 
-	/**
-	 * 生成满格包裹配方（3×3 全为该材料）。
-	 *
-	 * @param recipeOutput 配方输出
-	 * @param category     配方分类
-	 * @param result       产物
-	 * @param requires     所需材料
-	 * @param group        配方分组
-	 */
 	protected void fullWrapRecipe(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result, Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
 		ShapedBuilder builder = ShapedBuilder.shaped(location, category, result);
@@ -929,16 +849,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 		RecipeTool.requires(builder, Map.of('#', requires), group, recipeOutput);
 	}
 
-	/**
-	 * 生成只有单一材料的无序配方。
-	 *
-	 * @param recipeOutput 配方输出
-	 * @param category     配方分类
-	 * @param result       产物
-	 * @param count        产物数量
-	 * @param requires     所需材料
-	 * @param group        配方分组
-	 */
 	protected void singleRecipe(RecipeOutput recipeOutput, RecipeCategory category, ItemLike result, int count, Ingredient requires, String group) {
 		ResourceLocation location = getLocation(getItemName(result));
 		ShapelessBuilder builder = ShapelessBuilder.shaped(location, category, result, count);
@@ -947,21 +857,6 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
 	//endregion
 
 	//region 建筑方块配方
-	/**
-	 * 一次性生成整套建筑方块（台阶、楼梯、栅栏、门等）的配方，参数为 {@code null} 的形状跳过。
-	 *
-	 * @param recipeOutput        配方输出
-	 * @param singlePlate         台阶
-	 * @param stair               楼梯
-	 * @param fence               栅栏
-	 * @param fenceDoor           栅栏门
-	 * @param trapdoor            活板门
-	 * @param door                门
-	 * @param pressurePlate       压力板
-	 * @param button              按钮
-	 * @param requires            主要材料
-	 * @param secondaryRequires   次要材料
-	 */
 	private void buildingBlockRecipe(
 		RecipeOutput recipeOutput,
 		ItemLike singlePlate,

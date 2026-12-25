@@ -1,5 +1,6 @@
 package ctn.stoneadventure.datagen;
 
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaCreativeModeTabs;
 import ctn.stoneadventure.init.SaEnchantments;
@@ -25,7 +26,6 @@ import java.util.function.Supplier;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 英文（美国）语言文件数据生成器。 */
 public class SaI18EnUs extends LanguageProvider {
 	public static final String[] GRADE = new String[]{" Tier 1", " Tier 2", " Tier 3", " Tier 4", " Tier 5"};
 
@@ -89,11 +89,14 @@ public class SaI18EnUs extends LanguageProvider {
 		add(SaCreativeModeTabs.STONE_ADVENTURE_SPAWN_EGGS, "Stone Adventure-Spawn Eggs");
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-Petrified Blocks");
 		add(SaItems.STONE_HEART.get(), "Stone Heart");
+		add(SaJukeboxSongs.DESCRIPTION_KEY, "CTN Studios - Stone Adventure");
+		add(SaItems.MUSIC_DISC_STONE_ADVENTURE.get(), "Music Disc");
 		add(SaItems.STONE_STAR.get(), "Stone Star");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "Ultimate Compressed Stone Sword ACT1");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "Ultimate Compressed Stone Sword ACT2");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "Ultimate Compressed Stone Sword ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "Abyssal Stone Star");
+		add(SaItems.ABYSS_EYE.get(), "Abyss Eye");
 		add(SaItems.NETHER_STONE_STAR.get(), "Nether Stone Star");
 		add(SaItems.END_STONE_STAR.get(), "End Stone Star");
 		add(SaItems.GLASSROCK_SHARD.get(), "Glassrock Shard");
@@ -375,6 +378,49 @@ addAdvancement("stone_adventure/ach/baguette_ach", "Baguette Lover", "Eat 100 St
 addAdvancement("stone_adventure/ach/ultimate_sword", "Ultimate Excalibur", "Obtain an Ultimate Compressed Stone Sword");
 		//endregion
 		addEntitySubtitles("pale_martyr_shard", "Martyr Shard");
+		addSubtitle("entity.abyss_eye.ambient", "Abyss Eye whispers");
+		addSubtitle("entity.abyss_eye.hurt", "Abyss Eye hurts");
+		addSubtitle("entity.abyss_eye.death", "Abyss Eye dies");
+		addSubtitle("entity.abyss_eye.gaze_charge", "Twin eyes lock on");
+		addSubtitle("entity.abyss_eye.gaze_fire", "Twin eyes fire");
+		addSubtitle("entity.abyss_eye.gaze_hit", "Twin rays strike");
+		addSubtitle("entity.abyss_eye.gaze_pulse", "Twin rays pulse");
+		addSubtitle("entity.abyss_eye.gaze_burst", "Twin rays collapse");
+		addSubtitle("entity.abyss_eye.petrify_charge", "Petrifying gaze charges");
+		addSubtitle("entity.abyss_eye.petrify_scan", "Petrifying gaze sweeps");
+		addSubtitle("entity.abyss_eye.volley_charge", "Eye shards gather");
+		addSubtitle("entity.abyss_eye.volley", "Eye shards launch");
+		addSubtitle("entity.abyss_eye.orb_pop", "Eye orb shatters");
+		addSubtitle("entity.abyss_eye.tide_charge", "Dark tide gathers");
+		addSubtitle("entity.abyss_eye.tide", "Dark tide surges");
+		addSubtitle("entity.abyss_eye.shift", "Abyss Eye vanishes");
+		addSubtitle("entity.abyss_eye.shift_arrive", "Abyss Eye reappears");
+		addSubtitle("entity.abyss_eye.decoy", "False eye explodes");
+		addSubtitle("entity.abyss_eye.call", "Sculk call echoes");
+		addSubtitle("entity.abyss_eye.call_spawn", "Abyss minions emerge");
+		addSubtitle("entity.abyss_eye.roar", "Thousand eyes awaken");
+		addSubtitle("entity.abyss_eye.finale_lock", "Thousand eyes target you");
+		addSubtitle("entity.abyss_eye.finale_strike", "Sky ray strikes");
+		addSubtitle("entity.abyss_eye.phase_transition", "Abyss Eye transforms");
+		addSubtitle("entity.abyss_eye.triple_charge", "Threefold gaze locks on");
+		addSubtitle("entity.abyss_eye.triple_fire", "Threefold gaze fires");
+		addSubtitle("entity.abyss_eye.triple_hit", "Threefold ray strikes");
+		addSubtitle("entity.abyss_eye.triple_pulse", "Threefold ray pulses");
+		addSubtitle("entity.abyss_eye.triple_burst", "Threefold ray bursts");
+		addSubtitle("entity.abyss_eye.rift_lock", "Cross rift forms");
+		addSubtitle("entity.abyss_eye.rift_cut", "Cross rift tears open");
+		addSubtitle("entity.abyss_eye.singularity_pull", "Singularity pulls");
+		addSubtitle("entity.abyss_eye.singularity_beat", "Singularity throbs");
+		addSubtitle("entity.abyss_eye.singularity", "Singularity implodes");
+		addSubtitle("entity.abyss_eye.beams_charge", "Spinning rays charge");
+		addSubtitle("entity.abyss_eye.beams_open", "Four rays ignite");
+		addSubtitle("entity.abyss_eye.beams_sweep", "Spinning rays sweep");
+		addSubtitle("entity.abyss_eye.swarm", "Abyss horde answers");
+		addSubtitle("entity.abyss_eye.swarm_spawn", "Abyss horde emerges");
+		addSubtitle("entity.abyss_eye.storm_charge", "Eye storm rises");
+		addSubtitle("entity.abyss_eye.storm_open", "Eye storm opens");
+		addSubtitle("entity.abyss_eye.storm_wave", "Storm orbs launch");
+		addSubtitle("entity.abyss_eye.storm_last", "Final storm wave fires");
 		//endregion
 
 	}

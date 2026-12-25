@@ -58,7 +58,6 @@ public class SaClientEvents {
 
 	//region 客户端注册
 
-	/** 注册三个容器界面的 Screen 工厂 */
 	@SubscribeEvent
 	public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
 		event.register(SaMenuTypes.STONE_SMITHING_TABLE.get(), StoneSmithingTableScreen::new);
@@ -66,7 +65,6 @@ public class SaClientEvents {
 		event.register(SaMenuTypes.TRAIL_COMPASS.get(), TrailCompassScreen::new);
 	}
 
-	/** 注册实体渲染器 */
 	@SubscribeEvent
 	public static void onRegisterRenderers(RegisterRenderers event) {
 		event.registerEntityRenderer(SaEntityTypes.ABYSS_WORM.get(), AbyssWormRenderer::new);
@@ -83,7 +81,6 @@ public class SaClientEvents {
 		event.registerEntityRenderer(SaEntityTypes.PALE_MARTYR_SHARD.get(), PaleMartyrShardRenderer::new);
 	}
 
-	/** 注册自定义模型层，供渲染器 bakeLayer 时取用 */
 	@SubscribeEvent
 	public static void onRegisterLayers(RegisterLayerDefinitions event) {
 		event.registerLayerDefinition(AbyssWormRenderer.LAYER, AbyssWormModel::createBodyLayer);
@@ -94,7 +91,6 @@ public class SaClientEvents {
 		event.registerLayerDefinition(AbyssBeastRenderer.LAYER, AbyssBeastModel::createBodyLayer);
 	}
 
-	/** 把石油/传送门相关方块设为半透明渲染层 */
 	@SubscribeEvent
 	public static void onClientSetup(FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
@@ -108,7 +104,6 @@ public class SaClientEvents {
 
 	//region 石化表现
 
-	/** 视角随石化进度放大：石化越深 FOV 越小，完全石化时最窄 */
 	@SubscribeEvent
 	public static void onComputeFov(ViewportEvent.ComputeFov event) {
 		LocalPlayer player = Minecraft.getInstance().player;
@@ -123,7 +118,6 @@ public class SaClientEvents {
 		event.setFOV(event.getFOV() * (1.0 - 0.35 * ratio));
 	}
 
-	/** 完全石化时吞掉跳跃键按下，避免玩家在石化状态下起跳 */
 	@SubscribeEvent
 	public static void onKeyInput(Key event) {
 		Minecraft mc = Minecraft.getInstance();
@@ -144,7 +138,6 @@ public class SaClientEvents {
 		PaleMartyrBindingClientData.setBound(false);
 	}
 
-	/** 石之图腾的血条换成自定义贴图，并给名字留出上方空间 */
 	@SubscribeEvent
 	public static void onRenderBossBar(BossEventProgress event) {
 		String bossName = event.getBossEvent().getName().getString();

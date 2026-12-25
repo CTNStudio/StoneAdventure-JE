@@ -34,31 +34,22 @@ import java.util.Map;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/**
- * 活火山喷发：靠近玩家的活火山会不定期进入预警、喷发、衰退三段流程。
- * 预警时火山口冒烟震动；喷发时火柱冲天、火山灰柱升起、熔岩弹抛射落地、火山口湖上涨并从冲沟溢出；
- * 喷出的岩浆过一阵会凝固成冷却火山岩。
- */
 @EventBusSubscriber(modid = SA_ID)
 public final class SaVolcanoEruptionEvents {
 	private static final ResourceKey<Level> STONEHAVEN =
 		ResourceKey.create(Registries.DIMENSION, path("stonehaven"));
 	private static final Map<Long, Volcano> VOLCANOES = new HashMap<>();
-	/** 火山格 -> 允许再次喷发的时刻。 */
 	private static final Map<Long, Long> COOLDOWNS = new HashMap<>();
-	/** 喷发后需要冷却成冷却火山岩的岩浆位置。 */
 	private static final List<Cooling> COOLING = new ArrayList<>();
 	private static final int CHECK_INTERVAL = 100;
 	private static final double SEARCH_RADIUS = 256.0;
 	private static final long COOLDOWN_MIN = 4800L;
 	private static final long COOLDOWN_MAX = 9600L;
-	/** 预警、喷发、衰退三段的时长（tick）。 */
 	private static final int WARN_MIN = 160;
 	private static final int WARN_MAX = 300;
 	private static final int ERUPT_MIN = 720;
 	private static final int ERUPT_MAX = 1100;
 	private static final int WANE_DURATION = 300;
-	/** 粒子广播半径：火山口离山脚就有 70 格，必须绕过原版 32 格的粒子广播范围。 */
 	private static final double PARTICLE_RADIUS = 160.0;
 	private static final double BOMB_RADIUS = 120.0;
 
@@ -124,7 +115,6 @@ public final class SaVolcanoEruptionEvents {
 				}
 				int bx = Mth.floor(center[0]);
 				int bz = Mth.floor(center[1]);
-				// 火山口一圈 24 格内的区块都要在，测量口沿和涨岩浆湖才不会触发同步加载区块。
 				if (!level.hasChunkAt(new BlockPos(bx - 24, 0, bz - 24))
 					|| !level.hasChunkAt(new BlockPos(bx + 24, 0, bz - 24))
 					|| !level.hasChunkAt(new BlockPos(bx - 24, 0, bz + 24))
@@ -133,7 +123,6 @@ public final class SaVolcanoEruptionEvents {
 				}
 				Volcano volcano = Volcano.create(level, key, cellX, cellZ, center[0], center[1], now);
 				if (volcano == null) {
-					// 找不到岩浆湖，说明这座火山的地形不是活火山（或者被破坏了），过一会儿再看。
 					COOLDOWNS.put(key, now + 2400L);
 					continue;
 				}
@@ -184,7 +173,6 @@ public final class SaVolcanoEruptionEvents {
 		v.phaseStart = now;
 		v.phaseEnd = now + ERUPT_MIN + level.random.nextInt(ERUPT_MAX - ERUPT_MIN + 1);
 		v.raiseY = v.lakeY;
-		// 平时湖面比溢流口低一格，涨到 restLakeY + 2 就刚好漫过冲沟口
 		v.raiseTargetY = Math.min(v.rimY, v.restLakeY + 2);
 		v.nextRaiseTick = now + 30L;
 		v.nextBombTick = now;
@@ -241,7 +229,6 @@ public final class SaVolcanoEruptionEvents {
 		if (now % 35L == 0L) {
 			level.playSound(null, v.centerX, v.lakeY, v.centerZ, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 4.0F, 0.6F);
 		}
-		// 岩浆湖逐层上涨，涨到溢流口高度后从冲沟溢出
 		if (now >= v.nextRaiseTick && v.raiseY < v.raiseTargetY) {
 			v.nextRaiseTick = now + 35L;
 			v.raiseY++;
@@ -277,7 +264,6 @@ public final class SaVolcanoEruptionEvents {
 	//endregion
 
 	//region 粒子与声音
-	/** 直接给附近玩家发原版粒子包，绕开原版 32 格的广播限制。 */
 	private static void broadcastParticles(ServerLevel level, double x, double y, double z, double radius,
 	                                       ParticleOptions particle, int count, double dx, double dy, double dz, double speed) {
 		if (count <= 0) {
@@ -293,7 +279,6 @@ public final class SaVolcanoEruptionEvents {
 		}
 	}
 
-	/** 冲天火柱：沿一根上粗下细的柱体撒岩浆、火焰、浓烟与间歇的爆闪。 */
 	private static void broadcastFountain(ServerLevel level, Volcano v, float intensity, RandomSource rnd) {
 		if (intensity <= 0.02F) {
 			return;
@@ -320,7 +305,6 @@ public final class SaVolcanoEruptionEvents {
 		}
 	}
 
-	/** 火山灰柱：从口沿往上拉出高烟和云团，越强越粗越高。 */
 	private static void broadcastPlume(ServerLevel level, Volcano v, float intensity, RandomSource rnd) {
 		double cx = v.centerX;
 		double cz = v.centerZ;
@@ -330,7 +314,6 @@ public final class SaVolcanoEruptionEvents {
 		broadcastParticles(level, cx, topY + 6.0 + rnd.nextDouble() * 10.0, cz, PARTICLE_RADIUS, ParticleTypes.LARGE_SMOKE, 2, 2.5 + 3.0 * intensity, 2.0, 2.5 + 3.0 * intensity, 0.08);
 	}
 
-	/** 飘落的火山灰：以火山为中心、偏向山脚一圈随机撒灰粒子。 */
 	private static void spawnAshFall(ServerLevel level, Volcano v, RandomSource rnd, int count) {
 		for (int i = 0; i < count; i++) {
 			double angle = rnd.nextDouble() * Math.PI * 2.0;
@@ -347,10 +330,8 @@ public final class SaVolcanoEruptionEvents {
 	//endregion
 
 	//region 岩浆湖
-	/** 把火山口湖面往上铺一层：在火山口半径内把湖面以上的空气灌成岩浆。 */
 	private static void raiseLake(ServerLevel level, Volcano v, int levelY) {
 		BlockState lava = Blocks.LAVA.defaultBlockState();
-		// 半径取到口沿内侧一圈：非冲沟方向这里都是高于湖面的实心口壁，只有冲沟一带和湖面以上会真正灌进岩浆
 		int radius = (int) Math.floor(VolcanoShape.CRATER_RADIUS - 1.0);
 		int bx = Mth.floor(v.centerX);
 		int bz = Mth.floor(v.centerZ);
@@ -372,7 +353,6 @@ public final class SaVolcanoEruptionEvents {
 		v.lakeY = levelY;
 	}
 
-	/** 喷发结束后把涨上去的岩浆放掉，湖面退回原来的高度，剩下顺冲沟流下去的岩浆留给冷却。 */
 	private static void lowerLake(ServerLevel level, Volcano v) {
 		int top = v.raiseTargetY;
 		int keep = v.restLakeY;
@@ -400,7 +380,6 @@ public final class SaVolcanoEruptionEvents {
 		v.lakeY = keep;
 	}
 
-	/** 从溢流口沿冲沟往下点几处岩浆源，让岩浆顺着冲沟一路流到山脚。 */
 	private static void seedChannel(ServerLevel level, Volcano v, long now) {
 		long seed = StonehavenLayout.seed();
 		double[] point = new double[2];
@@ -476,7 +455,6 @@ public final class SaVolcanoEruptionEvents {
 		}
 	}
 
-	/** 熔岩弹落地：炸开一簇岩浆与浓烟，灼伤周围生物，点燃地面并偶尔留下岩浆源。 */
 	private static void impactBomb(ServerLevel level, LavaBomb bomb, long now) {
 		RandomSource rnd = level.random;
 		double x = bomb.x;
@@ -609,7 +587,6 @@ public final class SaVolcanoEruptionEvents {
 			this.phaseEnd = now + WARN_MIN + Math.floorMod((int) (centerX * 31 + centerZ * 17), WARN_MAX - WARN_MIN + 1);
 		}
 
-		/** 现场测量火山口湖面和口沿高度；找不到岩浆湖说明这里不是活火山，返回 null。 */
 		private static Volcano create(ServerLevel level, long key, long cellX, long cellZ, double centerX, double centerZ, long now) {
 			int bx = Mth.floor(centerX);
 			int bz = Mth.floor(centerZ);
@@ -641,7 +618,6 @@ public final class SaVolcanoEruptionEvents {
 			return Integer.MIN_VALUE;
 		}
 
-		/** 沿火山口外沿扫一圈：每个方位取半径 14~22 内的最高点（口沿山脊），再取所有方位里最低的那个，就是岩浆能溢出的最低口沿。 */
 		private static int measureRim(ServerLevel level, int bx, int bz) {
 			int rim = Integer.MAX_VALUE;
 			for (int i = 0; i < 24; i++) {

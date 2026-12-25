@@ -26,7 +26,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.stream.Stream;
 
-/** 实体战利品表数据生成器。 */
 public class SaEntityLootTable extends EntityLootSubProvider {
 	private final Provider registries;
 
@@ -35,13 +34,6 @@ public class SaEntityLootTable extends EntityLootSubProvider {
 		this.registries = registries;
 	}
 
-	/**
-	 * 按注册表键取物品（用于跨模组物品）。
-	 *
-	 * @param namespace 命名空间
-	 * @param path      注册名路径
-	 * @return 物品
-	 */
 	private Item item(String namespace, String path) {
 		return this.registries
 			.lookupOrThrow(Registries.ITEM)

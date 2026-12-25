@@ -15,7 +15,6 @@ public class TrailCompassScreen extends AbstractContainerScreen<TrailCompassMenu
 		this.imageHeight = 206;
 	}
 
-	/** 每个可追踪目标生成一个按钮，点一下把目标序号（从 1 开始）发给菜单，然后关闭界面 */
 	@Override
 	protected void init() {
 		super.init();
@@ -23,7 +22,7 @@ public class TrailCompassScreen extends AbstractContainerScreen<TrailCompassMenu
 		int y = this.topPos + 28;
 
 		for (int i = 0; i < TrailCompassTargets.TARGETS.size(); i++) {
-			int index = i; // lambda 里要用，复制成 effectively final
+			int index = i;
 			TrailCompassTargets.Target target = TrailCompassTargets.TARGETS.get(i);
 			addRenderableWidget(Button.builder(Component.translatable("stoneadventure.trail_compass.target." + target.key()), button -> {
 				if (this.minecraft != null && this.minecraft.gameMode != null) {
@@ -41,7 +40,6 @@ public class TrailCompassScreen extends AbstractContainerScreen<TrailCompassMenu
 		);
 	}
 
-	/** 半透明深色底 + 上下各一条描边，不走贴图 */
 	@Override
 	protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
 		guiGraphics.fill(this.leftPos, this.topPos, this.leftPos + this.imageWidth, this.topPos + this.imageHeight, -871362544);

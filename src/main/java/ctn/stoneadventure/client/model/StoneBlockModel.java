@@ -27,7 +27,6 @@ public class StoneBlockModel<T extends StoneBlockEntity> extends EntityModel<T> 
 		this.body = this.bone.getChild("body");
 	}
 
-	/** 一个 4x3x4 的小石块，贴图 16x16 */
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
@@ -42,7 +41,6 @@ public class StoneBlockModel<T extends StoneBlockEntity> extends EntityModel<T> 
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		// 石块没有可动部件，不需要动画
 	}
 
 	@Override

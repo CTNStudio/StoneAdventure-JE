@@ -15,7 +15,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 	modid = SA_ID
 )
 public class StoneHeartLoginHandler {
-	/** 登录时把石之心的当前值与上限同步给客户端。 */
 	@SubscribeEvent
 	public static void onPlayerLogin(PlayerLoggedInEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {

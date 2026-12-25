@@ -16,7 +16,6 @@ import java.util.List;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 放置特征（矿脉生成位置与数量）数据生成器。 */
 public class SaPlacedFeatures {
 	public static final ResourceKey<PlacedFeature> STONE_ESSENCE_ORE_HIGH = ResourceKey.create(
 		Registries.PLACED_FEATURE, path("stone_essence_ore_high")
@@ -34,11 +33,6 @@ public class SaPlacedFeatures {
 		Registries.PLACED_FEATURE, path("stone_essence_ore_buried_barren")
 	);
 
-	/**
-	 * 注册石髓矿的五种放置特征。
-	 *
-	 * @param context 引导上下文
-	 */
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
 		Holder<ConfiguredFeature<?, ?>> normalOre = context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(SaConfiguredFeatures.STONE_ESSENCE_ORE);
 		Holder<ConfiguredFeature<?, ?>> barrenOre = context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(SaConfiguredFeatures.STONE_ESSENCE_ORE_BARREN);

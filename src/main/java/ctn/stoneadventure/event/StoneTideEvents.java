@@ -19,7 +19,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 	modid = SA_ID
 )
 public class StoneTideEvents {
-	/** 每 20 tick 推进一次石潮，只跑有玩家在的维度。 */
 	@SubscribeEvent
 	public static void onServerTick(Post event) {
 		if (event.getServer().getTickCount() % 20 == 0) {
@@ -31,7 +30,6 @@ public class StoneTideEvents {
 		}
 	}
 
-	/** 古代石图腾死亡时把石潮标记为已击破。 */
 	@SubscribeEvent
 	public static void onLivingDeath(LivingDeathEvent event) {
 		if (!(event.getEntity() instanceof AncientStoneTotemEntity)) {
@@ -42,7 +40,6 @@ public class StoneTideEvents {
 		}
 	}
 
-	/** 石潮期间禁止入睡，并给出提示。 */
 	@SubscribeEvent
 	public static void onCanPlayerSleep(CanPlayerSleepEvent event) {
 		ServerPlayer player = event.getEntity();
@@ -58,7 +55,6 @@ public class StoneTideEvents {
 		}
 	}
 
-	/** 石潮期间已经在睡的人会被叫醒。 */
 	@SubscribeEvent
 	public static void onCanContinueSleeping(CanContinueSleepingEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) {

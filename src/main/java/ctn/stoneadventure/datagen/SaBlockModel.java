@@ -18,7 +18,6 @@ import java.util.List;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 方块状态与方块模型数据生成器。 */
 public class SaBlockModel extends BlockStateProvider {
 	public SaBlockModel(PackOutput output, ExistingFileHelper exFileHelper) {
 		super(output, SA_ID, exFileHelper);
@@ -76,22 +75,11 @@ public class SaBlockModel extends BlockStateProvider {
 		simpleBlockWithItem(SaBlocks.PETRIFIED_CHERRY_LEAVES.get(), cubeAll(SaBlocks.PETRIFIED_CHERRY_LEAVES.get()));
 	}
 
-	/**
-	 * 生成简单方块与其方块物品模型。
-	 *
-	 * @param blockItem 方块注册项
-	 */
 	private void blockItems(DeferredBlock<Block> blockItem) {
 		Block block = blockItem.get();
 		simpleBlockWithItem(block, cubeAll(block));
 	}
 
-	/**
-	 * 生成石头召唤柱的方块状态与方块物品模型。
-	 *
-	 * @param blockItem    方块注册项
-	 * @param northTexture 北面的纹理名
-	 */
 	private void summonerBlock(DeferredBlock<StoneSummonerBlock> blockItem, String northTexture) {
 		Block block = blockItem.get();
 		String name = name(block);
@@ -120,11 +108,6 @@ public class SaBlockModel extends BlockStateProvider {
 		itemModels().getBuilder(name).parent(model);
 	}
 
-	/**
-	 * 生成压缩方块（路径形如 {@code ***_lv*}）的方块状态与方块物品模型。
-	 *
-	 * @param blockItems 方块注册项列表
-	 */
 	private void blockItems(List<DeferredBlock<Block>> blockItems) {
 		for (DeferredBlock<Block> blockItem : blockItems) {
 			Block block = blockItem.get();
@@ -146,22 +129,10 @@ public class SaBlockModel extends BlockStateProvider {
 		}
 	}
 
-	/**
-	 * 获取方块的注册名。
-	 *
-	 * @param block 方块
-	 * @return 注册名
-	 */
 	private ResourceLocation key(Block block) {
 		return BuiltInRegistries.BLOCK.getKey(block);
 	}
 
-	/**
-	 * 获取方块注册名的路径部分。
-	 *
-	 * @param block 方块
-	 * @return 注册名路径
-	 */
 	private String name(Block block) {
 		return key(block).getPath();
 	}

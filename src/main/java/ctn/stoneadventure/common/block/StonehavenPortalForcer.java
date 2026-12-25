@@ -36,11 +36,6 @@ public class StonehavenPortalForcer {
 	//endregion
 
 	//region 传送门生成
-	/**
-	 * 在目标位置附近螺旋搜索可放置的竖井，先在候选点向下找平坦地面，再校验四周能否架起完整门框。
-	 *
-	 * @return 生成出的传送门矩形，找不到合适位置时为空
-	 */
 	public static Optional<FoundRectangle> createPortal(ServerLevel level, BlockPos pos, Axis axis) {
 		Direction direction = Direction.get(AxisDirection.POSITIVE, axis);
 		double d0 = -1.0;
@@ -153,7 +148,6 @@ public class StonehavenPortalForcer {
 		return state.canBeReplaced() && state.getFluidState().isEmpty();
 	}
 
-	/** 检查门框的某一列（offsetScale 为相对主朝向的偏移）是否完全落在可替换方块上、底部有实心支撑。 */
 	private static boolean canHostFrame(ServerLevel level, BlockPos originalPos, MutableBlockPos offsetPos, Direction direction, int offsetScale) {
 		Direction clockwise = direction.getClockWise();
 

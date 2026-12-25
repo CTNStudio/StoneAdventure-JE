@@ -27,11 +27,6 @@ public class StoneHeartHud {
 	private StoneHeartHud() {
 	}
 
-	/**
-	 * 画石心 HUD。心形模式按上限画满整排槽位，血条模式按当前值/上限填充。
-	 *
-	 * @return 占用的纵向高度
-	 */
 	public static int render(GuiGraphics guiGraphics, int baseY, int baseX) {
 		float max = StoneHeartClientData.getMax();
 		float current = StoneHeartClientData.get();
@@ -75,7 +70,6 @@ public class StoneHeartHud {
 		guiGraphics.blit(BAR_EMPTY, x, y, 0.0F, 0.0F, BAR_WIDTH, BAR_HEIGHT, BAR_WIDTH, BAR_HEIGHT);
 
 		if (current > 0.0F) {
-			// 左侧心形本身
 			guiGraphics.blit(BAR_FULL, x, y, 0.0F, 0.0F, BAR_FILL_START, BAR_HEIGHT, BAR_WIDTH, BAR_HEIGHT);
 
 			int fillWidth = Math.round((BAR_WIDTH - BAR_FILL_START) * Mth.clamp(current / max, 0.0F, 1.0F));

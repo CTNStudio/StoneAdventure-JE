@@ -51,9 +51,6 @@ public class MossyStoneShooterEntity extends AbstractSkeleton {
 			.add(Attributes.FOLLOW_RANGE, 16.0);
 	}
 
-	/**
-	 * 按世界难度折算 0-2 的难度档位；附近有 3 名以上可参战的玩家时再提升一档。
-	 */
 	private int getDifficultyLevel() {
 		if (level() instanceof ServerLevel serverLevel) {
 			Difficulty difficulty = serverLevel.getDifficulty();

@@ -15,7 +15,6 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** /sa petrify set &lt;targets&gt; &lt;0-100&gt; */
 @EventBusSubscriber(modid = SA_ID)
 public final class SaPetrifyCommands {
 	private SaPetrifyCommands() {

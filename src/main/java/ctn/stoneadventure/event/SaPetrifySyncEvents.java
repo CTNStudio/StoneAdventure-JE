@@ -15,7 +15,6 @@ public final class SaPetrifySyncEvents {
 	private SaPetrifySyncEvents() {
 	}
 
-	/** 玩家开始跟踪某个实体时，把该实体当前的石化进度补发给他。 */
 	@SubscribeEvent
 	public static void onStartTracking(PlayerEvent.StartTracking event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) {

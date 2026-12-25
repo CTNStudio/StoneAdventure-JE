@@ -13,18 +13,11 @@ import java.util.concurrent.CompletableFuture;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 进度数据生成入口。 */
 public class SaAdvancementProvider extends AdvancementProvider {
 	public SaAdvancementProvider(PackOutput output, CompletableFuture<Provider> registries, ExistingFileHelper existingFileHelper) {
 		super(output, registries, existingFileHelper, List.of(new SaAdvancementGenerator()));
 	}
 
-	/**
-	 * 创建占位进度。
-	 *
-	 * @param location 占位位置
-	 * @return 占位进度
-	 */
 	@NotNull
 	public static AdvancementHolder createPlaceholder(String location) {
 		return AdvancementSubProvider.createPlaceholder("%s:location".formatted(SA_ID));

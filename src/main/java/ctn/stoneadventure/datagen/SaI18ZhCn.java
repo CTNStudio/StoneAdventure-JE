@@ -1,5 +1,6 @@
 package ctn.stoneadventure.datagen;
 
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaCreativeModeTabs;
 import ctn.stoneadventure.init.SaEnchantments;
@@ -25,7 +26,6 @@ import java.util.function.Supplier;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 简体中文语言文件数据生成器。 */
 public class SaI18ZhCn extends LanguageProvider {
 	public static final String[] GRADE = new String[]{"一级压缩", "二级压缩", "三级压缩", "四级压缩", "五级压缩"};
 
@@ -116,11 +116,14 @@ public class SaI18ZhCn extends LanguageProvider {
 		add(SaCreativeModeTabs.STONE_ADVENTURE_SPAWN_EGGS, "磐石之旅-刷怪蛋");
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "磐石之旅-石化方块");
 		add(SaItems.STONE_HEART.get(), "石心");
+		add(SaJukeboxSongs.DESCRIPTION_KEY, "CTN Studios - 磐石之旅");
+		add(SaItems.MUSIC_DISC_STONE_ADVENTURE.get(), "音乐唱片");
 		add(SaItems.STONE_STAR.get(), "石之星");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "终极压缩石剑 ACT1");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "终极压缩石剑 ACT2");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "终极压缩石剑 ACT3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "深渊石之星");
+		add(SaItems.ABYSS_EYE.get(), "深渊之眼");
 		add(SaItems.NETHER_STONE_STAR.get(), "熔火石之星");
 		add(SaItems.END_STONE_STAR.get(), "终末石之星");
 		add(SaItems.GLASSROCK_SHARD.get(), "琉璃碎片");
@@ -333,6 +336,49 @@ public class SaI18ZhCn extends LanguageProvider {
 		addEntitySubtitles("molten_stone_shooter", "熔铸石头射手");
 		addEntitySubtitles("pale_martyr", "白衣的殉道者");
 		addEntitySubtitles("pale_martyr_shard", "殉道者碎片");
+		addSubtitle("entity.abyss_eye.ambient", "深渊之眼低语");
+		addSubtitle("entity.abyss_eye.hurt", "深渊之眼受伤");
+		addSubtitle("entity.abyss_eye.death", "深渊之眼消亡");
+		addSubtitle("entity.abyss_eye.gaze_charge", "双瞳锁定目标");
+		addSubtitle("entity.abyss_eye.gaze_fire", "双瞳发射射线");
+		addSubtitle("entity.abyss_eye.gaze_hit", "双瞳射线落地");
+		addSubtitle("entity.abyss_eye.gaze_pulse", "双瞳射线脉冲");
+		addSubtitle("entity.abyss_eye.gaze_burst", "双瞳收束爆裂");
+		addSubtitle("entity.abyss_eye.petrify_charge", "石化凝视蓄力");
+		addSubtitle("entity.abyss_eye.petrify_scan", "石化凝视扫过");
+		addSubtitle("entity.abyss_eye.volley_charge", "碎瞳聚集");
+		addSubtitle("entity.abyss_eye.volley", "碎瞳弹幕齐射");
+		addSubtitle("entity.abyss_eye.orb_pop", "瞳弹破裂");
+		addSubtitle("entity.abyss_eye.tide_charge", "暗潮聚集");
+		addSubtitle("entity.abyss_eye.tide", "暗潮向外冲击");
+		addSubtitle("entity.abyss_eye.shift", "瞳影隐去");
+		addSubtitle("entity.abyss_eye.shift_arrive", "深渊之眼现身");
+		addSubtitle("entity.abyss_eye.decoy", "残瞳引爆");
+		addSubtitle("entity.abyss_eye.call", "幽匿呼唤");
+		addSubtitle("entity.abyss_eye.call_spawn", "深渊眷属出土");
+		addSubtitle("entity.abyss_eye.roar", "千目合璧开启");
+		addSubtitle("entity.abyss_eye.finale_lock", "千目合璧锁定你");
+		addSubtitle("entity.abyss_eye.finale_strike", "千目合璧降下光柱");
+		addSubtitle("entity.abyss_eye.phase_transition", "深渊之眼进入第二形态");
+		addSubtitle("entity.abyss_eye.triple_charge", "三叠巨眼锁定目标");
+		addSubtitle("entity.abyss_eye.triple_fire", "三叠巨眼发射");
+		addSubtitle("entity.abyss_eye.triple_hit", "三叠射线落地");
+		addSubtitle("entity.abyss_eye.triple_pulse", "三叠射线脉冲");
+		addSubtitle("entity.abyss_eye.triple_burst", "三叠射线收束");
+		addSubtitle("entity.abyss_eye.rift_lock", "裂界十字浮现");
+		addSubtitle("entity.abyss_eye.rift_cut", "裂界十字撕裂");
+		addSubtitle("entity.abyss_eye.singularity_pull", "归墟奇点牵引");
+		addSubtitle("entity.abyss_eye.singularity_beat", "奇点搏动");
+		addSubtitle("entity.abyss_eye.singularity", "归墟奇点坍缩");
+		addSubtitle("entity.abyss_eye.beams_charge", "瞳光轮转蓄力");
+		addSubtitle("entity.abyss_eye.beams_open", "四束瞳光展开");
+		addSubtitle("entity.abyss_eye.beams_sweep", "瞳光旋转扫过");
+		addSubtitle("entity.abyss_eye.swarm", "深渊兽潮呼啸");
+		addSubtitle("entity.abyss_eye.swarm_spawn", "深渊兽潮涌出");
+		addSubtitle("entity.abyss_eye.storm_charge", "千目风暴升空");
+		addSubtitle("entity.abyss_eye.storm_open", "千目风暴张开");
+		addSubtitle("entity.abyss_eye.storm_wave", "风暴瞳弹齐射");
+		addSubtitle("entity.abyss_eye.storm_last", "千目风暴最后一波");
 
 		//region 进度
 		addAdvancement("stone_adventure", "磐石之旅", "从一颗石头之星开始。");

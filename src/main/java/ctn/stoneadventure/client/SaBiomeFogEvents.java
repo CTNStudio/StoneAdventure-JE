@@ -14,13 +14,11 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 深度侵蚀群系：参照下界，用浓重的黑雾压住视野，不加自定义粒子。 */
 @EventBusSubscriber(modid = SA_ID, value = Dist.CLIENT)
 public final class SaBiomeFogEvents {
 	private static final ResourceKey<Biome> DEEP_EROSION =
 		ResourceKey.create(Registries.BIOME, path("deep_erosion"));
 
-	/** 黑雾的起止距离（格），取下界雾的 10/64。 */
 	private static final float FOG_NEAR = 10.0F;
 	private static final float FOG_FAR = 64.0F;
 

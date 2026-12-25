@@ -22,7 +22,7 @@ public class StoneSmithingTableBlockEntity extends BlockEntity {
 
 		@Override
 		public boolean isItemValid(int slot, ItemStack stack) {
-			return slot != 2; // 输出槽不接受手动放入
+			return slot != 2;
 		}
 	};
 

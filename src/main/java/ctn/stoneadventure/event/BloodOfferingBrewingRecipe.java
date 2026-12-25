@@ -4,7 +4,6 @@ import ctn.stoneadventure.init.SaItems;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.brewing.IBrewingRecipe;
 
-/** 酿造台配方：代用血瓶 + 石之星 = 祭血瓶。 */
 public class BloodOfferingBrewingRecipe implements IBrewingRecipe {
 	@Override
 	public boolean isInput(ItemStack input) {

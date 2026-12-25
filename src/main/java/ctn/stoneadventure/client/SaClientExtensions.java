@@ -15,10 +15,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 	value = {Dist.CLIENT}
 )
 public class SaClientExtensions {
-	/**
-	 * 给这批刷怪蛋注册空的客户端物品扩展：{@code getCustomRenderer()} 返回 null，
-	 * 即不走进 BEWLR 的手持渲染，改用普通物品模型。
-	 */
 	@SubscribeEvent
 	public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
 		IClientItemExtensions noBewlr = new IClientItemExtensions() {

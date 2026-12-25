@@ -4,9 +4,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
-/** 完全石化满 3-7 分钟后，每 3 秒扣 1 点血，直到被救、被杀或死亡清空。 */
 public final class SaPetrificationDoom {
-	/** 完全石化后开始缓慢扣血的世界时间点（3-7 分钟随机） */
 	private static final String NBT_DOOM_AT = "PetrifyDoomAt";
 	private static final int DOOM_MIN_TICKS = 20 * 60 * 3;
 	private static final int DOOM_MAX_TICKS = 20 * 60 * 7;

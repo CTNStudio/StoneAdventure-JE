@@ -1,5 +1,6 @@
 package ctn.stoneadventure.datagen;
 
+import ctn.stoneadventure.datagen.worldgen.SaJukeboxSongs;
 import ctn.stoneadventure.init.SaBlocks;
 import ctn.stoneadventure.init.SaCreativeModeTabs;
 import ctn.stoneadventure.init.SaEnchantments;
@@ -25,7 +26,6 @@ import java.util.function.Supplier;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 俄语语言文件数据生成器。 */
 public class SaI18RuRu extends LanguageProvider {
 	public static final String[] GRADE = new String[]{", уровень 1", ", уровень 2", ", уровень 3", ", уровень 4", ", уровень 5"};
 
@@ -79,11 +79,14 @@ public class SaI18RuRu extends LanguageProvider {
 		add(SaCreativeModeTabs.PETRIFIED_BLOCK, "Stone Adventure-Окаменевшие блоки");
 		add(SaItems.STONE_HEART.get(), "Каменное сердце");
 		add("lore.stoneadventure.stone_heart_level", "Уровень Каменного сердца: %s");
+		add(SaJukeboxSongs.DESCRIPTION_KEY, "CTN Studios - Stone Adventure");
+		add(SaItems.MUSIC_DISC_STONE_ADVENTURE.get(), "Пластинка");
 		add(SaItems.STONE_STAR.get(), "Каменная звезда");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT1.get(), "Конечный прессованный каменный меч, акт 1");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT2.get(), "Конечный прессованный каменный меч, акт 2");
 		add(SaItems.ULTIMATE_COMPRESSED_STONE_SWORD_ACT3.get(), "Конечный прессованный каменный меч, акт 3");
 		add(SaItems.ABYSS_STONE_STAR.get(), "Звезда бездны");
+		add(SaItems.ABYSS_EYE.get(), "Око бездны");
 		add(SaItems.NETHER_STONE_STAR.get(), "Звезда нижнего мира");
 		add(SaItems.END_STONE_STAR.get(), "Звезда Энда");
 		add(SaItems.GLASSROCK_SHARD.get(), "Осколок стеклянной породы");
@@ -307,6 +310,49 @@ public class SaI18RuRu extends LanguageProvider {
 		add("stoneadventure.trail_compass.target.sunken_stone_altar", "Затонувший древний каменный алтарь");
 		addEntitySubtitles("pale_martyr", "Бледный мученик");
 		addEntitySubtitles("pale_martyr_shard", "Осколок мученика");
+		addSubtitle("entity.abyss_eye.ambient", "Шёпот Ока бездны");
+		addSubtitle("entity.abyss_eye.hurt", "Око бездны ранено");
+		addSubtitle("entity.abyss_eye.death", "Око бездны погибает");
+		addSubtitle("entity.abyss_eye.gaze_charge", "Два ока захватывают цель");
+		addSubtitle("entity.abyss_eye.gaze_fire", "Два ока испускают лучи");
+		addSubtitle("entity.abyss_eye.gaze_hit", "Лучи двух очей достигают земли");
+		addSubtitle("entity.abyss_eye.gaze_pulse", "Лучи двух очей пульсируют");
+		addSubtitle("entity.abyss_eye.gaze_burst", "Лучи двух очей сходятся и взрываются");
+		addSubtitle("entity.abyss_eye.petrify_charge", "Окаменяющий взгляд заряжается");
+		addSubtitle("entity.abyss_eye.petrify_scan", "Окаменяющий взгляд проходит");
+		addSubtitle("entity.abyss_eye.volley_charge", "Осколки ока собираются");
+		addSubtitle("entity.abyss_eye.volley", "Залп осколков ока");
+		addSubtitle("entity.abyss_eye.orb_pop", "Глазной снаряд лопается");
+		addSubtitle("entity.abyss_eye.tide_charge", "Тёмный прилив собирается");
+		addSubtitle("entity.abyss_eye.tide", "Тёмный прилив обрушивается");
+		addSubtitle("entity.abyss_eye.shift", "Глазная тень исчезает");
+		addSubtitle("entity.abyss_eye.shift_arrive", "Око бездны появляется");
+		addSubtitle("entity.abyss_eye.decoy", "Ложное око взрывается");
+		addSubtitle("entity.abyss_eye.call", "Зов скалка");
+		addSubtitle("entity.abyss_eye.call_spawn", "Прислужники бездны выходят");
+		addSubtitle("entity.abyss_eye.roar", "Тысяча очей пробуждается");
+		addSubtitle("entity.abyss_eye.finale_lock", "Тысяча очей наводится на вас");
+		addSubtitle("entity.abyss_eye.finale_strike", "Небесный луч обрушивается");
+		addSubtitle("entity.abyss_eye.phase_transition", "Око бездны переходит во вторую форму");
+		addSubtitle("entity.abyss_eye.triple_charge", "Тройное око захватывает цель");
+		addSubtitle("entity.abyss_eye.triple_fire", "Тройное око испускает лучи");
+		addSubtitle("entity.abyss_eye.triple_hit", "Тройные лучи достигают земли");
+		addSubtitle("entity.abyss_eye.triple_pulse", "Тройные лучи пульсируют");
+		addSubtitle("entity.abyss_eye.triple_burst", "Тройные лучи сходятся");
+		addSubtitle("entity.abyss_eye.rift_lock", "Крест разлома появляется");
+		addSubtitle("entity.abyss_eye.rift_cut", "Крест разлома разрывается");
+		addSubtitle("entity.abyss_eye.singularity_pull", "Сингулярность притягивает");
+		addSubtitle("entity.abyss_eye.singularity_beat", "Сингулярность пульсирует");
+		addSubtitle("entity.abyss_eye.singularity", "Сингулярность схлопывается");
+		addSubtitle("entity.abyss_eye.beams_charge", "Вращающиеся лучи заряжаются");
+		addSubtitle("entity.abyss_eye.beams_open", "Четыре луча вспыхивают");
+		addSubtitle("entity.abyss_eye.beams_sweep", "Вращающиеся лучи сметают");
+		addSubtitle("entity.abyss_eye.swarm", "Рёв бездной орды");
+		addSubtitle("entity.abyss_eye.swarm_spawn", "Бездная орда выходит");
+		addSubtitle("entity.abyss_eye.storm_charge", "Глазная буря поднимается");
+		addSubtitle("entity.abyss_eye.storm_open", "Глазная буря раскрывается");
+		addSubtitle("entity.abyss_eye.storm_wave", "Залп глазных снарядов бури");
+		addSubtitle("entity.abyss_eye.storm_last", "Последний вал глазной бури");
 		addAdvancement("stone_adventure/ach/ultimate_sword", "Абсолютный Экскалибур", "Получите абсолютный сжатый каменный меч");
 		//endregion
 

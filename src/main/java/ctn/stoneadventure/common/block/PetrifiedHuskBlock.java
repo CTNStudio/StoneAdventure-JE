@@ -39,7 +39,7 @@ import org.jetbrains.annotations.Nullable;
 public class PetrifiedHuskBlock extends HorizontalDirectionalBlock implements EntityBlock {
 	//region 状态与构造
 	public static final MapCodec<PetrifiedHuskBlock> CODEC = simpleCodec(PetrifiedHuskBlock::new);
-	private static final int MIN_XP_LEVEL = 55; // 唤醒石像所需的最低经验等级
+	private static final int MIN_XP_LEVEL = 55;
 	private static final int CLEAR_RADIUS_X = 4;
 	private static final int CLEAR_RADIUS_Z = 7;
 	private static final int CLEAR_HEIGHT = 2;
@@ -111,9 +111,6 @@ public class PetrifiedHuskBlock extends HorizontalDirectionalBlock implements En
 		return result == InteractionResult.FAIL ? ItemInteractionResult.FAIL : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
-	/**
-	 * 石像被使用时的唤醒流程：先绑定首领战，再校验经验等级，最后召唤 Pale Martyr。
-	 */
 	private static InteractionResult tryAwaken(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
 		if (level.isClientSide) {
 			return InteractionResult.SUCCESS;

@@ -137,9 +137,6 @@ public class AbyssBeastEntity extends Monster {
 		}
 	}
 
-	/**
-	 * 砸地命中：对范围内实体造成伤害、减速并击退。
-	 */
 	private void slamImpact() {
 		if (level() instanceof ServerLevel server) {
 			double slamRadius = 6.0;
@@ -173,9 +170,6 @@ public class AbyssBeastEntity extends Monster {
 		playSound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 2.0F, 0.7F);
 	}
 
-	/**
-	 * 尖啸爆发：对范围内实体造成魔法伤害，并向每个目标拉出声波束。
-	 */
 	private void shriekBurst() {
 		if (level() instanceof ServerLevel server) {
 			for (LivingEntity victim : server.getEntitiesOfClass(

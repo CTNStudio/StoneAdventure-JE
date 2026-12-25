@@ -15,7 +15,6 @@ import static ctn.stoneadventure.StoneAdventure.SA_ID;
 	modid = SA_ID
 )
 public class EntitySpawnEvents {
-	/** 逐个生物注册刷怪位置与生成规则：各自的光照上限、高度上下限不同，REPLACE 覆盖原版判定。 */
 	@SubscribeEvent
 	public static void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
 		event.register(

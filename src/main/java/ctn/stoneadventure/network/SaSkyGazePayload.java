@@ -9,11 +9,6 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/**
- * 深渊之眼施放「千目悬空」：把激光汇聚点、巨眼仰角与环形错位角推送给客户端，
- * 由客户端追加以该点为圈心的一圈幽匿巨眼（双瞳第二轮用 angleOffset 错开）。
- * 仰角由服务端按目标头顶净空换算（露天 30°，低洞顶压扁）。
- */
 public record SaSkyGazePayload(double x, double y, double z, float elevation, float angleOffset) implements CustomPacketPayload {
 	public static final Type<SaSkyGazePayload> TYPE =
 		new Type<>(path("sky_gaze"));

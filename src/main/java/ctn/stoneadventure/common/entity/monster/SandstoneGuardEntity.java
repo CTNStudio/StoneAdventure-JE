@@ -40,9 +40,6 @@ public class SandstoneGuardEntity extends Zombie {
 			.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
 	}
 
-	/**
-	 * 按世界难度折算 0-2 的难度档位；附近有 3 名以上可参战的玩家时再提升一档。
-	 */
 	private int getDifficultyLevel() {
 		if (level() instanceof ServerLevel serverLevel) {
 			Difficulty difficulty = serverLevel.getDifficulty();

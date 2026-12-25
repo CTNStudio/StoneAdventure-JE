@@ -7,7 +7,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 
-/** 3 级石心：连续 5 秒未受伤后，每秒恢复 1 点。 */
 @EventBusSubscriber(modid = SA_ID)
 public class StoneHeartRegenHandler {
 	private static final int REGEN_DELAY_TICKS = 100;

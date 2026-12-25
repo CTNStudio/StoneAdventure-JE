@@ -17,7 +17,6 @@ import javax.annotation.CheckForNull;
 import static ctn.stoneadventure.StoneAdventure.SA_ID;
 import static ctn.stoneadventure.StoneAdventure.path;
 
-/** 实体类型标签数据生成器。 */
 public class SaEntityTypeTags extends EntityTypeTagsProvider {
 	public static final TagKey<EntityType<?>> STONE = TagKey.create(Registries.ENTITY_TYPE, path("stone"));
 

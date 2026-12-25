@@ -1,5 +1,6 @@
-// 1.21.1	2026-12-23T23:40:54.4661627	Item Models: stoneadventure
+// 1.21.1	2026-12-25T21:19:01.8554619	Item Models: stoneadventure
 77eec7ce34ef40444ccaaf759867e9fc182b4eea assets/stoneadventure/models/item/abyss_beast_spawn_egg.json
+b348ad038af6aadeb93962a8496f1829d6362622 assets/stoneadventure/models/item/abyss_eye.json
 b21545280894a01d64ccc8f3890954e59ed1d7c6 assets/stoneadventure/models/item/abyss_eye_spawn_egg.json
 52abed48131e61b8ae7ccdc78f849d4c84fe536a assets/stoneadventure/models/item/abyss_glassrock_shard.json
 7d2b48193a2b4e303a0849eb139c1be1235cd7e1 assets/stoneadventure/models/item/abyss_ore.json
@@ -58,6 +59,7 @@ c93b716afa7f277d47cef94dda4bf91e3d23e829 assets/stoneadventure/models/item/molte
 884724a69b6d40d6d6fc6ee7ad88373077847fbd assets/stoneadventure/models/item/molten_stone_shooter_spawn_egg.json
 61a7ef6edb1b70ed7e512a58dc2ec07efc4c7690 assets/stoneadventure/models/item/mossy_stone_guard_spawn_egg.json
 091a12b64f77a98f424dcbb8bab54e90756ab742 assets/stoneadventure/models/item/mossy_stone_shooter_spawn_egg.json
+890c052f37527a46a281528b2a9ccef340601c83 assets/stoneadventure/models/item/music_disc_stone_adventure.json
 30790da1648de9c45e9fa8c27451240b7bee12de assets/stoneadventure/models/item/nether_stone_star.json
 9011c5e5017ed9ee0906038795dd28edba9966a8 assets/stoneadventure/models/item/oily_withered_remains.json
 8ec86b010170270c20a2dea5f899109443012d14 assets/stoneadventure/models/item/oil_bucket.json
